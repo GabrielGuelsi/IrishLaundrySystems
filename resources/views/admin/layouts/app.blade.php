@@ -68,6 +68,14 @@
                     </li>
 
                     <li class="nav-item">
+                        <a href="{{ route('admin.posts.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-journal-text"></i>
+                            <p>Resources &amp; Blog</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a href="{{ route('admin.submissions.index') }}"
                            class="nav-link {{ request()->routeIs('admin.submissions.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-envelope"></i>

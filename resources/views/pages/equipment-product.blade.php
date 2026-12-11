@@ -38,7 +38,7 @@
             {{-- Left: title / model / description / actions --}}
             <div class="order-2 lg:order-1 lg:pl-4">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">{{ $item->title ?? $product }}</p>
-                <h1 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-6">{{ $product }}</h1>
+                <h1 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-6">{!! preg_replace('/ (\S+)$/u', '&nbsp;$1', e($product)) !!}</h1>{{-- last two words stay together: no single-word line --}}
                 <p class="font-body text-navy/70 text-base leading-relaxed mb-8 max-w-md">{{ $summary }}</p>
 
                 <div class="flex flex-wrap items-center gap-3">

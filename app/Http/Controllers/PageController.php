@@ -110,6 +110,18 @@ class PageController extends Controller
             return redirect()->route('equipment.category', 'commercial-washers', 301);
         }
 
+        if ($category === 'compact-washers-dryers') {
+            return view('pages.compact-washers-dryers', [
+                'title' => 'Compact Commercial Washers & Dryers Ireland | ILS',
+            ]);
+        }
+
+        if ($category === 'remanufactured-washers') {
+            return view('pages.remanufactured-washers', [
+                'title' => 'Remanufactured Commercial Washers Ireland | R+vive | ILS',
+            ]);
+        }
+
         if ($category === 'commercial-washers') {
             return view('pages.commercial-washers', [
                 'title' => 'Commercial Washing Machines | Electrolux Professional Washers | ILS',
@@ -190,7 +202,7 @@ class PageController extends Controller
             // No detail page for this slug (e.g. a range/family card with no single SKU).
             // Fall back to the category listing instead of a dead end, but only for a
             // category we actually serve — otherwise it's a genuine 404.
-            $servedCategories = ['commercial-washers', 'tumble-dryers', 'ironers', 'finishing-equipment', 'drying-cabinets', 'barrier-washers'];
+            $servedCategories = ['compact-washers-dryers', 'commercial-washers', 'tumble-dryers', 'ironers', 'finishing-equipment', 'drying-cabinets', 'barrier-washers'];
 
             if (in_array($category, $servedCategories, true) || array_key_exists($category, config('equipment'))) {
                 return redirect()->route('equipment.category', $category, 301);
@@ -199,7 +211,10 @@ class PageController extends Controller
             abort(404);
         }
 
-        $categoryName = ucwords(str_replace('-', ' ', $category));
+        // "compact-washers-dryers" needs its ampersand; other categories keep their existing labels.
+        $categoryName = $category === 'compact-washers-dryers'
+            ? Equipment::CATEGORIES[$category]
+            : ucwords(str_replace('-', ' ', $category));
 
         return view('pages.equipment-product', [
             'title' => "{$item->name} | {$categoryName} | ILS",

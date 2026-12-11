@@ -29,6 +29,8 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'submit'])->middleware('throttle:20,1')->name('contact.submit');
 Route::get('/resources', [PageController::class, 'resources'])->name('resources');
+Route::get('/resources/{slug}', [\App\Http\Controllers\PostController::class, 'show'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('resources.show');
 Route::redirect('/brand-protection', '/', 301);
 Route::get('/request-assessment', [PageController::class, 'requestAssessment'])->name('request-assessment');
 Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
@@ -55,6 +57,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::patch('equipment/{equipment}/toggle', [Admin\EquipmentController::class, 'toggleActive'])->name('equipment.toggle');
         Route::resource('equipment', Admin\EquipmentController::class);
+        Route::patch('posts/{post}/toggle', [Admin\PostController::class, 'togglePublished'])->name('posts.toggle');
+        Route::resource('posts', Admin\PostController::class);
         Route::get('submissions',       [Admin\SubmissionController::class, 'index'])->name('submissions.index');
         Route::get('submissions/{sub}', [Admin\SubmissionController::class, 'show'])->name('submissions.show');
     });

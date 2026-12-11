@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
+use App\Models\Post;
 use Illuminate\Http\Response;
 
 /**
@@ -25,7 +26,9 @@ class SitemapController extends Controller
         ['/sectors/care-facilities', 'monthly', '0.8'],
         ['/sectors/commercial-industrial', 'monthly', '0.8'],
         ['/equipment', 'monthly', '0.8'],
+        ['/equipment/compact-washers-dryers', 'monthly', '0.7'],
         ['/equipment/commercial-washers', 'monthly', '0.7'],
+        ['/equipment/remanufactured-washers', 'monthly', '0.6'],
         ['/equipment/tumble-dryers', 'monthly', '0.7'],
         ['/equipment/ironers', 'monthly', '0.7'],
         ['/equipment/finishing-equipment', 'monthly', '0.7'],
@@ -60,6 +63,18 @@ class SitemapController extends Controller
                     'priority' => '0.5',
                 ];
             });
+
+        // Published articles and guides (Admin → Resources & Blog).
+        foreach (['guide', 'article'] as $type) {
+            foreach (Post::listing($type) as $post) {
+                $urls[] = [
+                    'loc' => $base.'/resources/'.rawurlencode($post->slug),
+                    'lastmod' => $post->updated_at?->toDateString(),
+                    'changefreq' => 'monthly',
+                    'priority' => '0.5',
+                ];
+            }
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
         foreach ($urls as $u) {

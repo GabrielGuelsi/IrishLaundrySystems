@@ -10,6 +10,7 @@ class Equipment extends Model
 {
     /** The equipment categories the public site serves (slug => label), in site order. */
     public const CATEGORIES = [
+        'compact-washers-dryers' => 'Compact Washers & Dryers',
         'commercial-washers'  => 'Commercial Washers',
         'tumble-dryers'       => 'Tumble Dryers',
         'ironers'             => 'Ironers',

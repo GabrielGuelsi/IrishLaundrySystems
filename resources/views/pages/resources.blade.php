@@ -62,6 +62,97 @@
         </div>
 
         @php
+        // Guides published in Admin → Resources & Blog. While none is published, the
+        // "Coming soon" cards below are shown instead.
+        $dbGuides = \App\Models\Post::listing('guide');
+        $guideFallbackImgs = [
+            '/images/pages/about/Commercial Laundry Equipment Buying Guide.webp',
+            '/images/pages/about/Buyer Guide Equipment Rental or Purchase Guide.webp',
+            '/images/pages/about/Preventive Maintenance Checklist.webp',
+        ];
+        @endphp
+
+        @if ($dbGuides->isNotEmpty())
+        @php
+            $guideCards = $dbGuides->values()->map(fn ($g, $i) => [
+                'title'    => $g->title,
+                'desc'     => $g->excerpt,
+                'img'      => $g->cover_url ?: str_replace(' ', '%20', $guideFallbackImgs[$i % 3]),
+                'href'     => $g->has_body || ! $g->file_url ? $g->url : $g->file_url,
+                'readUrl'  => $g->has_body ? $g->url : null,
+                'fileUrl'  => $g->file_url,
+                'slug'     => $g->slug,
+            ]);
+            $featuredGuide = $guideCards->first();
+            $secondaryGuides = $guideCards->slice(1);
+        @endphp
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 {{ $secondaryGuides->count() >= 2 ? 'lg:grid-rows-2' : '' }} gap-6">
+
+            {{-- Featured (spans both rows on desktop, first on mobile; full width when it is the only guide) --}}
+            <div class="group {{ $secondaryGuides->count() >= 2 ? 'lg:row-span-2' : ($secondaryGuides->isEmpty() ? 'lg:col-span-2' : '') }} rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col reveal">
+                <a href="{{ $featuredGuide['href'] }}" class="relative overflow-hidden block" style="min-height:340px;" tabindex="-1" aria-hidden="true">
+                    <img src="{{ $featuredGuide['img'] }}" alt="{{ $featuredGuide['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                    <span class="absolute top-5 left-5 z-10 bg-[#148af4] text-white font-heading font-bold text-xs px-3 py-1.5 rounded-full uppercase tracking-wide">Featured Guide</span>
+                </a>
+                <div class="p-8 lg:p-10 flex flex-col flex-1 bg-gray-50">
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-4"><a href="{{ $featuredGuide['href'] }}" class="hover:underline">{{ $featuredGuide['title'] }}</a></h3>
+                    @if ($featuredGuide['desc'])
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-7 flex-1">{{ $featuredGuide['desc'] }}</p>
+                    @endif
+                    <div class="flex flex-wrap items-center gap-3 mt-auto">
+                        @if ($featuredGuide['fileUrl'])
+                        <a href="{{ $featuredGuide['fileUrl'] }}" target="_blank" rel="noopener" download data-ga-cta="resource_pdf_{{ $featuredGuide['slug'] }}"
+                           class="inline-flex items-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-6 py-3.5 rounded-lg transition-colors w-fit">
+                            Download PDF
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        </a>
+                        @endif
+                        @if ($featuredGuide['readUrl'] || ! $featuredGuide['fileUrl'])
+                        <a href="{{ $featuredGuide['readUrl'] ?: $featuredGuide['href'] }}"
+                           class="inline-flex items-center gap-2 {{ $featuredGuide['fileUrl'] ? 'font-body font-bold text-[#148af4] text-sm hover:underline' : 'bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-6 py-3.5 rounded-lg transition-colors w-fit' }}">
+                            Read the guide
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            {{-- Other guides --}}
+            @foreach ($secondaryGuides as $g)
+            <div class="group rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col sm:flex-row reveal">
+                <a href="{{ $g['href'] }}" class="relative overflow-hidden sm:w-56 flex-shrink-0 block" style="min-height:200px;" tabindex="-1" aria-hidden="true">
+                    <img src="{{ $g['img'] }}" alt="{{ $g['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                </a>
+                <div class="p-6 flex flex-col flex-1 bg-white">
+                    <span class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-2">Guide</span>
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2"><a href="{{ $g['href'] }}" class="hover:underline">{{ $g['title'] }}</a></h3>
+                    @if ($g['desc'])
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-4 flex-1">{{ $g['desc'] }}</p>
+                    @endif
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-auto">
+                        @if ($g['fileUrl'])
+                        <a href="{{ $g['fileUrl'] }}" target="_blank" rel="noopener" download data-ga-cta="resource_pdf_{{ $g['slug'] }}"
+                           class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm hover:underline">
+                            Download PDF
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        </a>
+                        @endif
+                        @if ($g['readUrl'] || ! $g['fileUrl'])
+                        <a href="{{ $g['readUrl'] ?: $g['href'] }}" class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm hover:underline">
+                            Read the guide
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+
+        </div>
+        @else
+        @php
         $ilsGuide = [
             'label' => 'Featured Guide',
             'title' => 'Commercial Laundry Equipment Buying Guide',
@@ -129,8 +220,52 @@
             @endforeach
 
         </div>
+        @endif
     </div>
 </section>
+
+{{-- ═══════════════════════════════════════
+     3b. LATEST ARTICLES (Admin → Resources & Blog; only shown when at least one is published)
+═══════════════════════════════════════ --}}
+@php $latestArticles = \App\Models\Post::listing('article', 6); @endphp
+@if ($latestArticles->isNotEmpty())
+<section id="latest-articles" class="bg-white pb-20 lg:pb-28 scroll-mt-28">
+    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
+
+        <div class="mb-10 reveal">
+            <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Resources</p>
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance">
+                Latest articles
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach ($latestArticles as $article)
+            <a href="{{ $article->url }}" class="group rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col bg-white reveal">
+                @if ($article->cover_url)
+                <div class="relative overflow-hidden" style="aspect-ratio:16/9;">
+                    <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+                @endif
+                <div class="p-6 flex flex-col flex-1">
+                    @if ($article->published_at)
+                    <time datetime="{{ $article->published_at->toDateString() }}" class="font-body text-xs text-gray-400 mb-2">{{ $article->published_at->format('j F Y') }}</time>
+                    @endif
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2">{{ $article->title }}</h3>
+                    @if ($article->excerpt)
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-4 flex-1">{{ \Illuminate\Support\Str::limit($article->excerpt, 160) }}</p>
+                    @endif
+                    <span class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm group-hover:underline mt-auto">
+                        Read article
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </span>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- ═══════════════════════════════════════
      4. OFFICIAL ELECTROLUX PROFESSIONAL DOCUMENTS — integrated library

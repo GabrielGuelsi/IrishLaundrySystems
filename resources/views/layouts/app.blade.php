@@ -43,11 +43,11 @@
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ url('/images/pages/home/HOMEHERO1.webp') }}">
+    <meta property="og:image" content="{{ trim($__env->yieldContent('ogImage')) ?: url('/images/pages/home/HOMEHERO1.webp') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $seoTitle }}">
     <meta name="twitter:description" content="{{ $seoDescription }}">
-    <meta name="twitter:image" content="{{ url('/images/pages/home/HOMEHERO1.webp') }}">
+    <meta name="twitter:image" content="{{ trim($__env->yieldContent('ogImage')) ?: url('/images/pages/home/HOMEHERO1.webp') }}">
 
     <!-- Structured data (JSON-LD): the business on every page, plus breadcrumbs below the home page -->
     @php
@@ -100,6 +100,8 @@
             'electrolux-partnership' => 'Electrolux Partnership', 'request-assessment' => 'Request an Assessment',
             'one-connected' => 'OnE Connected', 'semi-professional' => 'Semi-Professional',
             'commercial-industrial' => 'Commercial & Industrial',
+            'compact-washers-dryers' => 'Compact Washers & Dryers',
+            'remanufactured-washers' => 'Remanufactured Washers',
         ];
         $segments = array_values(array_filter(explode('/', request()->path()), fn ($s) => $s !== ''));
         $breadcrumbs = null;
@@ -112,6 +114,10 @@
                 // A product page's last crumb is the product name (first part of its title).
                 $isProduct = $isLast && count($segments) === 3 && $segments[0] === 'equipment';
                 $name = $isProduct && str_contains($seoTitle, ' | ') ? trim(explode(' | ', $seoTitle)[0]) : null;
+                // A page can name its own last crumb (e.g. a resource post uses its title).
+                if ($isLast && trim($__env->yieldContent('breadcrumbName')) !== '') {
+                    $name = html_entity_decode(trim($__env->yieldContent('breadcrumbName')), ENT_QUOTES);
+                }
                 $items[] = [
                     '@type' => 'ListItem',
                     'position' => $i + 2,

@@ -89,6 +89,14 @@ return [
             'title' => 'Barrier Washing Machines for Healthcare Laundry | ILS',
             'description' => 'Explore barrier washers for hygiene-sensitive laundry operations, with support for equipment selection, installation and aftercare from Irish Laundry Systems.',
         ],
+        '/equipment/compact-washers-dryers' => [
+            'title' => 'Compact Commercial Washers & Dryers Ireland | ILS',
+            'description' => 'Compact commercial washing machines and tumble dryers from Electrolux Professional Generation 7000. Explore under-counter options, installation and support in Ireland.',
+        ],
+        '/equipment/remanufactured-washers' => [
+            'title' => 'Remanufactured Commercial Washers Ireland | R+vive | ILS',
+            'description' => 'Electrolux Professional R+vive remanufactured commercial washers: fully rebuilt, tested and certified to perform like a new Line 6000 machine. Advice, installation and support in Ireland.',
+        ],
         '/equipment/semi-professional' => [
             'title' => 'Semi-Professional Laundry Equipment Ireland | myPRO XL',
             'description' => 'Step up from domestic laundry with Electrolux Professional myPRO XL, myPRO and myPROzip washers and dryers, supplied and supported by Irish Laundry Systems.',
@@ -152,6 +160,46 @@ return [
         '/equipment/barrier-washers/wb6-110' => [
             'title' => 'WB6-110 Barrier Washer | Electrolux Professional | ILS',
             'description' => 'Explore the Electrolux Professional WB6-110 barrier washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/compact-washers-dryers/wp7-6' => [
+            'title' => 'WP7-6 Compact 6 kg Commercial Washer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional Generation 7000 WP7-6 compact 6 kg washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/compact-washers-dryers/wp7-7' => [
+            'title' => 'WP7-7 Compact 7 kg Commercial Washer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional Generation 7000 WP7-7 compact 7 kg washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/compact-washers-dryers/wp7-8' => [
+            'title' => 'WP7-8 Compact 8 kg Commercial Washer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional Generation 7000 WP7-8 compact 8 kg washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/compact-washers-dryers/td7-7' => [
+            'title' => 'TD7-7 Compact Commercial Tumble Dryer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional Generation 7000 TD7-7 compact tumble dryer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/compact-washers-dryers/td7-8' => [
+            'title' => 'TD7-8 Compact Commercial Tumble Dryer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional Generation 7000 TD7-8 compact tumble dryer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/semi-professional/we1100p' => [
+            'title' => 'myPRO XL WE1100P 12 kg Washer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional myPRO XL WE1100P 12 kg semi-professional washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/semi-professional/te1220e' => [
+            'title' => 'myPRO XL TE1220E Electric Dryer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional myPRO XL TE1220E 12 kg electric vented dryer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/semi-professional/te1220g' => [
+            'title' => 'myPRO XL TE1220G Gas Dryer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional myPRO XL TE1220G 12 kg gas vented dryer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/semi-professional/we2-9ps' => [
+            'title' => 'myPRO Go WE2-9PS 9 kg Washer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional myPRO Go WE2-9PS 9 kg semi-professional washer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/semi-professional/td2-8ps' => [
+            'title' => 'myPRO Go TD2-8PS Condenser Dryer | Electrolux | ILS',
+            'description' => 'Explore the Electrolux Professional myPRO Go TD2-8PS 8 kg condenser dryer. Review technical information and request advice or a quotation from Irish Laundry Systems.',
         ],
         '/equipment/commercial-washers/ws6' => [
             'title' => 'WS6 Commercial Washers | Electrolux Professional | ILS',
