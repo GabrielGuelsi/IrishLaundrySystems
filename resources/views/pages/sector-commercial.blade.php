@@ -23,7 +23,7 @@
                     Irish Laundry Systems supplies, installs and services<br class="hidden lg:block"> Electrolux Professional equipment, with Equipment Rental available.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#commercial-assessment"
+                    <a href="#cta-form"
                        class="inline-flex items-center justify-center gap-2 bg-[#148af4] hover:bg-blue-600 text-white font-body font-bold px-8 py-4 rounded-lg text-base transition-colors duration-200">
                         Request Commercial Assessment
                     </a>

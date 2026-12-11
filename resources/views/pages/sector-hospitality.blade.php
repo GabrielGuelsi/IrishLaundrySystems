@@ -23,7 +23,7 @@
                     <span class="lg:block">for hotels, guesthouses, restaurants, spas and leisure facilities across Ireland.</span>
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#hospitality-assessment"
+                    <a href="#cta-form"
                        class="inline-flex items-center justify-center gap-2 bg-[#148af4] hover:bg-blue-600 text-white font-body font-bold px-8 py-4 rounded-lg text-base transition-colors duration-200">
                         Request Hospitality Assessment
                     </a>

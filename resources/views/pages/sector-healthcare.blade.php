@@ -25,7 +25,7 @@
                     Commercial laundry equipment, installation and ongoing support<br class="hidden lg:block"> for hospitals, clinics and other healthcare facilities across Ireland.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#healthcare-assessment"
+                    <a href="#cta-form"
                        class="inline-flex items-center justify-center gap-2 bg-[#148af4] hover:bg-blue-600 text-white font-body font-bold px-8 py-4 rounded-lg text-base transition-colors duration-200">
                         Request Healthcare Assessment
                     </a>

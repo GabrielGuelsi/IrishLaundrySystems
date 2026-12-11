@@ -95,9 +95,9 @@ class ContactController extends Controller
         }
 
         $sectors = ['healthcare' => 'healthcare', 'care facilities' => 'care', 'hospitality' => 'hospitality', 'commercial & industrial' => 'commercial'];
-        $sector = strtolower(trim((string) $request->input('sector', '')));
+        $sector = (string) $request->input('sector', '');
         if (! in_array($sector, ['healthcare', 'hospitality', 'care', 'commercial', 'other'], true)) {
-            $map['sector'] = $sectors[$sector] ?? 'other';
+            $map['sector'] = $sectors[strtolower(trim($sector))] ?? 'other';
         }
 
         if (! $filled('request_type')) {
