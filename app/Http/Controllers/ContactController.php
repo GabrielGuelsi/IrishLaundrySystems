@@ -23,7 +23,7 @@ class ContactController extends Controller
                 ->withErrors(['rate_limit' => "Too many requests from this connection. Please try again in {$minutes} minutes or call us on +353 1 491 0402."]);
         }
 
-        $request->merge($this->mapLegacyFormFields($request));
+        $request->merge($this->fillMissingFields($request));
 
         $validated = $request->validate([
             'name'          => 'required|string|max:255',
@@ -73,33 +73,22 @@ class ContactController extends Controller
     }
 
     /**
-     * The Repairs and Services forms use their own field names and label values
-     * (organisation, site_location, fault_details, "Healthcare", "Urgent — …") and leave out
-     * fields the rules require, so they could never pass validation. Map them onto the
-     * standard fields. Only fills a standard field the request doesn't already have, so the
-     * other forms are unaffected.
+     * The Repairs and Services forms ask for less than the rules require and word the urgency their own
+     * way ("Urgent — …"). Fills the standard fields they leave out, so a complete form is unaffected.
      */
-    private function mapLegacyFormFields(Request $request): array
+    private function fillMissingFields(Request $request): array
     {
         $filled = fn (string $key) => trim((string) $request->input($key, '')) !== '';
         $map = [];
 
-        if (! $filled('company')) {
-            $map['company'] = $filled('organisation') ? $request->input('organisation') : 'Not specified';
-        }
-        if (! $filled('location')) {
-            $map['location'] = $filled('site_location') ? $request->input('site_location') : 'Not specified';
+        foreach (['company' => 'Not specified', 'location' => 'Not specified', 'sector' => 'other'] as $field => $default) {
+            if (! $filled($field)) {
+                $map[$field] = $default;
+            }
         }
         if (! $filled('equipment') && ($filled('equipment_type') || $filled('equipment_model'))) {
             $map['equipment'] = trim($request->input('equipment_type', '').' '.$request->input('equipment_model', ''));
         }
-
-        $sectors = ['healthcare' => 'healthcare', 'care facilities' => 'care', 'hospitality' => 'hospitality', 'commercial & industrial' => 'commercial'];
-        $sector = (string) $request->input('sector', '');
-        if (! in_array($sector, ['healthcare', 'hospitality', 'care', 'commercial', 'other'], true)) {
-            $map['sector'] = $sectors[strtolower(trim($sector))] ?? 'other';
-        }
-
         if (! $filled('request_type')) {
             $map['request_type'] = $request->input('page_source') === 'repairs_callout_cta' ? 'breakdown' : 'other';
         }
@@ -114,17 +103,19 @@ class ContactController extends Controller
             };
         }
 
-        // Details the Repairs/Services forms collect that have no column of their own go into the message.
-        $extra = array_filter([
-            'Fault details' => $request->input('fault_details'),
-            'Equipment out of use' => $request->input('out_of_use'),
-            'Urgency' => $filled('urgency') && isset($map['urgency']) ? $urgency : null,
-            'Recent service history' => $request->input('service_history'),
-            'Preferred contact' => $request->input('preferred_contact'),
-        ], fn ($v) => trim((string) $v) !== '');
-        if ($extra && in_array($request->input('page_source'), ['repairs_callout_cta', 'services_overview_cta'], true)) {
+        // Answers these two forms collect that have no column of their own go into the message.
+        if (in_array($request->input('page_source'), ['repairs_callout_cta', 'services_overview_cta'], true)) {
+            $extra = array_filter([
+                'Fault details' => $request->input('fault_details'),
+                'Equipment out of use' => $request->input('out_of_use'),
+                'Urgency' => isset($map['urgency']) ? $urgency : null,
+                'Recent service history' => $request->input('service_history'),
+                'Preferred contact' => $request->input('preferred_contact'),
+            ], fn ($v) => trim((string) $v) !== '');
             $lines = array_map(fn ($k, $v) => "{$k}: {$v}", array_keys($extra), $extra);
-            $map['message'] = mb_substr(trim(implode("\n", $lines)."\n\n".$request->input('message', '')), 0, 2000);
+            if ($lines) {
+                $map['message'] = mb_substr(trim(implode("\n", $lines)."\n\n".$request->input('message', '')), 0, 2000);
+            }
         }
 
         return $map;

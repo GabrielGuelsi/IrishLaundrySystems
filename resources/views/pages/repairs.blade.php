@@ -544,48 +544,34 @@ $faqs = [
             <p class="font-heading font-bold text-navy text-xl leading-snug mb-1">Request a Call-Out</p>
             <p class="font-body text-gray-500 text-sm leading-relaxed mb-6">We aim to respond within 24 hours.</p>
             @include('components.form-feedback', ['target' => 'repairs-form'])
-            <form action="{{ route('contact.submit') ?? '#' }}" method="POST" class="space-y-3">
-                @csrf
-                <input type="hidden" name="page_source" value="repairs_callout_cta">
+            <x-form look="compact" source="repairs_callout_cta" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input type="text"  name="name"          placeholder="Name *"          required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="text"  name="organisation"  placeholder="Organisation"            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="tel"   name="phone"         placeholder="Phone *"         required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="email" name="email"         placeholder="Email *"         required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="text"  name="site_location" placeholder="Site location"           class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="text"  name="equipment_type" placeholder="Equipment type"         class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
+                    <x-form.field name="name" placeholder="Name *" />
+                    <x-form.field name="company" :required="false" placeholder="Organisation" />
+                    <x-form.field name="phone" placeholder="Phone *" />
+                    <x-form.field name="email" placeholder="Email *" />
+                    <x-form.field name="location" :required="false" placeholder="Site location" />
+                    <x-form.field name="equipment_type" placeholder="Equipment type" />
                 </div>
-                <input type="text" name="equipment_model" placeholder="Equipment make / model, if known" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                <textarea name="fault_details" rows="3" placeholder="Fault details / symptoms — describe the fault, any error message or what the equipment is doing. *" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400 resize-none"></textarea>
+                <x-form.field name="equipment_model" placeholder="Equipment make / model, if known" />
+                <x-form.field name="fault_details" type="textarea" rows="3" required placeholder="Fault details / symptoms — describe the fault, any error message or what the equipment is doing. *" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <select name="urgency" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy bg-white">
-                        <option value="">How urgent is the issue?</option>
-                        <option>Urgent &mdash; equipment out of use</option>
-                        <option>High &mdash; affecting daily operation</option>
-                        <option>Normal &mdash; needs attention soon</option>
-                    </select>
-                    <select name="out_of_use" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy bg-white">
-                        <option value="">Is the equipment currently out of use?</option>
-                        <option>Yes</option>
-                        <option>Partially</option>
-                        <option>No</option>
-                    </select>
+                    <x-form.field name="urgency" empty="How urgent is the issue?" :options="[
+                        'Urgent — equipment out of use' => 'Urgent — equipment out of use',
+                        'High — affecting daily operation' => 'High — affecting daily operation',
+                        'Normal — needs attention soon' => 'Normal — needs attention soon',
+                    ]" />
+                    <x-form.field name="out_of_use" empty="Is the equipment currently out of use?" :options="['Yes' => 'Yes', 'Partially' => 'Partially', 'No' => 'No']" />
                 </div>
-                <input type="text" name="service_history" placeholder="Recent service history, if known" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                <textarea name="message" rows="3" placeholder="Message" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400 resize-none"></textarea>
-                <label class="flex items-start gap-2 pt-1">
-                    <input type="checkbox" name="gdpr_consent" value="1" required class="mt-1 accent-[#148af4]">
-                    <span class="font-body text-gray-500 text-xs leading-relaxed">I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-400">*</span> <a href="{{ route('privacy') }}" class="underline hover:text-navy transition-colors" target="_blank">Privacy Policy</a>.</span>
-                </label>
-                <label class="flex items-start gap-2">
-                    <input type="checkbox" name="marketing_consent" value="1" class="mt-1 accent-[#148af4]">
-                    <span class="font-body text-gray-400 text-xs leading-relaxed">I would like to receive occasional updates from Irish Laundry Systems. Optional.</span>
-                </label>
+                <x-form.field name="service_history" placeholder="Recent service history, if known" />
+                <x-form.field name="message" type="textarea" rows="3" placeholder="Message" />
+                <x-form.consent />
+
                 <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-[#148af4] hover:bg-[#0e79d8] text-white font-body font-bold px-6 py-3.5 rounded-lg text-sm transition-colors">
                     Request a Call-Out
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </button>
-            </form>
+            </x-form>
         </div>
     </div>
 </section>

@@ -498,175 +498,45 @@ $aftercareFaqs = [
 
         <div class="bg-white rounded-2xl shadow-card p-8 lg:p-10">
 
-            @if (session('success'))
-            <div class="bg-green-50 border border-green-200 rounded-xl p-5 mb-6">
-                <div class="flex items-start gap-3">
-                    <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                    </svg>
-                    <div>
-                        <p class="font-heading font-bold text-green-700 text-sm mb-1">Request received</p>
-                        <p class="font-body text-gray-700 text-sm leading-relaxed">
-                            {{ session('success') }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            @endif
-
-            @if ($errors->any())
-            <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
-                <ul class="space-y-1">
-                    @foreach ($errors->all() as $error)
-                    <li class="font-body text-red-600 text-sm flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0"></span>{{ $error }}
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
-            @endif
+            <x-form.status />
 
             <p class="font-body text-gray-500 text-sm mb-6">We aim to respond within 24 hours.</p>
 
-            <form action="{{ route('contact.submit') }}" method="POST" class="space-y-5" data-utm enctype="multipart/form-data">
-                @csrf
-                <input type="hidden" name="request_type" value="parts">
-                <input type="hidden" name="urgency" value="planning">
-                <input type="hidden" name="utm_source">
-                <input type="hidden" name="utm_medium">
-                <input type="hidden" name="utm_campaign">
-                <input type="hidden" name="utm_content">
-                <input type="hidden" name="utm_term">
-                <input type="hidden" name="page_source" value="support-aftercare">
-
-                {{-- Name + Organisation --}}
+            <x-form source="support-aftercare" request-type="parts" urgency="planning" class="space-y-5" enctype="multipart/form-data">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Name <span class="text-red-400">*</span></label>
-                        <input type="text" name="name" required value="{{ old('name') }}" placeholder="Your name"
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Organisation <span class="text-red-400">*</span></label>
-                        <input type="text" name="company" required value="{{ old('company') }}" placeholder="Organisation name"
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
+                    <x-form.field name="name" />
+                    <x-form.field name="company" />
                 </div>
-
-                {{-- Phone + Email --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Phone <span class="text-red-400">*</span></label>
-                        <input type="tel" name="phone" required value="{{ old('phone') }}" placeholder="+353 (0)..."
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Email <span class="text-red-400">*</span></label>
-                        <input type="email" name="email" required value="{{ old('email') }}" placeholder="you@company.ie"
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
+                    <x-form.field name="phone" />
+                    <x-form.field name="email" />
                 </div>
-
-                {{-- Site location + Sector --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Site location <span class="text-red-400">*</span></label>
-                        <input type="text" name="location" required value="{{ old('location') }}" placeholder="e.g. Dublin, Cork..."
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Sector <span class="text-red-400">*</span></label>
-                        <select name="sector" required
-                                class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 cursor-pointer transition-all">
-                            <option value="">Select sector</option>
-                            <option value="healthcare"  {{ old('sector') === 'healthcare'  ? 'selected' : '' }}>Healthcare</option>
-                            <option value="hospitality" {{ old('sector') === 'hospitality' ? 'selected' : '' }}>Hospitality</option>
-                            <option value="care"        {{ old('sector') === 'care'        ? 'selected' : '' }}>Care Facilities</option>
-                            <option value="commercial"  {{ old('sector') === 'commercial'  ? 'selected' : '' }}>Commercial &amp; Industrial</option>
-                        </select>
-                    </div>
+                    <x-form.field name="location" />
+                    <x-form.field name="sector" />
                 </div>
-
-                {{-- Equipment brand + Machine type --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Equipment brand</label>
-                        <input type="text" name="equipment_brand" value="{{ old('equipment_brand') }}" placeholder="Electrolux, Miele, other..."
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Machine type</label>
-                        <input type="text" name="machine_type" value="{{ old('machine_type') }}" placeholder="Washer, dryer, ironer..."
-                               class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                    </div>
+                    <x-form.field name="equipment_brand" label="Equipment brand" placeholder="Electrolux, Miele, other..." />
+                    <x-form.field name="machine_type" label="Machine type" placeholder="Washer, dryer, ironer..." />
                 </div>
-
-                {{-- Model / serial --}}
-                <div>
-                    <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Model / serial number <span class="text-gray-400">(if available)</span></label>
-                    <input type="text" name="model_number" value="{{ old('model_number') }}" placeholder="Model or serial from the rating plate"
-                           class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                </div>
-
-                {{-- Current issue --}}
-                <div>
-                    <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Current issue or requirement</label>
-                    <input type="text" name="part_required" value="{{ old('part_required') }}" placeholder="Short description of the issue, part or follow-up needed"
-                           class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 placeholder-gray-400 transition-all">
-                </div>
-
-                {{-- Looked at before + Currently working --}}
+                <x-form.field name="model_number" placeholder="Model or serial from the rating plate">
+                    <x-slot:label>Model / serial number <span class="text-gray-400">(if available)</span></x-slot:label>
+                </x-form.field>
+                <x-form.field name="part_required" label="Current issue or requirement" placeholder="Short description of the issue, part or follow-up needed" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Has this been looked at before?</label>
-                        <select name="looked_before"
-                                class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 cursor-pointer transition-all">
-                            <option value="">Select</option>
-                            <option value="yes" {{ old('looked_before') === 'yes' ? 'selected' : '' }}>Yes</option>
-                            <option value="no"  {{ old('looked_before') === 'no'  ? 'selected' : '' }}>No</option>
-                            <option value="unsure" {{ old('looked_before') === 'unsure' ? 'selected' : '' }}>Not sure</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Is the machine currently working?</label>
-                        <select name="machine_working"
-                                class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-navy/20 cursor-pointer transition-all">
-                            <option value="">Select</option>
-                            <option value="yes" {{ old('machine_working') === 'yes' ? 'selected' : '' }}>Yes</option>
-                            <option value="no"  {{ old('machine_working') === 'no'  ? 'selected' : '' }}>No — out of action</option>
-                            <option value="intermittent" {{ old('machine_working') === 'intermittent' ? 'selected' : '' }}>Working intermittently</option>
-                        </select>
-                    </div>
+                    <x-form.field name="looked_before" label="Has this been looked at before?" empty="Select" :options="['yes' => 'Yes', 'no' => 'No', 'unsure' => 'Not sure']" />
+                    <x-form.field name="machine_working" label="Is the machine currently working?" empty="Select" :options="['yes' => 'Yes', 'no' => 'No — out of action', 'intermittent' => 'Working intermittently']" />
                 </div>
-
-                {{-- Photo upload --}}
                 <div>
                     <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Photos <span class="text-gray-400">(optional)</span></label>
                     <input type="file" name="photos[]" accept="image/*" multiple
                            class="w-full bg-[#f7f7f5] border-0 rounded-lg px-4 py-3 text-sm font-body text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-navy file:px-4 file:py-2 file:text-white file:font-body file:font-bold file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-navy/20 transition-all">
                     <p class="font-body text-gray-400 text-xs leading-relaxed mt-1.5">Add photos of the machine, rating plate or fault area — up to 5 images, 8&nbsp;MB each.</p>
                 </div>
-
-                {{-- GDPR --}}
                 <div class="space-y-2">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="gdpr_consent" required value="1" {{ old('gdpr_consent') ? 'checked' : '' }}
-                               class="mt-0.5 w-4 h-4 rounded border-gray-300 text-navy focus:ring-navy/30 flex-shrink-0 cursor-pointer">
-                        <span class="font-body text-xs text-gray-500 leading-relaxed">
-                            I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-400">*</span>
-                            <a href="{{ route('privacy') }}" class="underline hover:text-navy transition-colors" target="_blank">Privacy Policy</a>.
-                        </span>
-                    </label>
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="marketing_consent" value="1" {{ old('marketing_consent') ? 'checked' : '' }}
-                               class="mt-0.5 w-4 h-4 rounded border-gray-300 text-navy focus:ring-navy/30 flex-shrink-0 cursor-pointer">
-                        <span class="font-body text-xs text-gray-400 leading-relaxed">
-                            I would like to receive occasional updates from Irish Laundry Systems. Optional.
-                        </span>
-                    </label>
+                    <x-form.consent />
                 </div>
 
-                {{-- Submit --}}
                 <div class="pt-2">
                     <button type="submit"
                             data-ga-cta="form-send-aftercare-request"
@@ -677,8 +547,7 @@ $aftercareFaqs = [
                         </svg>
                     </button>
                 </div>
-
-            </form>
+            </x-form>
         </div>
     </div>
 </section>
