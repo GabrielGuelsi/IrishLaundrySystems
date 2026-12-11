@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Hospitality laundry support for hotels and hospitality sites — equipment selection, installation, service contracts, repairs, parts and aftercare across Ireland.">
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->

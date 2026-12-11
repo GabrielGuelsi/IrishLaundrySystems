@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Ironers, Roller Ironing & Finishing Equipment | Electrolux Professional | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial ironers, roller ironing advice and finishing equipment chosen around linen finish, output, room layout and long-term support. Irish Laundry Systems supplies, installs, rents and supports Electrolux Professional ironers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}

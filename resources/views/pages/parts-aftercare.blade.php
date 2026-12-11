@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', $title ?? 'Support & Aftercare | Irish Laundry Systems')
-@section('metaDescription', $metaDescription ?? 'Support & Aftercare from Irish Laundry Systems — follow-up care, service history and genuine parts support where needed, keeping commercial laundry equipment decisions clear beyond a single visit.')
-
 @section('content')
 
 <style>

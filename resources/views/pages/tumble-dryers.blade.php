@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Tumble Dryers | Electrolux Professional Dryers | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial tumble dryers selected around energy use, linen turnaround and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional commercial tumble dryers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}

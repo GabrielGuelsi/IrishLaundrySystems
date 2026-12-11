@@ -20,6 +20,11 @@ class PostController extends Controller
             ->limit(3)
             ->get();
 
-        return view('pages.resource-post', compact('post', 'related'));
+        return view('pages.resource-post', compact('post', 'related') + [
+            'seoTitle' => $post->seo_title,
+            'seoDescription' => $post->seo_description,
+            'breadcrumb' => $post->title,
+            'ogImage' => $post->cover_url ?: null,
+        ]);
     }
 }

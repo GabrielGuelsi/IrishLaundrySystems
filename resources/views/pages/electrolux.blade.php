@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', $title ?? 'Electrolux Professional Partner Ireland | Irish Laundry Systems')
-@section('metaDescription', $metaDescription ?? 'Irish Laundry Systems is an Authorised Electrolux Professional Partner, bringing Electrolux Professional laundry equipment, Irish engineering support, genuine parts access and aftercare to commercial laundry sites across Ireland.')
-
 @section('content')
 
 <style>

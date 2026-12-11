@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Laundry Engineering Ireland | Preventive Maintenance, Repairs & Equipment | Irish Laundry Systems')
-@section('metaDescription', 'Engineering-led commercial laundry care since 1987. Preventive maintenance, repairs, equipment rental and aftercare across Dublin and Ireland. Request a service assessment.')
-
 @section('meta')
 <link rel="preload" as="image" href="/images/pages/home/HOMEHERO1.webp" fetchpriority="high">
 @endsection

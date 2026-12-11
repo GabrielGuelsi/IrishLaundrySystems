@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Washers | Electrolux Professional Washers | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial washers selected around daily demand, running costs and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional commercial washers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}

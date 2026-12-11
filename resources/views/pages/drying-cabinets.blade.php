@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Drying Cabinets | Electrolux Professional | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial drying cabinets selected around gentle drying, capacity and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional drying cabinets for garments, mops and PPE across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}

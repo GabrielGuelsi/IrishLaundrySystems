@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Compact Commercial Washers & Dryers Ireland | ILS')
-
-@section('meta')
-<meta name="description" content="Compact commercial washing machines and tumble dryers from Electrolux Professional Generation 7000. Explore under-counter options, installation and support in Ireland.">
-@endsection
-
 @section('content')
 
 @php

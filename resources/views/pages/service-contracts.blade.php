@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Preventive Maintenance Contracts | Irish Laundry Systems')
-@section('metaDescription', 'Preventive Maintenance Contracts for commercial laundry — scheduled servicing, preferential call-out support, reporting and aftercare around the equipment already in operation.')
-
 @section('content')
 
 <style>

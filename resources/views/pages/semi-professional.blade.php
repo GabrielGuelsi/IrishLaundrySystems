@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Semi-Professional Laundry Equipment Ireland | myPRO XL')
-
-@section('meta')
-<meta name="description" content="Step up from domestic laundry with Electrolux Professional myPRO XL, myPRO and myPROzip washers and dryers, supplied and supported by Irish Laundry Systems.">
-@endsection
-
 @section('content')
 
 {{-- 1. HERO --}}

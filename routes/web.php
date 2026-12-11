@@ -1,39 +1,41 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin;
 
-Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/services', [PageController::class, 'services'])->name('services');
+// Fixed pages. Their titles and descriptions are in config/seo.php.
+Route::view('/', 'pages.home')->name('home');
+Route::view('/services', 'pages.services')->name('services');
 Route::redirect('/solutions', '/services', 301);
-Route::get('/preventive-maintenance', [PageController::class, 'serviceContracts'])->name('service-contracts');
+Route::view('/preventive-maintenance', 'pages.service-contracts')->name('service-contracts');
 Route::redirect('/service-contracts', '/preventive-maintenance', 301);
-Route::get('/equipment-rental', [PageController::class, 'rental'])->name('rental');
+Route::view('/equipment-rental', 'pages.rental')->name('rental');
 Route::redirect('/rental', '/equipment-rental', 301);
-Route::get('/repairs-call-outs', [PageController::class, 'repairs'])->name('repairs');
-Route::get('/support-aftercare', [PageController::class, 'partsAftercare'])->name('parts-aftercare');
+Route::view('/repairs-call-outs', 'pages.repairs')->name('repairs');
+Route::view('/support-aftercare', 'pages.parts-aftercare')->name('parts-aftercare');
 Route::redirect('/parts-aftercare', '/support-aftercare', 301);
-Route::get('/sectors', [PageController::class, 'sectors'])->name('sectors');
-Route::get('/sectors/healthcare', [PageController::class, 'sectorHealthcare'])->name('sectors.healthcare');
-Route::get('/sectors/hospitality', [PageController::class, 'sectorHospitality'])->name('sectors.hospitality');
-Route::get('/sectors/care-facilities', [PageController::class, 'sectorCare'])->name('sectors.care');
-Route::get('/sectors/commercial-industrial', [PageController::class, 'sectorCommercial'])->name('sectors.commercial');
-Route::get('/equipment', [PageController::class, 'equipment'])->name('equipment');
-Route::get('/equipment/{category}', [PageController::class, 'equipmentCategory'])->name('equipment.category');
-Route::get('/equipment/{category}/{product}', [PageController::class, 'equipmentProduct'])->name('equipment.product');
-Route::get('/electrolux-partnership', [PageController::class, 'electrolux'])->name('electrolux');
-Route::get('/about', [PageController::class, 'about'])->name('about');
-Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::view('/sectors', 'pages.sectors')->name('sectors');
+Route::view('/sectors/healthcare', 'pages.sector-healthcare')->name('sectors.healthcare');
+Route::view('/sectors/hospitality', 'pages.sector-hospitality')->name('sectors.hospitality');
+Route::view('/sectors/care-facilities', 'pages.sector-care')->name('sectors.care');
+Route::view('/sectors/commercial-industrial', 'pages.sector-commercial')->name('sectors.commercial');
+Route::view('/equipment', 'pages.equipment')->name('equipment');
+Route::get('/equipment/{category}', [EquipmentController::class, 'category'])->name('equipment.category');
+Route::get('/equipment/{category}/{product}', [EquipmentController::class, 'product'])->name('equipment.product');
+Route::view('/electrolux-partnership', 'pages.electrolux')->name('electrolux');
+Route::view('/about', 'pages.about')->name('about');
+Route::view('/contact', 'pages.contact')->name('contact');
 Route::post('/contact', [ContactController::class, 'submit'])->middleware('throttle:20,1')->name('contact.submit');
-Route::get('/resources', [PageController::class, 'resources'])->name('resources');
-Route::get('/resources/{slug}', [\App\Http\Controllers\PostController::class, 'show'])
+Route::view('/resources', 'pages.resources')->name('resources');
+Route::get('/resources/{slug}', [PostController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('resources.show');
 Route::redirect('/brand-protection', '/', 301);
-Route::get('/request-assessment', [PageController::class, 'requestAssessment'])->name('request-assessment');
-Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
+Route::view('/request-assessment', 'pages.request-assessment')->name('request-assessment');
+Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Pages of the old site (2011–2016, seen in the Web Archive) that still have an equivalent today.

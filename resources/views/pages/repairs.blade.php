@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Laundry Repairs & Call-Outs Ireland | Irish Laundry Systems')
-@section('metaDescription', 'Get commercial laundry repair and call-out support in Ireland. Irish Laundry Systems reviews equipment faults and site details before arranging repair support.')
-
 @section('content')
 
 <!-- HERO -->

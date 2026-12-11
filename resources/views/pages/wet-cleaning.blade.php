@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Wet Cleaning Equipment Ireland | Lagoon Advanced Care | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Professional wet cleaning equipment for dry cleaners, garment care businesses and textile care sites. Lagoon Advanced Care supplied and supported by Irish Laundry Systems.">
-@endsection
-
 @section('content')
 
 {{-- 1. HERO --}}

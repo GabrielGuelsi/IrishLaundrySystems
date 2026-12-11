@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Care facility laundry support — equipment selection, installation, service contracts, repairs, parts and aftercare for care facilities across Ireland.">
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->

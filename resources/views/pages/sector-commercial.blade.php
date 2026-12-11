@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Commercial and industrial laundry support — equipment, rental, service contracts, repairs, parts and aftercare for high-demand laundry operations across Ireland.">
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->

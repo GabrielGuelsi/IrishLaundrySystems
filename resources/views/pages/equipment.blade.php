@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Commercial laundry equipment selected around your operation — selected Electrolux Professional washers, dryers, ironers and more, with supply, commissioning and aftercare from Irish Laundry Systems.">
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->

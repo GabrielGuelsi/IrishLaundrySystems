@@ -4,9 +4,6 @@
      Copy written for ILS; figures are Electrolux Professional's published R+vive figures.
      TODO: replace the Line 6000 images with official R+vive imagery and link the R+vive brochure once ILS sends them. --}}
 
-@section('pageTitle', $title ?? 'Remanufactured Commercial Washers Ireland | R+vive | ILS')
-@section('metaDescription', $metaDescription ?? 'Electrolux Professional R+vive remanufactured commercial washers: fully rebuilt, tested and certified to perform like a new Line 6000 machine. Advice, installation and support in Ireland.')
-
 @section('content')
 
 <style>

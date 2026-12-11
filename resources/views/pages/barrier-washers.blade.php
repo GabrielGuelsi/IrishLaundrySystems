@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Barrier Washing Machines | Electrolux Professional Barrier Washers | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Electrolux Professional barrier washers for healthcare, care, pharmaceutical, food processing and specialist laundry. Irish Laundry Systems supplies, installs and supports dirty-side / clean-side barrier washer-extractors across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}

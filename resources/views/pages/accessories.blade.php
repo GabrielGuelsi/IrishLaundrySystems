@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Laundry Dosing Systems Ireland | Detergents & Accessories')
-
-@section('meta')
-<meta name="description" content="Control detergent use, wash results and daily laundry costs with Electrolux Professional dosing systems, eco-detergents, storage and accessories, supplied and supported by Irish Laundry Systems.">
-@endsection
-
 @section('content')
 
 {{-- 1. HERO --}}

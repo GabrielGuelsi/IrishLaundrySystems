@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Resources | Commercial Laundry Guides & Official Electrolux Documents | ILS')
-@section('metaDescription', 'Irish Laundry Systems guides and official Electrolux Professional documents — brochures, range overviews, product leaflets and application guides for commercial laundry equipment, sectors and applications.')
-
 @section('content')
 
 {{-- ═══════════════════════════════════════

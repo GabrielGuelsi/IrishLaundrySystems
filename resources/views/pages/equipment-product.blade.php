@@ -15,7 +15,7 @@
         'url' => url()->current(),
     ]);
 @endphp
-<script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+{!! \App\Support\StructuredData::script($productSchema) !!}
 @endsection
 
 @section('content')

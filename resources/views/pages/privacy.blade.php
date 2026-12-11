@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Privacy Policy | Irish Laundry Systems')
-@section('metaDescription', 'Irish Laundry Systems privacy policy — how we collect, use and protect your personal data.')
-
 @section('content')
 
 <!-- HERO -->

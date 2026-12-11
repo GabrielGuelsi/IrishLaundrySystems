@@ -1,12 +1,6 @@
 @extends('layouts.app')
 
 {{-- One article or guide from Admin → Resources & Blog. $post, $related from PostController@show. --}}
-@section('pageTitle', $post->seo_title)
-@section('metaDescription', $post->seo_description)
-@section('breadcrumbName', $post->title)
-@if ($post->cover_url)
-@section('ogImage', $post->cover_url)
-@endif
 
 @section('meta')
 @php
@@ -26,7 +20,7 @@
         'associatedMedia' => $post->file_url ? ['@type' => 'MediaObject', 'contentUrl' => url($post->file_url), 'encodingFormat' => 'application/pdf'] : null,
     ]);
 @endphp
-<script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+{!! \App\Support\StructuredData::script($articleSchema) !!}
 @endsection
 
 @section('content')

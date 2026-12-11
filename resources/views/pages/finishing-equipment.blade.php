@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Finishing Equipment | Ironing Tables, Presses & Steam | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial finishing equipment for care homes, hospitality and garment care. Irish Laundry Systems supplies, installs and supports Electrolux Professional ironing tables, steam support, presses and form finishers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- HERO --}}

@@ -1,10 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Engineering-led commercial laundry support for healthcare — barrier washers, service contracts, and priority response across Ireland.">
-
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->

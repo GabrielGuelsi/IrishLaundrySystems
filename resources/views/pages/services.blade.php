@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Laundry Services Ireland | Irish Laundry Systems')
-@section('metaDescription', 'Commercial laundry repairs, Preventive Maintenance, equipment rental and aftercare across Dublin and Ireland. Minimise downtime, protect equipment value and control service costs.')
-
 @section('content')
 
 <style>
