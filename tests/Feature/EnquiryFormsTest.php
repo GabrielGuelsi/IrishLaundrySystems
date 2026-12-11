@@ -1,0 +1,173 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\ContactRequest;
+use App\Models\ContactSubmission;
+use Database\Seeders\EquipmentSeeder;
+use DOMElement;
+use DOMXPath;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Tests\TestCase;
+
+/** Every enquiry form on the site is filled in as a visitor would, sent, and must be saved and emailed. */
+class EnquiryFormsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(EquipmentSeeder::class);
+    }
+
+    /** Reads the form on a page and fills in every field it offers. */
+    private function filledForm(DOMXPath $dom, DOMElement $form): array
+    {
+        $data = [];
+        foreach ($dom->query('.//input|.//select|.//textarea', $form) as $field) {
+            $name = $field->getAttribute('name');
+            if ($name === '' || $name === '_token' || $field->getAttribute('type') === 'file') {
+                continue;
+            }
+            if ($field->nodeName === 'select') {
+                foreach ($dom->query('.//option', $field) as $option) {
+                    $value = $option->hasAttribute('value') ? $option->getAttribute('value') : trim($option->textContent);
+                    if ($value !== '') {
+                        $data[$name] = $value;
+                        break;
+                    }
+                }
+                continue;
+            }
+            $data[$name] = match ($field->getAttribute('type')) {
+                'hidden', 'checkbox', 'radio' => $field->getAttribute('value') ?: ($field->getAttribute('type') === 'hidden' ? '' : 'on'),
+                'email' => 'visitor@example.com',
+                default => "Test $name",
+            };
+        }
+
+        return $data;
+    }
+
+    private function errors(): array
+    {
+        $errors = session('errors');
+
+        return $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->all() : array_filter([json_encode($errors)], fn ($e) => $e !== 'null');
+    }
+
+    private function formsOn(string $path): array
+    {
+        $dom = $this->dom($this->get($path)->assertOk()->getContent());
+
+        return [$dom, iterator_to_array($dom->query('//form[contains(@action, "/contact")]'))];
+    }
+
+    public function test_every_form_saves_and_emails_the_enquiry(): void
+    {
+        Mail::fake();
+        $sent = 0;
+        $paths = array_filter($this->sitemapPaths(), fn ($p) => substr_count($p, '/') < 3);
+
+        foreach ($paths as $path) {
+            [$dom, $forms] = $this->formsOn($path);
+
+            foreach ($forms as $form) {
+                RateLimiter::clear('contact-submit:127.0.0.1');
+                $this->flushSession();
+                $data = $this->filledForm($dom, $form);
+
+                // The "throttle" middleware limits POSTs per minute; it is not what this test checks.
+                $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class)
+                    ->from($path)->post('/contact', $data);
+                $this->assertSame([], $this->errors(), "$path: ".json_encode($data));
+                $this->assertNotNull(session('success'), $path);
+
+                $row = ContactSubmission::latest('id')->firstOrFail();
+                $this->assertSame(++$sent, ContactSubmission::count(), $path);
+                $this->assertSame('visitor@example.com', $row->email, $path);
+                $this->assertSame('Test name', $row->name, $path);
+                $this->assertSame($data['page_source'], $row->page_source, $path);
+                foreach (['equipment_brand', 'machine_type', 'model_number', 'part_required'] as $field) {
+                    $this->assertSame($data[$field] ?? null, $row->$field, "$path $field");
+                }
+            }
+        }
+
+        $this->assertGreaterThan(25, $sent);
+        Mail::assertSent(ContactRequest::class, $sent);
+    }
+
+    public function test_every_sector_option_is_accepted(): void
+    {
+        Mail::fake();
+        foreach (['/', '/services', '/contact', '/preventive-maintenance', '/equipment-rental', '/support-aftercare', '/electrolux-partnership', '/resources'] as $path) {
+            $this->flushSession(); // the contact page hides its form right after a send
+            [$dom, $forms] = $this->formsOn($path);
+            foreach ($dom->query('.//select[@name="sector"]/option', $forms[0]) as $option) {
+                $value = $option->hasAttribute('value') ? $option->getAttribute('value') : trim($option->textContent);
+                if ($value === '') {
+                    continue;
+                }
+                RateLimiter::clear('contact-submit:127.0.0.1');
+                $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class)
+                    ->post('/contact', ['sector' => $value] + $this->filledForm($dom, $forms[0]))->assertSessionHasNoErrors();
+                if ($value !== 'other') {
+                    $this->assertNotSame('other', ContactSubmission::latest('id')->value('sector'), "$path: $value");
+                }
+            }
+        }
+    }
+
+    public function test_these_pages_have_a_form(): void
+    {
+        foreach ([
+            '/', '/services', '/preventive-maintenance', '/equipment-rental', '/repairs-call-outs', '/support-aftercare',
+            '/sectors/healthcare', '/sectors/hospitality', '/sectors/care-facilities', '/sectors/commercial-industrial',
+            '/equipment', '/electrolux-partnership', '/about', '/contact', '/resources', '/request-assessment',
+            ...array_map(fn ($c) => "/equipment/$c", ['compact-washers-dryers', 'commercial-washers', 'remanufactured-washers', 'tumble-dryers', 'ironers', 'finishing-equipment', 'drying-cabinets', 'barrier-washers', 'semi-professional', 'wet-cleaning', 'accessories', 'one-connected']),
+        ] as $path) {
+            $this->assertCount(1, $this->formsOn($path)[1], $path);
+        }
+    }
+
+    private function validEnquiry(array $override = []): array
+    {
+        return array_merge([
+            'name' => 'Ann', 'company' => 'Hotel', 'email' => 'ann@example.com', 'phone' => '01', 'location' => 'Dublin',
+            'sector' => 'hospitality', 'request_type' => 'parts', 'urgency' => 'planning', 'gdpr_consent' => '1',
+        ], $override);
+    }
+
+    public function test_consent_and_contact_details_are_required(): void
+    {
+        Mail::fake();
+        foreach (['name', 'email', 'phone', 'gdpr_consent'] as $field) {
+            $this->from('/contact')->post('/contact', $this->validEnquiry([$field => '']))->assertSessionHasErrors($field);
+        }
+        $this->assertSame(0, ContactSubmission::count());
+        Mail::assertNothingSent();
+    }
+
+    public function test_photos_are_attached_and_other_files_refused(): void
+    {
+        Mail::fake();
+        $this->post('/contact', $this->validEnquiry(['photos' => [UploadedFile::fake()->create('a.pdf', 10, 'application/pdf')]]))->assertSessionHasErrors('photos.0');
+        $this->post('/contact', $this->validEnquiry(['photos' => [UploadedFile::fake()->create('a.jpg', 10, 'image/jpeg')]]))->assertSessionHasNoErrors();
+        Mail::assertSent(ContactRequest::class, fn ($mail) => count($mail->attachments()) === 1);
+    }
+
+    public function test_repeated_enquiries_from_one_visitor_are_limited(): void
+    {
+        Mail::fake();
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/contact', $this->validEnquiry())->assertSessionHasNoErrors();
+        }
+        $this->post('/contact', $this->validEnquiry())->assertSessionHasErrors('rate_limit');
+        $this->assertSame(5, ContactSubmission::count());
+    }
+}
