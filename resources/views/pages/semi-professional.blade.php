@@ -425,137 +425,20 @@
         </div>
 
         @php
-            $route = fn($slug) => route('equipment.product', ['category' => 'semi-professional', 'product' => $slug]);
-            $myproModels = \App\Support\EquipmentCards::myproModels();
-
-            // Tile groups in page order; 'extra' models get their own group behind the toggle.
-            $groupOrder = ['myPRO XL', 'myPRO Edge', 'myPRO Go', 'myPRO Steam Ironers'];
-            $lineOrder  = ['myPRO Edge', 'myPRO Go', 'myPRO XL', 'myPRO Steam Ironers'];
-            $typeOrder  = ['Washer', 'Condenser Dryer', 'Heat Pump Dryer', 'Electric Vented Dryer', 'Gas Vented Dryer', 'Steam Ironer'];
-
-            $lineOpts = [];
-            foreach ($myproModels as $m) {
-                if (empty($m['extra'])) {
-                    $lineOpts[$m['line']] = ($lineOpts[$m['line']] ?? 0) + 1;
-                }
-            }
-            $groups = [];
-            foreach ($groupOrder as $g) {
-                $groups[] = ['key' => $g, 'title' => $g, 'items' => array_values(array_filter($myproModels, fn($m) => empty($m['extra']) && $m['line'] === $g))];
-            }
-            $groups[] = ['key' => 'extra', 'title' => 'Additional models (check availability)', 'items' => array_values(array_filter($myproModels, fn($m) => !empty($m['extra'])))];
-
-            $modelsJs = array_map(fn($m) => ['group' => empty($m['extra']) ? $m['line'] : 'extra', 'line' => $m['line'], 'type' => $m['type'], 'extra' => !empty($m['extra'])], $myproModels);
+            // Models to check availability for get their own group, behind a checkbox.
+            $additional = 'Additional models (check availability)';
+            $cards = array_map(fn ($c) => [
+                'group' => empty($c['extra']) ? $c['line'] : $additional,
+                'alt' => $c['name'].' '.str_replace('·', '', $c['topLine']),
+            ] + $c, \App\Support\EquipmentCards::myproModels());
         @endphp
-
-        <div x-data="{
-                line: [],
-                type: [],
-                extra: false,
-                models: {{ \Illuminate\Support\Js::from($modelsJs) }},
-                matches(m) {
-                    if (m.extra && !this.extra) return false;
-                    const ln = this.line.length === 0 || this.line.includes(m.line);
-                    const tp = this.type.length === 0 || this.type.includes(m.type);
-                    return ln && tp;
-                },
-                groupShown(g) { return this.models.some(m => m.group === g && this.matches(m)); },
-                get count() { return this.models.filter(m => this.matches(m)).length; },
-                clearAll() { this.line = []; this.type = []; this.extra = false; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter myPRO range</span>
-                    <button type="button" @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Product Line</p>
-                    <div class="space-y-2.5">
-                        @foreach($lineOrder as $val) @if(isset($lineOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="line" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $lineOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Equipment Type</p>
-                    <div class="space-y-2.5">
-                        @foreach($typeOrder as $val)
-                        <label class="flex items-center cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="type" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                        </label>
-                        @endforeach
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <label class="flex items-start gap-2.5 cursor-pointer group">
-                        <input type="checkbox" x-model="extra" class="mt-0.5 w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                        <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">Show additional models (check availability)</span>
-                    </label>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold" aria-live="polite"><span x-text="count">{{ count(array_filter($myproModels, fn($m) => empty($m['extra']))) }}</span> <span x-text="count === 1 ? 'product' : 'products'">products</span></span>
-                    <button type="button" @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: grouped product tiles --}}
-            <div>
-                @foreach($groups as $grp)
-                @if(count($grp['items']))
-                <div x-show="groupShown('{{ $grp['key'] }}')" @if($grp['key'] === 'extra') style="display:none" @endif class="mb-12 last:mb-0">
-                    <h3 class="font-heading font-bold text-navy text-lg mb-6 pb-2 border-b border-gray-200">{{ $grp['title'] }}</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                        @foreach($grp['items'] as $m)
-                        <div x-show="matches({{ \Illuminate\Support\Js::from(['line' => $m['line'], 'type' => $m['type'], 'extra' => !empty($m['extra'])]) }})" @if(!empty($m['extra'])) style="display:none" @endif data-finder-model="{{ $m['name'] }}" class="flex flex-col">
-                            <a href="{{ $route($m['slug']) }}" class="flex items-center justify-center h-48 lg:h-56 mb-5">
-                                <img src="{{ $m['img'] }}" alt="{{ $m['name'] }} {{ str_replace('·', '', $m['topLine']) }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5" loading="lazy" decoding="async">
-                            </a>
-                            <p class="font-body text-xs font-bold text-[#148af4] mb-1.5">{{ $m['topLine'] }}</p>
-                            <h4 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ $route($m['slug']) }}" class="hover:text-[#148af4] transition-colors">{{ $m['name'] }}</a></h4>
-                            <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $m['fit'] }}</p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                @foreach(array_slice($m['badges'], 0, 4) as $b)
-                                <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                                @endforeach
-                            </div>
-                            <div class="mt-auto flex flex-col gap-2.5">
-                                <a href="#semi-pro-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                    Request Advice
-                                </a>
-                                <a href="{{ $route($m['slug']) }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    View Details
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-                @endforeach
-
-                <div x-show="count === 0" class="text-center py-16" style="display:none">
-                    <p class="font-body text-gray-500 text-base">No models match that combination. <button type="button" @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#semi-pro-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-            </div>
-        </div>
+        <x-finder category="semi-professional" :cards="$cards"
+            title="Filter myPRO range" noun="product" empty="No models match that combination." form="#semi-pro-form"
+            :groups="['myPRO XL', 'myPRO Edge', 'myPRO Go', 'myPRO Steam Ironers', $additional]"
+            :filters="[
+                'line' => ['title' => 'Product Line', 'options' => ['myPRO Edge', 'myPRO Go', 'myPRO XL', 'myPRO Steam Ironers']],
+                'type' => ['title' => 'Equipment Type', 'counts' => false, 'options' => ['Washer', 'Condenser Dryer', 'Heat Pump Dryer', 'Electric Vented Dryer', 'Gas Vented Dryer', 'Steam Ironer']],
+            ]" />
     </div>
 </section>
 

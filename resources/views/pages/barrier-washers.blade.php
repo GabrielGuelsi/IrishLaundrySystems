@@ -339,148 +339,15 @@
         </div>
 
         @php
-            // Barrier washer catalogue. NOTE: WB6 is the current real range; append further
-            // products (Pullman, Cleanroom options, etc.) here when supplied — the filters auto-populate.
-            // One card per WB6 model (same product across kg shares one image).
-            $bwImg    = '/images/pages/barrier-washers/line6000-barrier-washer.webp';
-            // Cards for models with their own photo; imageless sizes folded into the nearest card's range.
-            $barrierFamilies = \App\Support\EquipmentCards::barrierFamilies();
-            $profileOpts = []; $capOpts = []; $siteOpts = [];
-            foreach($barrierFamilies as $f) {
-                $profileOpts[$f['profile']] = ($profileOpts[$f['profile']] ?? 0) + 1;
-                foreach($f['kg'] as $k)   { $capOpts[$k]  = ($capOpts[$k]  ?? 0) + 1; }
-                foreach($f['sites'] as $s){ $siteOpts[$s] = ($siteOpts[$s] ?? 0) + 1; }
-            }
-            $capOrder = ['13','18','20','27','35','50','70','90','110'];
-            $famJs = array_map(fn($f) => ['profile' => $f['profile'], 'kg' => $f['kg'], 'sites' => $f['sites']], $barrierFamilies);
+            $cards = array_map(fn ($c) => ['topLine' => $c['profile'], 'note' => $c['capLabel']] + $c, \App\Support\EquipmentCards::barrierFamilies());
         @endphp
-
-        <div x-data="{
-                profile: [],
-                capacity: [],
-                site: [],
-                families: {{ \Illuminate\Support\Js::from($famJs) }},
-                matches(f) {
-                    const pr = this.profile.length === 0 || this.profile.includes(f.profile);
-                    const cp = this.capacity.length === 0 || (f.kg && f.kg.some(k => this.capacity.includes(k)));
-                    const st = this.site.length === 0 || (f.sites && f.sites.some(s => this.site.includes(s)));
-                    return pr && cp && st;
-                },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.profile = []; this.capacity = []; this.site = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter Products</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Machine Profile --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Machine Profile</p>
-                    <div class="space-y-2.5">
-                        @foreach($profileOpts as $val => $cnt)
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="profile" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $cnt }}</span>
-                        </label>
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Capacity --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Capacity</p>
-                    <div class="space-y-2.5">
-                        @foreach($capOrder as $k)
-                        @if(isset($capOpts[$k]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $k }}" x-model="capacity" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $k }} kg</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $capOpts[$k] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Site Type --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Site Type</p>
-                    <div class="space-y-2.5">
-                        @foreach($siteOpts as $val => $cnt)
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="site" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $cnt }}</span>
-                        </label>
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'model' : 'models'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: product cards --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($barrierFamilies as $f)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['profile'=>$f['profile'],'kg'=>$f['kg'],'sites'=>$f['sites']]) }})" class="flex flex-col">
-                        <a href="{{ route('equipment.product', ['category' => 'barrier-washers', 'product' => $f['slug']]) }}" class="flex items-center justify-center h-44 lg:h-48 mb-5">
-                            <img src="{{ $f['img'] }}" alt="{{ $f['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                        </a>
-                        <p class="font-body text-xs mb-1.5"><span class="font-bold text-[#148af4]">{{ $f['profile'] }}</span><span class="text-gray-400"> &middot; {{ $f['capLabel'] }}</span></p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ route('equipment.product', ['category' => 'barrier-washers', 'product' => $f['slug']]) }}" class="hover:text-[#148af4] transition-colors">{{ $f['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $f['fit'] }}</p>
-                        @if(!empty($f['badges']))
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach(array_slice($f['badges'], 0, 4) as $b)
-                            <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                            @endforeach
-                        </div>
-                        @endif
-                        <div class="mt-auto flex flex-col gap-2.5">
-                            <a href="#barrier-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Advice
-                            </a>
-                            <a href="{{ route('equipment.product', ['category' => 'barrier-washers', 'product' => $f['slug']]) }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                View Details
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                {{-- Empty state --}}
-                <div x-show="count === 0" x-cloak class="text-center py-16">
-                    <p class="font-body text-gray-500 text-base">No barrier washers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#barrier-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                {{-- View full range --}}
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <x-finder category="barrier-washers" :cards="$cards" image="h-44 lg:h-48"
+            title="Filter Products" noun="model" empty="No barrier washers match that combination." form="#barrier-form" full-range
+            :filters="[
+                'profile' => ['title' => 'Machine Profile'],
+                'kg' => ['title' => 'Capacity', 'options' => ['13' => '13 kg', '18' => '18 kg', '20' => '20 kg', '27' => '27 kg', '35' => '35 kg', '50' => '50 kg', '70' => '70 kg', '90' => '90 kg', '110' => '110 kg']],
+                'sites' => ['title' => 'Site Type'],
+            ]" />
     </div>
 </section>
 

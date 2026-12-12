@@ -405,161 +405,18 @@
             </p>
         </div>
 
-        @php
-            // Full washer universe relevant to ILS, in three groups. Only the WH6 standard line is excluded;
-            // WH6-CV / WH6-LAC / WH6-LAG variants are included (ClarusVibe, Lagoon Advanced Care, specialist washing).
-            $washerFamilies = \App\Support\EquipmentCards::washerFamilies();
-            $groupOrder = ['Core Line 6000 Washer Range', 'Compact / Heavy-Duty Washer Options', 'Specialist Washing Routes'];
-            $lineOrder  = ['Line 6000 High Spin','Line 6000 Normal Spin','ClarusVibe Variants','Lagoon / Wet Cleaning Variants','Compact / Small Business','Heavy-Duty Washer-Extractors','Semi-Professional','Barrier Washers'];
-            $rangeOrder = ['6–9 kg','11–14 kg','20–35 kg','40 kg+'];
-            $techOrder  = ['ClarusVibe','CompassPro','Automatic Savings','Integrated Savings','Power Balance','Efficient Dosing','Intelligent Dosing','ERGOCERT'];
-            $lineOpts = []; $rangeOpts = []; $techOpts = [];
-            foreach($washerFamilies as $f) {
-                $lineOpts[$f['line']] = ($lineOpts[$f['line']] ?? 0) + 1;
-                foreach($f['ranges'] as $r) { $rangeOpts[$r] = ($rangeOpts[$r] ?? 0) + 1; }
-                foreach($f['tech'] as $t)   { $techOpts[$t]  = ($techOpts[$t]  ?? 0) + 1; }
-            }
-            $famJs = array_map(fn($f) => ['group' => $f['group'], 'line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']], $washerFamilies);
-        @endphp
-
-        <div x-data="{
-                line: [],
-                range: [],
-                tech: [],
-                moreOpen: false,
-                families: {{ \Illuminate\Support\Js::from($famJs) }},
-                matches(f) {
-                    const ln = this.line.length === 0 || this.line.includes(f.line);
-                    const rg = this.range.length === 0 || (f.ranges && f.ranges.some(r => this.range.includes(r)));
-                    const tc = this.tech.length === 0 || (f.tech && f.tech.some(t => this.tech.includes(t)));
-                    return ln && rg && tc;
-                },
-                groupShown(g) { return this.families.some(f => f.group === g && this.matches(f)); },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.line = []; this.range = []; this.tech = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: Option B filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter washer range</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Product Line (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Product Line</p>
-                    <div class="space-y-2.5">
-                        @foreach($lineOrder as $val) @if(isset($lineOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="line" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $lineOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- Capacity / Range (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Capacity / Range</p>
-                    <div class="space-y-2.5">
-                        @foreach($rangeOrder as $val) @if(isset($rangeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="range" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $rangeOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- More filters (collapsed) → Control / Technology --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <button @click="moreOpen = !moreOpen" class="w-full flex items-center justify-between font-heading font-bold text-navy text-sm">
-                        <span>More filters</span>
-                        <svg class="w-4 h-4 transition-transform duration-200" :class="moreOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
-                    </button>
-                    <div x-show="moreOpen" class="mt-3" style="display:none">
-                        <p class="font-body font-semibold text-gray-400 text-xs uppercase tracking-wide mb-2.5">Control / Technology</p>
-                        <div class="space-y-2.5">
-                            @foreach($techOrder as $val) @if(isset($techOpts[$val]))
-                            <label class="flex items-center justify-between cursor-pointer group">
-                                <span class="flex items-center gap-2.5">
-                                    <input type="checkbox" value="{{ $val }}" x-model="tech" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                    <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                                </span>
-                                <span class="font-body text-xs text-gray-400">{{ $techOpts[$val] }}</span>
-                            </label>
-                            @endif @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'option' : 'options'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: grouped product tiles --}}
-            <div>
-                @foreach($groupOrder as $gName)
-                @php $groupItems = array_values(array_filter($washerFamilies, fn($f) => $f['group'] === $gName)); @endphp
-                <div x-show="groupShown('{{ $gName }}')" class="mb-12 last:mb-0">
-                    <h3 class="font-heading font-bold text-navy text-lg mb-6 pb-2 border-b border-gray-200">{{ $gName }}</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                        @foreach($groupItems as $f)
-                        <div x-show="matches({{ \Illuminate\Support\Js::from(['line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']]) }})" class="flex flex-col">
-                            <a href="{{ $f['route'] }}" class="flex items-center justify-center h-48 lg:h-56 mb-5">
-                                <img src="{{ $f['img'] }}" alt="{{ $f['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                            </a>
-                            <p class="font-body text-xs font-bold text-[#148af4] mb-1.5">{{ $f['topLine'] }}</p>
-                            <h4 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ $f['route'] }}" class="hover:text-[#148af4] transition-colors">{{ $f['name'] }}</a></h4>
-                            <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $f['fit'] }}</p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                @foreach(array_slice($f['badges'], 0, 4) as $b)
-                                <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                                @endforeach
-                            </div>
-                            <div class="mt-auto flex flex-col gap-2.5">
-                                <a href="#washer-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                    Request Advice
-                                </a>
-                                <a href="{{ $f['route'] }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    View Details
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endforeach
-
-                <div x-show="count === 0" class="text-center py-16" style="display:none">
-                    <p class="font-body text-gray-500 text-base">No washers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#washer-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-
-                <p class="font-body text-gray-500 text-sm leading-relaxed mt-10">
-                    Full specifications, capacities, dimensions, technical documents, brochures and manuals live on each product or sub-range detail page.
-                </p>
-            </div>
-        </div>
+        <x-finder category="commercial-washers" :cards="\App\Support\EquipmentCards::washerFamilies()"
+            title="Filter washer range" noun="option" empty="No washers match that combination." form="#washer-form" full-range
+            :groups="['Core Line 6000 Washer Range', 'Compact / Heavy-Duty Washer Options', 'Specialist Washing Routes']"
+            :filters="[
+                'line' => ['title' => 'Product Line', 'options' => ['Line 6000 High Spin', 'Line 6000 Normal Spin', 'ClarusVibe Variants', 'Lagoon / Wet Cleaning Variants', 'Compact / Small Business', 'Heavy-Duty Washer-Extractors', 'Semi-Professional', 'Barrier Washers']],
+                'ranges' => ['title' => 'Capacity / Range', 'options' => ['6–9 kg', '11–14 kg', '20–35 kg', '40 kg+']],
+                'tech' => ['title' => 'Control / Technology', 'more' => true, 'options' => ['ClarusVibe', 'CompassPro', 'Automatic Savings', 'Integrated Savings', 'Power Balance', 'Efficient Dosing', 'Intelligent Dosing', 'ERGOCERT']],
+            ]">
+            <p class="font-body text-gray-500 text-sm leading-relaxed mt-10">
+                Full specifications, capacities, dimensions, technical documents, brochures and manuals live on each product or sub-range detail page.
+            </p>
+        </x-finder>
     </div>
 </section>
 

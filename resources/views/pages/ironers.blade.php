@@ -315,151 +315,18 @@
 
         {{-- Ironer configurations — 8 buyer-facing cards; Ø480 cards list their available widths inside the card --}}
         @php
-            $ironerCards = \App\Support\EquipmentCards::ironerCards();
-
-            // facet option lists (fixed order) + counts derived from the cards
-            $cylOrder = ['Ø330 mm', 'Ø480 mm'];
-            $deliveryOrder = ['Front Delivery', 'Rear Delivery'];
-            $autoOrder = ['No Automation', 'Length Folding', 'Feeding & Length Folding', 'Feeding, Folding & Stacking', 'Length Folding & Integrated Feeder'];
-            $cylOpts = []; $deliveryOpts = []; $autoOpts = [];
-            foreach($ironerCards as $c) {
-                $cylOpts[$c['cyl']] = ($cylOpts[$c['cyl']] ?? 0) + 1;
-                if($c['delivery']) $deliveryOpts[$c['delivery']] = ($deliveryOpts[$c['delivery']] ?? 0) + 1;
-                if($c['auto']) $autoOpts[$c['auto']] = ($autoOpts[$c['auto']] ?? 0) + 1;
-            }
+            $cards = array_map(fn ($c) => ['topLine' => $c['cyl'], 'note' => $c['delivery']] + $c, \App\Support\EquipmentCards::ironerCards());
+            // Delivery and automation only apply to the Ø480 ironers.
+            $when = "picked.cyl.length === 0 || picked.cyl.includes('Ø480 mm')";
         @endphp
-
-        <div x-data="{
-                cyl: [],
-                delivery: [],
-                auto: [],
-                matches(c) {
-                    if (c.cyl === 'Ø330 mm') {
-                        return (this.cyl.length === 0 || this.cyl.includes('Ø330 mm')) && this.delivery.length === 0 && this.auto.length === 0;
-                    }
-                    const cy = this.cyl.length === 0 || this.cyl.includes(c.cyl);
-                    const d  = this.delivery.length === 0 || this.delivery.includes(c.delivery);
-                    const a  = this.auto.length === 0 || this.auto.includes(c.auto);
-                    return cy && d && a;
-                },
-                cards: {{ \Illuminate\Support\Js::from(array_map(fn($c) => ['cyl'=>$c['cyl'],'delivery'=>$c['delivery'],'auto'=>$c['auto']], $ironerCards)) }},
-                get count() { return this.cards.filter(c => this.matches(c)).length; },
-                clearAll() { this.cyl = []; this.delivery = []; this.auto = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter Configurations</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Cylinder Size --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Cylinder Size</p>
-                    <div class="space-y-2.5">
-                        @foreach($cylOrder as $val)
-                        @if(isset($cylOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="cyl" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $cylOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Delivery (Ø480 only) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100" x-show="cyl.length === 0 || cyl.includes('Ø480 mm')">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Delivery</p>
-                    <div class="space-y-2.5">
-                        @foreach($deliveryOrder as $val)
-                        @if(isset($deliveryOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="delivery" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $deliveryOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Automation (Ø480 only) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100" x-show="cyl.length === 0 || cyl.includes('Ø480 mm')">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Automation</p>
-                    <div class="space-y-2.5">
-                        @foreach($autoOrder as $val)
-                        @if(isset($autoOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="auto" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $autoOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'configuration' : 'configurations'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: configuration cards (widths listed inside each card) --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($ironerCards as $c)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['cyl'=>$c['cyl'],'delivery'=>$c['delivery'],'auto'=>$c['auto']]) }})" class="flex flex-col">
-                        <a href="{{ route('equipment.product', ['category' => 'ironers', 'product' => $c['slug']]) }}" class="flex items-center justify-center h-44 lg:h-48 mb-5">
-                            <img src="{{ $c['img'] }}" alt="{{ $c['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                        </a>
-                        <p class="font-body text-xs mb-1.5"><span class="font-bold text-[#148af4]">{{ $c['cyl'] }}</span>@if($c['delivery'])<span class="text-gray-400"> &middot; {{ $c['delivery'] }}</span>@endif</p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-3"><a href="{{ route('equipment.product', ['category' => 'ironers', 'product' => $c['slug']]) }}" class="hover:text-[#148af4] transition-colors">{{ $c['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $c['fit'] }}</p>
-
-                        {{-- Available sizes (widths) as options inside the card --}}
-                        <p class="font-body font-bold text-navy text-xs uppercase tracking-[0.16em] mb-2">Available sizes</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach($c['widths'] as $wd)
-                            <span class="font-body text-[11px] font-bold text-navy bg-gray-100 px-2.5 py-1 rounded">{{ $wd['w'] }} <span class="text-gray-400 font-normal">· {{ $wd['m'] }}</span></span>
-                            @endforeach
-                        </div>
-
-                        <div class="mt-auto">
-                            <a href="#ironer-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors w-full">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Ironer Advice
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                {{-- Empty state --}}
-                <div x-show="count === 0" x-cloak class="text-center py-16">
-                    <p class="font-body text-gray-500 text-base">No ironers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#ironer-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                {{-- View full range --}}
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <x-finder category="ironers" :cards="$cards" image="h-44 lg:h-48"
+            title="Filter Configurations" noun="configuration" empty="No ironers match that combination." form="#ironer-form" full-range
+            advice="Request Ironer Advice" :details="false"
+            :filters="[
+                'cyl' => ['title' => 'Cylinder Size', 'options' => ['Ø330 mm', 'Ø480 mm']],
+                'delivery' => ['title' => 'Delivery', 'when' => $when, 'options' => ['Front Delivery', 'Rear Delivery']],
+                'auto' => ['title' => 'Automation', 'when' => $when, 'options' => ['No Automation', 'Length Folding', 'Feeding & Length Folding', 'Feeding, Folding & Stacking', 'Length Folding & Integrated Feeder']],
+            ]" />
     </div>
 </section>
 

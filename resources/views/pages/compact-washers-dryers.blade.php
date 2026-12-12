@@ -548,114 +548,20 @@
         </div>
 
         @php
-            $compactModels = \App\Support\EquipmentCards::compactFamilies();
-            $route = fn ($slug) => route('equipment.product', ['category' => 'compact-washers-dryers', 'product' => $slug]);
-            $typeLabels = ['Washer' => 'Compact Washers', 'Dryer' => 'Compact Dryers'];
-            $capOrder = ['6', '7', '8'];
-            $typeOpts = []; $capOpts = [];
-            foreach ($compactModels as $m) {
-                $typeOpts[$m['type']] = ($typeOpts[$m['type']] ?? 0) + 1;
-                $capOpts[$m['cap']] = ($capOpts[$m['cap']] ?? 0) + 1;
-            }
-            $modelsJs = array_map(fn ($m) => ['type' => $m['type'], 'cap' => $m['cap']], $compactModels);
+            $cards = array_map(fn ($c) => [
+                'alt' => $c['model'].' — Electrolux Professional Generation 7000 compact '.strtolower($c['type']),
+            ] + $c, \App\Support\EquipmentCards::compactFamilies());
         @endphp
-
-        <div x-data="{
-                type: [],
-                cap: [],
-                models: {{ \Illuminate\Support\Js::from($modelsJs) }},
-                matches(m) {
-                    const tp = this.type.length === 0 || this.type.includes(m.type);
-                    const cp = this.cap.length === 0 || this.cap.includes(m.cap);
-                    return tp && cp;
-                },
-                get count() { return this.models.filter(m => this.matches(m)).length; },
-                clearAll() { this.type = []; this.cap = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter equipment</span>
-                    <button type="button" @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Product Line</p>
-                    <div class="space-y-2.5">
-                        @foreach($typeLabels as $val => $label) @if(isset($typeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="type" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $label }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $typeOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Capacity / Model Class</p>
-                    <div class="space-y-2.5">
-                        @foreach($capOrder as $val) @if(isset($capOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="cap" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }} kg</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $capOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold" aria-live="polite"><span x-text="count">{{ count($compactModels) }}</span> <span x-text="count === 1 ? 'product' : 'products'">products</span></span>
-                    <button type="button" @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: product tiles --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($compactModels as $m)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['type' => $m['type'], 'cap' => $m['cap']]) }})" class="flex flex-col" data-model="{{ $m['model'] }}">
-                        <a href="{{ $route($m['slug']) }}" class="flex items-center justify-center h-48 lg:h-56 mb-5" aria-label="View {{ $m['model'] }} details">
-                            <img src="{{ $m['img'] }}" alt="{{ $m['model'] }} — Electrolux Professional Generation 7000 compact {{ strtolower($m['type']) }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5" loading="lazy" decoding="async">
-                        </a>
-                        <p class="font-body text-xs font-bold text-[#148af4] mb-1.5">{{ $m['topLine'] }}</p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ $route($m['slug']) }}" class="hover:text-[#148af4] transition-colors">{{ $m['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $m['fit'] }}</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach(array_slice($m['badges'], 0, 4) as $b)
-                            <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                            @endforeach
-                        </div>
-                        <div class="mt-auto flex flex-col gap-2.5">
-                            <a href="#compact-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Advice
-                            </a>
-                            <a href="{{ $route($m['slug']) }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                View Details
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                <div x-show="count === 0" class="text-center py-16" style="display:none">
-                    <p class="font-body text-gray-500 text-base">No equipment matches these filters. <button type="button" @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#compact-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                <p class="font-body text-gray-400 text-xs leading-relaxed mt-10">
-                    Dryer capacities are nominal model classes; rated loads vary by filling factor. Full specifications, datasheets, brochures and manuals are available on individual model detail pages.
-                </p>
-            </div>
-        </div>
+        <x-finder category="compact-washers-dryers" :cards="$cards"
+            title="Filter equipment" noun="product" empty="No equipment matches these filters." form="#compact-form"
+            :filters="[
+                'type' => ['title' => 'Product Line', 'options' => ['Washer' => 'Compact Washers', 'Dryer' => 'Compact Dryers']],
+                'cap' => ['title' => 'Capacity / Model Class', 'options' => ['6' => '6 kg', '7' => '7 kg', '8' => '8 kg']],
+            ]">
+            <p class="font-body text-gray-400 text-xs leading-relaxed mt-10">
+                Dryer capacities are nominal model classes; rated loads vary by filling factor. Full specifications, datasheets, brochures and manuals are available on individual model detail pages.
+            </p>
+        </x-finder>
     </div>
 </section>
 
