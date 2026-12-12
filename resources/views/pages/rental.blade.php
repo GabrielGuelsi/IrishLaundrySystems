@@ -632,24 +632,4 @@ $rentalFaqs = [
     </div>
 </section>
 
-{{-- Merge rental-specific fields into message (no backend change) --}}
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var f = document.getElementById('rental-quote-form');
-    if (!f) return;
-    f.addEventListener('submit', function () {
-        var setup = f.querySelector('[name="current_setup"]');
-        var intent = f.querySelector('[name="rental_intent"]');
-        var msg = f.querySelector('[name="message"]');
-        if (!msg) return;
-        var extra = [];
-        if (setup && setup.value) extra.push('Current laundry setup: ' + setup.value);
-        if (intent && intent.value) extra.push('Considering: ' + intent.value);
-        if (extra.length) { msg.value = (msg.value ? msg.value + '\n\n' : '') + extra.join('\n'); }
-        if (setup) setup.removeAttribute('name');
-        if (intent) intent.removeAttribute('name');
-    });
-});
-</script>
-
 @endsection

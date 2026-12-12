@@ -74,7 +74,8 @@ class ContactController extends Controller
 
     /**
      * The Repairs and Services forms ask for less than the rules require and word the urgency their own
-     * way ("Urgent — …"). Fills the standard fields they leave out, so a complete form is unaffected.
+     * way ("Urgent — …"). Fills the standard fields they leave out, so a complete form is unaffected,
+     * and adds the answers that have no column of their own to the message.
      */
     private function fillMissingFields(Request $request): array
     {
@@ -103,19 +104,26 @@ class ContactController extends Controller
             };
         }
 
-        // Answers these two forms collect that have no column of their own go into the message.
-        if (in_array($request->input('page_source'), ['repairs_callout_cta', 'services_overview_cta'], true)) {
-            $extra = array_filter([
-                'Fault details' => $request->input('fault_details'),
-                'Equipment out of use' => $request->input('out_of_use'),
-                'Urgency' => isset($map['urgency']) ? $urgency : null,
-                'Recent service history' => $request->input('service_history'),
-                'Preferred contact' => $request->input('preferred_contact'),
-            ], fn ($v) => trim((string) $v) !== '');
-            $lines = array_map(fn ($k, $v) => "{$k}: {$v}", array_keys($extra), $extra);
-            if ($lines) {
-                $map['message'] = mb_substr(trim(implode("\n", $lines)."\n\n".$request->input('message', '')), 0, 2000);
-            }
+        // Answers that have no column of their own go into the message, so they reach the email.
+        $extra = array_filter([
+            'Fault details' => $request->input('fault_details'),
+            'Equipment out of use' => $request->input('out_of_use'),
+            'Urgency' => isset($map['urgency']) ? $urgency : null,
+            'Recent service history' => $request->input('service_history'),
+            'Preferred contact' => $request->input('preferred_contact'),
+            'Number of sites' => $request->input('site_count'),
+            'Help needed with' => $request->input('help_with'),
+            'Looked at before' => $request->input('looked_before'),
+            'Machine currently working' => $request->input('machine_working'),
+            'Current issue or maintenance need' => $request->input('issue'),
+            'Current laundry setup' => $request->input('current_setup'),
+            'Considering' => $request->input('rental_intent'),
+        ], fn ($v) => is_string($v) && trim($v) !== '');
+        if ($extra) {
+            // Choice values such as "parts_or_repair" read as "Parts or repair"; typed text is kept as written.
+            $readable = fn ($v) => preg_match('/^[a-z0-9_]+$/', trim($v)) ? ucfirst(str_replace('_', ' ', trim($v))) : trim($v);
+            $lines = array_map(fn ($k, $v) => "{$k}: ".$readable($v), array_keys($extra), $extra);
+            $map['message'] = mb_substr(trim(implode("\n", $lines)."\n\n".$request->input('message', '')), 0, 2000);
         }
 
         return $map;

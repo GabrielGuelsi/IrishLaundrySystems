@@ -18,6 +18,13 @@ class EnquiryFormsTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Fields saved in a column of their own (or only used to route the request). */
+    private const COLUMNS = [
+        'name', 'company', 'email', 'phone', 'location', 'sector', 'equipment', 'equipment_brand', 'machine_type',
+        'model_number', 'serial_number', 'part_required', 'request_type', 'urgency', 'message', 'gdpr_consent',
+        'marketing_consent', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'page_source',
+    ];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -94,6 +101,15 @@ class EnquiryFormsTest extends TestCase
                 $this->assertSame($data['page_source'], $row->page_source, $path);
                 foreach (['equipment_brand', 'machine_type', 'model_number', 'part_required'] as $field) {
                     $this->assertSame($data[$field] ?? null, $row->$field, "$path $field");
+                }
+
+                // An answer with no column of its own must reach the message, or ILS never sees it.
+                foreach (array_diff_key($data, array_flip(self::COLUMNS)) as $field => $value) {
+                    if (trim($value) === '' || in_array($field, ['equipment_type', 'equipment_model'], true)) {
+                        continue;
+                    }
+                    $readable = preg_match('/^[a-z0-9_]+$/', $value) ? ucfirst(str_replace('_', ' ', $value)) : $value;
+                    $this->assertStringContainsString($readable, (string) $row->message, "$path $field");
                 }
             }
         }
