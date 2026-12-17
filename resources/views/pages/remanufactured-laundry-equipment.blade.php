@@ -9,6 +9,7 @@
     $img = '/images/pages/rvive/';
     $ogImage = url($img.'social-1200x630.jpg');
     $htmlLang = 'en-IE';
+    $hideStickyBar = true; // the V4 brief asks for no phone call-to-action
     $campaign = 'https://www.electroluxprofessional.com/remanufactured-commercial-washer/';
     $sevenRs = 'Electrolux Professional’s 7Rs. Redesign, remanufacture, reduce, return and reclaim, recycle, reuse and repair.';
     $wrap = 'max-w-7xl mx-auto px-6 sm:px-10';

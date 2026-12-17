@@ -97,7 +97,7 @@ class ContactController extends Controller
             $map['equipment'] = trim($request->input('equipment_type', '').' '.$request->input('equipment_model', ''));
         }
         if (! $filled('request_type')) {
-            $map['request_type'] = $request->input('page_source') === 'repairs_callout_cta' ? 'breakdown' : 'other';
+            $map['request_type'] = 'other';
         }
 
         $urgency = (string) $request->input('urgency', '');

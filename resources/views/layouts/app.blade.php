@@ -152,7 +152,9 @@
 
     @include('components.footer')
 
+    @unless ($hideStickyBar ?? false)
     @include('components.mobile-sticky-bar')
+    @endunless
 
     @include('components.cookie-consent')
 

@@ -544,7 +544,7 @@ $faqs = [
             <p class="font-heading font-bold text-navy text-xl leading-snug mb-1">Request a Call-Out</p>
             <p class="font-body text-gray-500 text-sm leading-relaxed mb-6">We aim to respond within 24 hours.</p>
             @include('components.form-feedback', ['target' => 'repairs-form'])
-            <x-form look="compact" source="repairs_callout_cta" class="space-y-3">
+            <x-form look="compact" source="repairs_callout_cta" request-type="breakdown" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <x-form.field name="name" placeholder="Name *" />
                     <x-form.field name="company" :required="false" placeholder="Organisation" />

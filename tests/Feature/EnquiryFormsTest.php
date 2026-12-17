@@ -138,6 +138,12 @@ class EnquiryFormsTest extends TestCase
         Mail::assertSent(ContactRequest::class, fn ($mail) => $mail->envelope()->subject === 'New ILS Enquiry — R+vive information from Test');
     }
 
+    public function test_repairs_form_arrives_as_a_breakdown(): void
+    {
+        $form = $this->dom($this->get(route('repairs'))->getContent());
+        $this->assertSame('breakdown', $form->evaluate('string(//div[@id="repairs-form"]//input[@name="request_type"]/@value)'));
+    }
+
     public function test_every_sector_option_is_accepted(): void
     {
         Mail::fake();
