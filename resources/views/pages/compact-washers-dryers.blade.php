@@ -388,38 +388,12 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                ['title' => 'Repairs &amp; Call-Outs',  'text' => 'Engineering support when a washer or dryer fault interrupts daily laundry.', 'cta' => 'Request Call-Out', 'route' => route('repairs'), 'img' => '/images/shared/repairs-callouts.webp', 'pos' => '50% 35%'],
-                ['title' => 'Preventive Maintenance',   'text' => 'Planned servicing to help reduce avoidable disruption and keep equipment in good working order.', 'cta' => 'View Maintenance Options', 'route' => route('service-contracts'), 'img' => '/images/shared/service-contracts-hero.webp', 'pos' => '90% 35%'],
-                ['title' => 'Equipment Rental',         'text' => 'Lower upfront cost for selected equipment, with support under the rental agreement.', 'cta' => 'See Rental Options', 'route' => route('rental'), 'img' => '/images/shared/td6-11-multihousing-room-front.webp', 'pos' => '66% center'],
-                ['title' => 'Support &amp; Aftercare',  'text' => 'Service history, follow-up guidance and parts support where required.', 'cta' => 'Explore Support Options', 'route' => route('parts-aftercare'), 'img' => '/images/shared/services-overview-hero-portrait.jpg', 'pos' => 'center center'],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags(html_entity_decode($card['title'])) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};" loading="lazy" decoding="async">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            ['title' => 'Repairs &amp; Call-Outs',  'text' => 'Engineering support when a washer or dryer fault interrupts daily laundry.', 'cta' => 'Request Call-Out', 'route' => route('repairs'), 'img' => '/images/shared/repairs-callouts.webp', 'pos' => '50% 35%'],
+            ['title' => 'Preventive Maintenance',   'text' => 'Planned servicing to help reduce avoidable disruption and keep equipment in good working order.', 'cta' => 'View Maintenance Options', 'route' => route('service-contracts'), 'img' => '/images/shared/service-contracts-hero.webp', 'pos' => '90% 35%'],
+            ['title' => 'Equipment Rental',         'text' => 'Lower upfront cost for selected equipment, with support under the rental agreement.', 'cta' => 'See Rental Options', 'route' => route('rental'), 'img' => '/images/shared/td6-11-multihousing-room-front.webp', 'pos' => '66% center'],
+            ['title' => 'Support &amp; Aftercare',  'text' => 'Service history, follow-up guidance and parts support where required.', 'cta' => 'Explore Support Options', 'route' => route('parts-aftercare'), 'img' => '/images/shared/services-overview-hero-portrait.jpg', 'pos' => 'center center'],
+        ]" />
     </div>
 </section>
 

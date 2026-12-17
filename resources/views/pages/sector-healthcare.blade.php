@@ -267,73 +267,40 @@
         </div>
 
         <!-- 4-column card grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-
-            @foreach([
-                [
-                    'title'  => 'Repairs &amp; Call-Outs',
-                    'text'   => 'For urgent equipment faults that interrupt essential healthcare laundry operations.',
-                    'cta'    => 'Request Call-Out',
-                    'route'  => route('repairs'),
-                    'img'    => '/images/pages/services/support-aftercare-hero.webp',
-                    'pos'    => 'center 40%',
-                ],
-                [
-                    'title'  => 'Preventive Maintenance',
-                    'text'   => 'For planned servicing that keeps healthcare laundry equipment performing day after day.',
-                    'cta'    => 'View Preventive Maintenance',
-                    'route'  => route('service-contracts'),
-                    'img'    => '/images/shared/service-contracts-hero.webp',
-                    'pos'    => '90% 35%',
-                ],
-                [
-                    'title'  => 'Equipment Rental',
-                    'text'   => 'For additional capacity, temporary replacement or planned equipment upgrades.',
-                    'cta'    => 'See Rental Options',
-                    'route'  => route('rental'),
-                    'img'    => '/images/pages/sectors/How-barrier-washers-can-help-maximize-OPL-hygiene-and-safety_phone.webp',
-                    'pos'    => 'center center',
-                ],
-                [
-                    'title'  => 'Support &amp; Aftercare',
-                    'text'   => 'For ongoing technical support, parts guidance and long-term equipment care.',
-                    'cta'    => 'Explore Support Options',
-                    'route'  => route('parts-aftercare'),
-                    'img'    => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'    => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block h-[280px] sm:h-[360px] lg:h-[400px]">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                {{-- Default gradient --}}
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                {{-- Hover overlay --}}
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                {{-- Content --}}
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    {{-- Description (slides up on hover) --}}
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    {{-- Title (always visible) --}}
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    {{-- Button (always visible) --}}
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-start gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-
-        </div>
+        <x-support-cards height="h-[280px] sm:h-[360px] lg:h-[400px]" button="items-start" :cards="[
+            [
+                'title'  => 'Repairs &amp; Call-Outs',
+                'text'   => 'For urgent equipment faults that interrupt essential healthcare laundry operations.',
+                'cta'    => 'Request Call-Out',
+                'route'  => route('repairs'),
+                'img'    => '/images/pages/services/support-aftercare-hero.webp',
+                'pos'    => 'center 40%',
+            ],
+            [
+                'title'  => 'Preventive Maintenance',
+                'text'   => 'For planned servicing that keeps healthcare laundry equipment performing day after day.',
+                'cta'    => 'View Preventive Maintenance',
+                'route'  => route('service-contracts'),
+                'img'    => '/images/shared/service-contracts-hero.webp',
+                'pos'    => '90% 35%',
+            ],
+            [
+                'title'  => 'Equipment Rental',
+                'text'   => 'For additional capacity, temporary replacement or planned equipment upgrades.',
+                'cta'    => 'See Rental Options',
+                'route'  => route('rental'),
+                'img'    => '/images/pages/sectors/How-barrier-washers-can-help-maximize-OPL-hygiene-and-safety_phone.webp',
+                'pos'    => 'center center',
+            ],
+            [
+                'title'  => 'Support &amp; Aftercare',
+                'text'   => 'For ongoing technical support, parts guidance and long-term equipment care.',
+                'cta'    => 'Explore Support Options',
+                'route'  => route('parts-aftercare'),
+                'img'    => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'    => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 
@@ -792,111 +759,7 @@
         ];
         @endphp
 
-        <div
-            x-data="{
-                active: 0,
-                count: 4,
-                timer: null,
-                next()  { this.active = (this.active + 1) % this.count; this.restart(); },
-                prev()  { this.active = (this.active - 1 + this.count) % this.count; this.restart(); },
-                go(i)   { this.active = i; this.restart(); },
-                restart() { clearInterval(this.timer); this.timer = setInterval(() => this.next(), 5000); },
-            }"
-            x-init="timer = setInterval(() => next(), 5000)"
-            class="relative"
-        >
-            {{-- Slides --}}
-            <div class="grid [&>*]:[grid-area:1/1]">
-                @foreach($dosingProducts as $i => $p)
-                <div
-                    class="transition-opacity duration-500"
-                    :class="active === {{ $i }} ? 'opacity-100' : 'opacity-0 pointer-events-none'"
-                >
-                    <div class="grid grid-cols-1 lg:grid-cols-12" style="min-height:340px;">
-
-                        {{-- Left: context photo — one at a time, alternates per slide (detergentdoser first) --}}
-                        <div class="lg:col-span-3 overflow-hidden pt-8 lg:pt-10" style="align-self:start;">
-                            <img src="{{ $p['scene'] ?? ($i % 2 === 0 ? '/images/pages/sectors/detergentdoser.webp' : '/images/shared/Laundry-Double-Banner-965x965-1.webp') }}"
-                                 alt="Electrolux Professional laundry equipment"
-                                 class="w-full object-cover object-center" style="height:260px;">
-                        </div>
-
-                        {{-- Right: product name + tabs indicator + description + unit image --}}
-                        <div class="lg:col-span-9 flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-
-                            {{-- Tab indicators (product selector) --}}
-                            <div class="mobile-dosing-tabs flex gap-1 border-b border-gray-100 mb-6 overflow-x-auto">
-                                @foreach($dosingProducts as $j => $tab)
-                                <button @click="go({{ $j }})"
-                                        :class="active === {{ $j }} ? 'border-b-2 border-navy text-navy font-bold' : 'text-gray-400 hover:text-navy'"
-                                        class="font-heading text-sm pb-3 pr-6 transition-colors whitespace-nowrap">
-                                    {{ $tab['name'] }}
-                                </button>
-                                @endforeach
-                            </div>
-
-                            {{-- Content + unit image side by side --}}
-                            <div class="flex flex-col sm:flex-row gap-6 items-start flex-1">
-
-                                {{-- Copy --}}
-                                <div class="flex-1">
-                                    <p class="font-body font-bold text-[#148af4] text-sm mb-2">{{ $p['label'] }}</p>
-                                    <p class="font-body text-gray-600 text-base leading-relaxed mb-5">{{ $p['body'] }}</p>
-                                    <div class="flex flex-wrap items-center gap-4 sm:gap-8">
-                                        @if(in_array('clarusvibe', $p['logos'] ?? []))
-                                        <img src="/images/shared/clarusvibeicon.webp" alt="ClarusVibe" class="h-12 w-auto object-contain opacity-80">
-                                        @endif
-                                        @if(in_array('compasspro', $p['logos'] ?? []))
-                                        <img src="/images/shared/Compass-Pro_1-300x88.webp" alt="CompassPro" class="h-12 w-auto object-contain opacity-80">
-                                        @endif
-                                    </div>
-                                </div>
-
-                                {{-- Unit image --}}
-                                @if($p['img'])
-                                <div class="flex-shrink-0 w-full max-w-[220px] sm:max-w-none sm:w-56 lg:w-80 mx-auto flex items-center justify-center">
-                                    <img src="{{ $p['img'] }}" alt="{{ $p['name'] }}"
-                                         class="w-full h-auto object-contain">
-                                </div>
-                                @else
-                                <div class="flex-shrink-0 w-32 lg:w-44 flex items-center justify-center">
-                                    <div class="w-24 h-24 rounded-2xl bg-[#f7f8fa] border border-gray-100 flex items-center justify-center">
-                                        <span class="font-heading font-bold text-navy/30 text-xs text-center leading-tight px-2">{{ $p['name'] }}</span>
-                                    </div>
-                                </div>
-                                @endif
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-                @endforeach
-            </div>
-
-            {{-- Prev / Next buttons --}}
-            <button @click="prev()"
-                    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-            </button>
-            <button @click="next()"
-                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-            </button>
-
-            {{-- Dot navigation --}}
-            <div class="flex items-center justify-center gap-2 mt-3">
-                @foreach($dosingProducts as $i => $p)
-                <button
-                    @click="go({{ $i }})"
-                    :class="active === {{ $i }} ? 'bg-[#148af4] w-6' : 'bg-navy/20 hover:bg-navy/40 w-2'"
-                    class="h-2 rounded-full transition-all duration-300">
-                </button>
-                @endforeach
-            </div>
-
-        </div>
+        <x-dosing-carousel :products="$dosingProducts" :reveal="false" tabs="mobile-dosing-tabs flex gap-1 border-b border-gray-100 mb-6 overflow-x-auto" logos="gap-4 sm:gap-8" />
 
         {{-- CTA --}}
         <div class="mt-4 text-center">
