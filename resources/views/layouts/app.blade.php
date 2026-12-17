@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ $htmlLang ?? 'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,10 @@
     @yield('meta')
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
+
+    @if ($seo['noindex'] ?? false)
+    <meta name="robots" content="noindex, nofollow">
+    @endif
 
     <!-- Canonical + Open Graph / Twitter -->
     <link rel="canonical" href="{{ url()->current() }}">
@@ -131,7 +135,7 @@
                         if (el) el.value = finalUtm[k] || '';
                     });
                     var pageEl = form.querySelector('input[name="page_source"]');
-                    if (pageEl) pageEl.value = window.location.pathname;
+                    if (pageEl && !form.hasAttribute('data-keep-source')) pageEl.value = window.location.pathname;
                 });
             });
         })();

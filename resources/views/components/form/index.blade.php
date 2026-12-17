@@ -5,7 +5,8 @@
     requestType, urgency, location   sent as hidden fields when the form does not ask for them
     look, ids       read by <x-form.field> and <x-form.consent> inside: visual style, and prefix for field ids
 
-    data-utm: the layout script fills the utm_* fields from the visitor's campaign link.
+    data-utm: the layout script fills the utm_* fields from the visitor's campaign link and replaces page_source
+    with the page address, unless the form has data-keep-source.
 --}}
 @props(['source', 'requestType' => null, 'urgency' => null, 'location' => null, 'look' => 'soft', 'ids' => null])
 <form action="{{ route('contact.submit') }}" method="POST" data-utm {{ $attributes }}>

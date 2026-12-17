@@ -47,7 +47,7 @@
             <div class="row"><span class="label">Name</span><span class="value">{{ $data['name'] }}</span></div>
             <div class="row"><span class="label">Company</span><span class="value">{{ $data['company'] }}</span></div>
             <div class="row"><span class="label">Email</span><span class="value"><a href="mailto:{{ $data['email'] }}" style="color:#2d5f8a;">{{ $data['email'] }}</a></span></div>
-            <div class="row"><span class="label">Phone</span><span class="value"><a href="tel:{{ $data['phone'] }}" style="color:#2d5f8a;">{{ $data['phone'] }}</a></span></div>
+            <div class="row"><span class="label">Phone</span><span class="value">@if (preg_match('/\d/', $data['phone']))<a href="tel:{{ $data['phone'] }}" style="color:#2d5f8a;">{{ $data['phone'] }}</a>@else{{ $data['phone'] }}@endif</span></div>
             <div class="row"><span class="label">Location / County</span><span class="value">{{ $data['location'] }}</span></div>
         </div>
 

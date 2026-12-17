@@ -424,6 +424,26 @@
     </div>
 </section>
 
+{{-- R+vive: an innovation story, not a product category --}}
+<section class="bg-white pb-20 lg:pb-28">
+    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="relative overflow-hidden rounded-2xl bg-navy reveal">
+            <img src="/images/pages/rvive/forest-hero.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(1,30,65,0.97),rgba(1,30,65,0.8) 45%,rgba(1,30,65,0.15) 90%);"></div>
+            <div class="relative p-8 lg:p-12 max-w-3xl">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-3xl lg:text-4xl leading-tight text-balance mb-3">Electrolux Professional R+vive</h2>
+                <p class="font-body text-white/90 text-base leading-relaxed mb-6 text-pretty">
+                    Discover how Electrolux Professional is giving commercial washers a second life through remanufacturing.
+                </p>
+                <a href="{{ route('equipment.category', 'remanufactured-laundry-equipment') }}" data-ga-cta="hub-rvive"
+                   class="inline-flex items-center gap-2 bg-white hover:bg-white/90 text-navy font-body font-bold px-5 py-3 rounded-lg text-sm transition-colors duration-200">
+                    Explore R+vive <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- 7. EQUIPMENT ACCESS & VALUE STRIP -->
 <section class="relative overflow-hidden" style="background-color:#148af4; min-height:340px;">
     <div class="absolute inset-y-0 right-0 hidden lg:block" style="width:40%;">

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Http\Controllers\ContactController;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -29,8 +30,13 @@ class ContactRequest extends Mailable
         $urgency     = $this->data['urgency'] ?? '';
         $prefix      = ($urgency === 'today') ? '[URGENT] ' : '';
 
+        if (($this->data['page_source'] ?? '') === ContactController::RVIVE) {
+            $requestType = ContactController::RVIVE;
+        }
+        $from = $this->data['company'] ?? 'Unknown';
+
         return new Envelope(
-            subject: $prefix . 'New ILS Enquiry — ' . $requestType . ' from ' . ($this->data['company'] ?? 'Unknown'),
+            subject: $prefix . 'New ILS Enquiry — ' . $requestType . ' from ' . ($from === 'Not specified' ? $this->data['name'] : $from),
             replyTo: [new Address($this->data['email'], $this->data['name'])],
         );
     }

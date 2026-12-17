@@ -111,7 +111,7 @@ class PagesTest extends TestCase
 
     public function test_unknown_pages_return_404(): void
     {
-        foreach (['/not-a-page', '/equipment/not-a-category', '/equipment/not-a-category/x', '/equipment/remanufactured-washers/x', '/resources/not-a-post'] as $path) {
+        foreach (['/not-a-page', '/equipment/not-a-category', '/equipment/not-a-category/x', '/equipment/remanufactured-laundry-equipment/x', '/resources/not-a-post'] as $path) {
             $this->get($path)->assertNotFound();
         }
     }

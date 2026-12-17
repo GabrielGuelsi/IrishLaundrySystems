@@ -7,9 +7,13 @@ use App\Models\ContactSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
 {
+    /** page_source of the R+vive page, whose form only asks for name, company (optional), email and message. */
+    public const RVIVE = 'R+vive information';
+
     public function submit(Request $request)
     {
         // Only successful sends count, so visitors fixing validation errors are never blocked.
@@ -23,9 +27,8 @@ class ContactController extends Controller
                 ->withErrors(['rate_limit' => "Too many requests from this connection. Please try again in {$minutes} minutes or call us on +353 1 491 0402."]);
         }
 
-        $request->merge($this->fillMissingFields($request));
-
-        $validated = $request->validate([
+        // Checked on a copy, so after an error the form gets back exactly what the visitor typed.
+        $validated = Validator::make(array_merge($request->all(), $this->fillMissingFields($request)), [
             'name'          => 'required|string|max:255',
             'company'       => 'required|string|max:255',
             'email'         => 'required|email|max:255',
@@ -40,7 +43,7 @@ class ContactController extends Controller
             'part_required'   => 'nullable|string|max:255',
             'request_type'  => 'required|string|in:contract,rental,breakdown,parts,equipment_quote,other',
             'urgency'       => 'required|string|in:today,24_48h,this_week,planning',
-            'message'           => 'nullable|string|max:2000',
+            'message'           => ($request->input('page_source') === self::RVIVE ? 'required' : 'nullable').'|string|max:2000',
             'gdpr_consent'      => 'required|accepted',
             'marketing_consent' => 'nullable|boolean',
             'utm_source'    => 'nullable|string|max:100',
@@ -51,7 +54,7 @@ class ContactController extends Controller
             'page_source'   => 'nullable|string|max:255',
             'photos'        => 'nullable|array|max:5',
             'photos.*'      => 'image|mimes:jpeg,jpg,png,webp|max:8192',
-        ]);
+        ])->validate();
 
         // Uploaded photos are emailed as attachments, not stored on the submission row.
         $photos  = $request->file('photos', []);
@@ -86,6 +89,9 @@ class ContactController extends Controller
             if (! $filled($field)) {
                 $map[$field] = $default;
             }
+        }
+        if ($request->input('page_source') === self::RVIVE) {
+            $map['phone'] = 'Not requested';
         }
         if (! $filled('equipment') && ($filled('equipment_type') || $filled('equipment_model'))) {
             $map['equipment'] = trim($request->input('equipment_type', '').' '.$request->input('equipment_model', ''));

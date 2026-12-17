@@ -18,6 +18,8 @@ class EnquiryFormsTest extends TestCase
 {
     use RefreshDatabase;
 
+    private const RVIVE = '/equipment/remanufactured-laundry-equipment';
+
     /** Fields saved in a column of their own (or only used to route the request). */
     private const COLUMNS = [
         'name', 'company', 'email', 'phone', 'location', 'sector', 'equipment', 'equipment_brand', 'machine_type',
@@ -79,6 +81,7 @@ class EnquiryFormsTest extends TestCase
         Mail::fake();
         $sent = 0;
         $paths = array_filter($this->sitemapPaths(), fn ($p) => substr_count($p, '/') < 3);
+        $paths = array_unique([...$paths, self::RVIVE]); // not in the sitemap until ILS approves it
 
         foreach ($paths as $path) {
             [$dom, $forms] = $this->formsOn($path);
@@ -118,6 +121,23 @@ class EnquiryFormsTest extends TestCase
         Mail::assertSent(ContactRequest::class, $sent);
     }
 
+    public function test_rvive_form_needs_only_name_email_and_message(): void
+    {
+        Mail::fake();
+        $this->get(self::RVIVE)->assertOk()->assertSee('content="noindex, nofollow"', false)
+            ->assertSee('data-keep-source', false); // or the layout script changes the page_source the server looks for
+        $this->assertNotContains(self::RVIVE, $this->sitemapPaths());
+
+        $data = ['name' => 'Test', 'company' => '', 'email' => 'visitor@example.com', 'message' => 'A question', 'gdpr_consent' => '1', 'page_source' => 'R+vive information'];
+        $this->from(self::RVIVE)->post('/contact', ['message' => ''] + $data)->assertSessionHasErrors('message');
+        $this->assertEmpty(session()->getOldInput('company')); // nothing filled in on the visitor's behalf
+        $this->from(self::RVIVE)->post('/contact', ['email' => 'nope'] + $data)->assertSessionHasErrors('email');
+        $this->from(self::RVIVE)->post('/contact', $data)->assertSessionHasNoErrors();
+
+        Mail::assertSentCount(1);
+        Mail::assertSent(ContactRequest::class, fn ($mail) => $mail->envelope()->subject === 'New ILS Enquiry — R+vive information from Test');
+    }
+
     public function test_every_sector_option_is_accepted(): void
     {
         Mail::fake();
@@ -145,7 +165,7 @@ class EnquiryFormsTest extends TestCase
             '/', '/services', '/preventive-maintenance', '/equipment-rental', '/repairs-call-outs', '/support-aftercare',
             '/sectors/healthcare', '/sectors/hospitality', '/sectors/care-facilities', '/sectors/commercial-industrial',
             '/equipment', '/electrolux-partnership', '/about', '/contact', '/resources', '/request-assessment',
-            ...array_map(fn ($c) => "/equipment/$c", ['compact-washers-dryers', 'commercial-washers', 'remanufactured-washers', 'tumble-dryers', 'ironers', 'finishing-equipment', 'drying-cabinets', 'barrier-washers', 'semi-professional', 'wet-cleaning', 'accessories', 'one-connected']),
+            ...array_map(fn ($c) => "/equipment/$c", ['compact-washers-dryers', 'commercial-washers', 'remanufactured-laundry-equipment', 'tumble-dryers', 'ironers', 'finishing-equipment', 'drying-cabinets', 'barrier-washers', 'semi-professional', 'wet-cleaning', 'accessories', 'one-connected']),
         ] as $path) {
             $this->assertCount(1, $this->formsOn($path)[1], $path);
         }

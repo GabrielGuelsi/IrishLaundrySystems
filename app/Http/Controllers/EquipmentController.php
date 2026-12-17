@@ -8,7 +8,7 @@ use App\Models\Equipment;
 class EquipmentController extends Controller
 {
     /** Pages under /equipment that are not product categories (each has its own view, like the categories). */
-    private const OTHER_PAGES = ['remanufactured-washers', 'one-connected'];
+    private const OTHER_PAGES = ['remanufactured-laundry-equipment', 'one-connected'];
 
     public function category(string $category)
     {

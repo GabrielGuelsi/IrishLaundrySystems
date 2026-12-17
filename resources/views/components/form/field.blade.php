@@ -52,6 +52,12 @@
             'w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent',
             'placeholder-gray-400', 'cursor-pointer', 'resize-none leading-relaxed',
         ],
+        // On a navy section.
+        'navy' => [
+            'block font-body font-bold text-sm text-white mb-1.5', 'text-white/70',
+            'w-full bg-white border border-[#aac1d7] rounded-md px-3 py-2.5 text-base font-body text-navy focus:outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white',
+            '', 'cursor-pointer', 'resize-y min-h-[110px] leading-relaxed',
+        ],
         // No labels: the placeholder names the field.
         'compact' => [
             null, null,

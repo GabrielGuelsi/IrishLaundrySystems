@@ -93,7 +93,6 @@
                         <a href="{{ route('equipment') }}" class="block px-4 py-2.5 text-sm font-body text-navy hover:bg-bg hover:text-orange font-bold">Equipment Hub</a>
                         <a href="{{ route('equipment.category', 'compact-washers-dryers') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Compact Washers &amp; Dryers</a>
                         <a href="{{ route('equipment.category', 'commercial-washers') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Commercial Washers</a>
-                        <a href="{{ route('equipment.category', 'remanufactured-washers') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Remanufactured Washers</a>
                         <a href="{{ route('equipment.category', 'barrier-washers') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Barrier Washers</a>
                         <a href="{{ route('equipment.category', 'tumble-dryers') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Commercial Dryers</a>
                         <a href="{{ route('equipment.category', 'drying-cabinets') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Drying Cabinets</a>
@@ -103,6 +102,7 @@
                         <a href="{{ route('equipment.category', 'semi-professional') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Semi-Professional / myPRO</a>
                         <a href="{{ route('equipment.category', 'accessories') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">Accessories &amp; Consumables</a>
                         <a href="{{ route('equipment.category', 'one-connected') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">OnE Connected</a>
+                        <a href="{{ route('equipment.category', 'remanufactured-laundry-equipment') }}" class="block px-4 py-2.5 text-sm font-body text-gray-700 hover:bg-bg hover:text-orange">R+vive | Circular Manufacturing</a>
                     </div></div>
                 </div>
 
@@ -226,7 +226,6 @@
                     <a href="{{ route('equipment') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Equipment Hub</a>
                     <a href="{{ route('equipment.category', 'compact-washers-dryers') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Compact Washers &amp; Dryers</a>
                     <a href="{{ route('equipment.category', 'commercial-washers') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Commercial Washers</a>
-                    <a href="{{ route('equipment.category', 'remanufactured-washers') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Remanufactured Washers</a>
                     <a href="{{ route('equipment.category', 'barrier-washers') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Barrier Washers</a>
                     <a href="{{ route('equipment.category', 'tumble-dryers') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Commercial Dryers</a>
                     <a href="{{ route('equipment.category', 'drying-cabinets') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Drying Cabinets</a>
@@ -236,6 +235,7 @@
                     <a href="{{ route('equipment.category', 'semi-professional') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Semi-Professional / myPRO</a>
                     <a href="{{ route('equipment.category', 'accessories') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">Accessories &amp; Consumables</a>
                     <a href="{{ route('equipment.category', 'one-connected') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">OnE Connected</a>
+                    <a href="{{ route('equipment.category', 'remanufactured-laundry-equipment') }}" class="block py-2.5 text-sm text-navy/60 hover:text-navy font-light transition-colors">R+vive | Circular Manufacturing</a>
                 </div>
             </div>
 

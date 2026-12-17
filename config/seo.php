@@ -118,10 +118,12 @@ return [
             'crumb' => 'Compact Washers & Dryers',
             'sitemap' => ['monthly', '0.7'],
         ],
-        '/equipment/remanufactured-washers' => [
-            'title' => 'Remanufactured Commercial Washers Ireland | R+vive | ILS',
-            'description' => 'Electrolux Professional R+vive remanufactured commercial washers: fully rebuilt, tested and certified to perform like a new Line 6000 machine. Advice, installation and support in Ireland.',
-            'sitemap' => ['monthly', '0.6'],
+        // Not approved by ILS yet. To publish it, replace 'noindex' with 'sitemap' => ['monthly', '0.6'].
+        '/equipment/remanufactured-laundry-equipment' => [
+            'title' => 'R+vive | Circular Manufacturing | Irish Laundry Systems',
+            'description' => 'Discover Electrolux Professional R+vive and how industrial remanufacturing gives commercial washers a second life by recovering and reusing components.',
+            'crumb' => 'R+vive',
+            'noindex' => true,
         ],
         '/equipment/semi-professional' => [
             'title' => 'Semi-Professional Laundry Equipment Ireland | myPRO XL',
