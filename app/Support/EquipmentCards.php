@@ -353,6 +353,48 @@ class EquipmentCards
     /** Placeholder the finishing page shows on a card with no model photo yet. */
     public const FINISHING_PLACEHOLDER = '/images/logo/electrolux-partner.png';
 
+    /** Pictures stored on products that had no photo of their own. */
+    private const STAND_INS = [
+        self::FINISHING_PLACEHOLDER,
+        '/images/pages/commercial-washers/commercialwasher.webp',
+        '/images/pages/dryers/line6000-tumble-dryer.webp',
+    ];
+
+    /** Photo of the exact model, or of the card whose range covers it, for products stored with a stand-in. */
+    private const MODEL_PHOTOS = [
+        'wh6-6'         => '/images/pages/commercial-washers/WH6-6.webp',
+        'wh6-7'         => '/images/pages/commercial-washers/WH6-7.webp',
+        'wh6-14'        => '/images/pages/commercial-washers/WH6-14.webp',
+        'wh6-27'        => '/images/pages/commercial-washers/WH6-27.webp',
+        'wh6-27lac'     => '/images/pages/wet-cleaning/WH6-27LAC.webp',
+        'ws6-8'         => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg',
+        'ws6-9'         => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg',
+        'ws6-11'        => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg',
+        'ws6-14'        => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg',
+        'td6-7'         => '/images/pages/dryers/TD6-7.jpg',
+        'td6-20'        => '/images/pages/dryers/TD6-16.jpg',
+        'td6-37'        => '/images/pages/dryers/TD6-30.jpg',
+        'td6-60sld'     => '/images/pages/dryers/TD6-45SLD.jpg',
+        'td6-17s'       => '/images/pages/dryers/TD6-17S.jpg',
+        'td6-24s'       => '/images/pages/dryers/TD6-17S.jpg',
+        'quickdry-qdc'  => '/images/pages/dryers/Quickdry Condense.jpg',
+        't4900cr'       => '/images/pages/dryers/T4900CR.jpg',
+        't41200cr'      => '/images/pages/dryers/T4900CR.jpg',
+    ];
+
+    /** The photo a product page should show in place of a stored stand-in; null to keep the stored one. */
+    public static function photoInsteadOf(string $stored, string $category, string $slug): ?string
+    {
+        if (! in_array($stored, self::STAND_INS, true)) {
+            return null;
+        }
+        if ($stored === self::FINISHING_PLACEHOLDER) {
+            return collect(self::cardsFor($category))->firstWhere('slug', $slug)['img'] ?? null;
+        }
+
+        return self::MODEL_PHOTOS[$slug] ?? null;
+    }
+
     /** A finishing model's photo in images/pages/finishing-equipment/, by model code; null if none yet. */
     public static function finishingModelImage(string $code): ?string
     {
