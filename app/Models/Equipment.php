@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\EquipmentCards;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -57,6 +58,14 @@ class Equipment extends Model
         return \App\Support\EquipmentCards::siteCard((string) $this->category, (string) $this->slug);
     }
 
+    /** The stored photo, or the machine's real one where only a stand-in was stored. */
+    public function getPhotoPathAttribute(): ?string
+    {
+        $photo = EquipmentCards::photoInsteadOf('/'.$this->image_path, (string) $this->category, (string) $this->slug);
+
+        return $photo ? ltrim($photo, '/') : $this->image_path;
+    }
+
     /**
      * Usable image URL regardless of how image_path was stored:
      * - seed/config style lives under public/ (e.g. "images/equipment/x.webp")
@@ -64,7 +73,7 @@ class Equipment extends Model
      */
     public function getImageUrlAttribute(): string
     {
-        $path = $this->image_path;
+        $path = $this->photo_path;
 
         if (! $path) {
             return '';

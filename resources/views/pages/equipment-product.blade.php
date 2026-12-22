@@ -57,7 +57,7 @@
             <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
                 @if ($imagePath)
                 {{-- Same machine height on every product page; ironers are wide and already match each other --}}
-                @php $cropped = $categorySlug === 'ironers' ? null : \App\Support\MachinePhoto::cropped('/'.$item->image_path); @endphp
+                @php $cropped = $categorySlug === 'ironers' ? null : \App\Support\MachinePhoto::cropped('/'.$item->photo_path); @endphp
                 <img src="{{ $cropped ?? asset($imagePath) }}" alt="{{ $product }}" class="{{ $cropped ? 'h-[260px] lg:h-[300px] max-w-full' : 'max-h-[300px] lg:max-h-[420px]' }} w-auto object-contain">
                 @endif
             </div>
