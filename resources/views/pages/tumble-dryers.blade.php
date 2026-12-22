@@ -352,10 +352,10 @@
 
         @php
         $rangeCards = [
-            ['name' => 'Line 6000 Tumble Dryers', 'copy' => 'Main commercial dryer range for busy laundry rooms where drying performance, controls and fabric care matter every day.', 'cta' => 'View Dryer Range', 'route' => '#dryer-range', 'img' => '/images/pages/dryers/TD6-14.webp', 'sc' => 'scale-[0.854]'],
-            ['name' => 'Heat Pump Dryers',        'copy' => 'For sites looking to reduce drying energy use where room setup and installation conditions are suitable.', 'cta' => 'Explore Heat Pump Dryers', 'route' => route('equipment.product', ['category' => 'tumble-dryers', 'product' => 'heat-pump']), 'img' => '/images/pages/dryers/Tumble-dryers_Heat-Pump_1-1.webp', 'sc' => 'scale-[0.966]'],
-            ['name' => 'Drying Cabinets',         'copy' => 'For bulky, sensitive or specialist items that need drying without standard tumble action.', 'cta' => 'Explore Drying Cabinets', 'route' => route('equipment.category', 'drying-cabinets'), 'img' => '/images/pages/drying-cabinets/Drying%20Cabinets%20-%20Heat%20Pump%201LZS03.jpg', 'sc' => 'scale-[1.164]'],
-            ['name' => 'myPRO / Semi-Professional Dryers', 'copy' => 'For smaller sites that need more than domestic drying without a full commercial laundry setup.', 'cta' => 'Discover myPRO', 'route' => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-dryer']), 'img' => '/images/pages/dryers/myprotumbledryer.jpg', 'sc' => 'scale-[1.09]'],
+            ['name' => 'Line 6000 Tumble Dryers', 'copy' => 'Main commercial dryer range for busy laundry rooms where drying performance, controls and fabric care matter every day.', 'cta' => 'View Dryer Range', 'route' => '#dryer-range', 'img' => '/images/pages/dryers/TD6-14.webp'],
+            ['name' => 'Heat Pump Dryers',        'copy' => 'For sites looking to reduce drying energy use where room setup and installation conditions are suitable.', 'cta' => 'Explore Heat Pump Dryers', 'route' => route('equipment.product', ['category' => 'tumble-dryers', 'product' => 'heat-pump']), 'img' => '/images/pages/dryers/Tumble-dryers_Heat-Pump_1-1.webp'],
+            ['name' => 'Drying Cabinets',         'copy' => 'For bulky, sensitive or specialist items that need drying without standard tumble action.', 'cta' => 'Explore Drying Cabinets', 'route' => route('equipment.category', 'drying-cabinets'), 'img' => '/images/pages/drying-cabinets/Drying%20Cabinets%20-%20Heat%20Pump%201LZS03.jpg'],
+            ['name' => 'myPRO / Semi-Professional Dryers', 'copy' => 'For smaller sites that need more than domestic drying without a full commercial laundry setup.', 'cta' => 'Discover myPRO', 'route' => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-dryer']), 'img' => '/images/pages/dryers/myprotumbledryer.jpg'],
         ];
         @endphp
 
@@ -406,7 +406,7 @@
                     <div class="flex-shrink-0 w-full lg:w-1/2 px-3">
                         <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] lg:grid-cols-[215px_1fr] gap-4 lg:gap-6 items-center bg-white border border-gray-200 rounded-xl p-6 lg:p-8 h-full" style="min-height:300px;">
                             <div class="flex items-center justify-center overflow-hidden">
-                                <img src="{{ $p['img'] }}" alt="{{ $p['name'] }}" class="w-full h-52 lg:h-60 object-contain {{ $p['sc'] ?? '' }}">
+                                <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="{{ $p['name'] }}" class="w-full h-48 lg:h-[215px] object-contain">
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{{ $p['name'] }}</h3>
@@ -423,7 +423,7 @@
                     <div class="flex-shrink-0 w-full lg:w-1/2 px-3" aria-hidden="true">
                         <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] lg:grid-cols-[215px_1fr] gap-4 lg:gap-6 items-center bg-white border border-gray-200 rounded-xl p-6 lg:p-8 h-full" style="min-height:300px;">
                             <div class="flex items-center justify-center overflow-hidden">
-                                <img src="{{ $p['img'] }}" alt="" class="w-full h-52 lg:h-60 object-contain {{ $p['sc'] ?? '' }}">
+                                <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="" class="w-full h-48 lg:h-[215px] object-contain">
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{{ $p['name'] }}</h3>

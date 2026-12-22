@@ -576,9 +576,9 @@
     'subheadingClass' => 'xl:whitespace-nowrap',
     'equipment' => [
         ['img'=>'FIT1', 'src' => '/images/pages/finishing-equipment/FIT1.jpg','ext'=>'jpg','name'=>'Vacuum Ironing Tables','desc'=>'For pressing garments, linens and delicate items to presentation standard.'],
-        ['img'=>'commercialwasher', 'src' => '/images/pages/commercial-washers/commercialwasher.webp','name'=>'Washing Machines','desc'=>'For bed linen, towels, robes, uniforms, guest items and food and beverage textiles.','box'=>270,'mb'=>-35],
-        ['img'=>'TD6-14', 'src' => '/images/pages/dryers/TD6-14.webp','name'=>'Dryers','desc'=>'For controlled drying, fabric care and daily room preparation.','box'=>245],
-        ['img'=>'drying-cabinet','src'=>'/images/pages/drying-cabinets/workwear-dc6-15ww.jpg','name'=>'Drying Cabinets','desc'=>'For gentle drying of garments, bulky items and specialist textiles.','box'=>260,'mb'=>-11],
+        ['img'=>'commercialwasher', 'src' => '/images/pages/commercial-washers/commercialwasher.webp','name'=>'Washing Machines','desc'=>'For bed linen, towels, robes, uniforms, guest items and food and beverage textiles.'],
+        ['img'=>'TD6-14', 'src' => '/images/pages/dryers/TD6-14.webp','name'=>'Dryers','desc'=>'For controlled drying, fabric care and daily room preparation.'],
+        ['img'=>'drying-cabinet','src'=>'/images/pages/drying-cabinets/workwear-dc6-15ww.jpg','name'=>'Drying Cabinets','desc'=>'For gentle drying of garments, bulky items and specialist textiles.'],
         ['img'=>'IB623_FRONT_NEW', 'src' => '/images/pages/ironers/IB623_FRONT_NEW.jpg','ext'=>'jpg','name'=>'Ironers & Flatwork','desc'=>'For flatwork finishing, presentation standards and storage-ready results.'],
     ],
 ])

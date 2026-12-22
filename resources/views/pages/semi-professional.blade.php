@@ -79,14 +79,14 @@
              Four selection-guidance cards (04 Dec 2026 brief A1), not Product Finder records. --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
             @foreach([
-                ['step' => '01', 'title' => 'Domestic machines', 'copy' => 'For light household use, not repeated daily business demand.', 'img' => '/images/pages/semi-professional/Domestic%20machines.png', 'imgClass' => 'saturate-[.3] contrast-[.85] brightness-105 opacity-80 scale-[1.06] origin-bottom translate-y-[6px]', 'stepClass' => 'text-gray-400'],
+                ['step' => '01', 'title' => 'Domestic machines', 'copy' => 'For light household use, not repeated daily business demand.', 'img' => '/images/pages/semi-professional/Domestic%20machines.png', 'imgClass' => 'saturate-[.3] contrast-[.85] brightness-105 opacity-80', 'stepClass' => 'text-gray-400'],
                 {{-- TODO: ILS official myPRO Edge washer/dryer pair image for the combined Edge & Go card --}}
-                ['step' => '02', 'title' => 'myPRO Edge &amp; Go', 'copy' => 'Edge: regular daily business laundry. Go: shared, guest-operated or self-service laundry.', 'img' => '/images/pages/semi-professional/mypro-hp-front.webp', 'imgClass' => 'scale-[0.91] origin-bottom',
+                ['step' => '02', 'title' => 'myPRO Edge &amp; Go', 'copy' => 'Edge: regular daily business laundry. Go: shared, guest-operated or self-service laundry.', 'img' => '/images/pages/semi-professional/mypro-hp-front.webp', 
                  'links' => [['l' => 'Explore equipment', 'h' => '#range-options']]],
-                ['step' => '03', 'title' => 'myPRO XL',          'copy' => 'For smaller businesses handling bulkier loads and more demanding daily laundry.', 'img' => '/images/pages/semi-professional/myPROXL%2012kg.webp', 'imgClass' => 'scale-[1.0] origin-bottom translate-y-[7px]',
+                ['step' => '03', 'title' => 'myPRO XL',          'copy' => 'For smaller businesses handling bulkier loads and more demanding daily laundry.', 'img' => '/images/pages/semi-professional/myPROXL%2012kg.webp', 
                  'links' => [['l' => 'Explore equipment', 'h' => '#range-options']]],
                 {{-- TODO: ILS final comparison image (Generation 7000 washer beside a Line 6000 washer) — preview placement image used meanwhile --}}
-                ['step' => '04', 'title' => 'Need More Capacity?', 'copy' => 'For frequent professional use or higher laundry volumes, explore our Compact Washers &amp; Dryers and Line 6000 ranges.', 'img' => '/images/pages/semi-professional/compact-line6000-comparison-preview.webp', 'imgClass' => 'max-w-full origin-bottom', 'alt' => 'Generation 7000 compact washer beside a Line 6000 washer',
+                ['step' => '04', 'title' => 'Need More Capacity?', 'copy' => 'For frequent professional use or higher laundry volumes, explore our Compact Washers &amp; Dryers and Line 6000 ranges.', 'img' => '/images/_t/pages/semi-professional/compact-line6000-pair.webp', 'alt' => 'Generation 7000 compact washer beside a Line 6000 washer',
                  'links' => [
                      ['l' => 'Compact Washers &amp; Dryers', 'h' => route('equipment.category', ['category' => 'compact-washers-dryers'])],
                      ['l' => 'Line 6000', 'h' => route('equipment.category', ['category' => 'commercial-washers'])],
@@ -94,7 +94,7 @@
             ] as $lvl)
             <div class="flex flex-col h-full">
                 <div class="w-full flex items-end justify-center mb-5" style="height:240px;">
-                    <img src="{{ $lvl['img'] }}" alt="{{ $lvl['alt'] ?? html_entity_decode($lvl['title']) }}" class="max-h-full w-auto object-contain {{ $lvl['imgClass'] ?? '' }}" loading="lazy" decoding="async">
+                    <img src="{{ \App\Support\MachinePhoto::cropped($lvl['img']) ?? $lvl['img'] }}" alt="{{ $lvl['alt'] ?? html_entity_decode($lvl['title']) }}" class="h-[164px] max-w-full w-auto object-contain {{ $lvl['imgClass'] ?? '' }}" loading="lazy" decoding="async">
                 </div>
                 <span class="font-heading font-bold {{ $lvl['stepClass'] ?? 'text-[#148af4]' }} text-xs tracking-[0.2em] mb-2">{{ $lvl['step'] }}</span>
                 <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2">{!! $lvl['title'] !!}</h3>
@@ -245,7 +245,6 @@
                 'copy'      => 'A 12 kg washer and dryer range for sites with larger loads and more demanding daily use.',
                 'badges'    => ['12 kg loads', 'Up to 15,000 cycles', 'Bigger daily loads', 'Higher-demand sites'],
                 'img'       => '/images/pages/semi-professional/myPROXL 12kg.webp',
-                'imgClass'  => 'scale-110',
                 'route'     => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-xl']),
                 'featured'  => true,
             ],
@@ -256,7 +255,6 @@
                 'copy'      => 'For sites with regular washing and drying that need a step up from domestic appliances.',
                 'badges'    => ['9 kg washer', 'Up to 15,500 hours', 'Daily business use', 'Heat pump option'],
                 'img'       => '/images/pages/semi-professional/mypro-hp-front.webp',
-                'imgClass'  => 'scale-[.85]',
                 'route'     => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-washer']),
                 'featured'  => false,
             ],
@@ -290,7 +288,7 @@
                 <span class="absolute -top-3 left-6 font-body text-[10px] font-bold uppercase tracking-wide text-white bg-[#148af4] px-2.5 py-1 rounded">Most capacity</span>
                 @endif
                 <a href="{{ $card['route'] }}" class="flex items-center justify-center h-60 lg:h-72 mb-5">
-                    <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['name']) }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5 {{ $card['imgClass'] ?? '' }}">
+                    <img src="{{ \App\Support\MachinePhoto::cropped($card['img']) ?? $card['img'] }}" alt="{{ strip_tags($card['name']) }}" class="h-[220px] max-w-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
                 </a>
                 <p class="font-body text-xs font-bold text-navy/60 mb-1.5">{{ $card['topLine'] }}</p>
                 <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2">
@@ -456,22 +454,23 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
             @foreach([
-                ['title' => 'Commercial Washers', 'copy' => 'For sites that need larger capacity, heavier use or full commercial washer performance.', 'cta' => 'View Washing Machine Options', 'route' => route('equipment.category', ['category' => 'commercial-washers']), 'img' => '/images/pages/commercial-washers/commercialwasher.webp', 'box' => 300],
-                ['title' => 'Commercial Tumble Dryers',    'copy' => 'For sites where drying demand is too high for a semi-professional dryer setup.', 'cta' => 'View Dryer Options', 'route' => route('equipment.category', ['category' => 'tumble-dryers']), 'img' => '/images/pages/dryers/Tumble-dryers_Heat-Pump_1-1.webp', 'box' => 245],
-                ['title' => 'Drying Cabinets',             'copy' => 'For shoes, gloves, workwear, delicate garments and items that should not be tumble dried.', 'cta' => 'View Drying Cabinets', 'route' => route('equipment.category', ['category' => 'drying-cabinets']), 'img' => '/images/shared/drying_cabinetscards.jpg', 'box' => 260],
-                ['title' => 'Finishing Equipment',         'copy' => 'For sites that need ironing, pressing or finishing support alongside washing and drying.', 'cta' => 'View Finishing Equipment', 'route' => route('equipment.category', ['category' => 'finishing-equipment']), 'img' => '/images/pages/ironers/IB623_FRONT_NEW.jpg', 'box' => 300],
+                ['title' => 'Commercial Washers', 'copy' => 'For sites that need larger capacity, heavier use or full commercial washer performance.', 'cta' => 'View Washing Machine Options', 'route' => route('equipment.category', ['category' => 'commercial-washers']), 'img' => '/images/pages/commercial-washers/commercialwasher.webp'],
+                ['title' => 'Commercial Tumble Dryers',    'copy' => 'For sites where drying demand is too high for a semi-professional dryer setup.', 'cta' => 'View Dryer Options', 'route' => route('equipment.category', ['category' => 'tumble-dryers']), 'img' => '/images/pages/dryers/Tumble-dryers_Heat-Pump_1-1.webp'],
+                ['title' => 'Drying Cabinets',             'copy' => 'For shoes, gloves, workwear, delicate garments and items that should not be tumble dried.', 'cta' => 'View Drying Cabinets', 'route' => route('equipment.category', ['category' => 'drying-cabinets']), 'img' => '/images/shared/drying_cabinetscards.jpg'],
+                ['title' => 'Finishing Equipment',         'copy' => 'For sites that need ironing, pressing or finishing support alongside washing and drying.', 'cta' => 'View Finishing Equipment', 'route' => route('equipment.category', ['category' => 'finishing-equipment']), 'img' => '/images/pages/ironers/IB623_FRONT_NEW.jpg'],
             ] as $card)
             <div class="flex flex-col gap-6 h-full">
-                <div style="min-height:112px;">
+                <div style="min-height:140px;">
                     <p class="font-heading font-bold text-navy text-xl leading-snug mb-2">{{ $card['title'] }}</p>
                     <p class="font-body text-gray-600 text-sm leading-relaxed">{{ $card['copy'] }}</p>
                 </div>
                 <div class="w-full flex items-end justify-center" style="height:300px;">
-                    <img src="{{ $card['img'] }}" alt="{{ $card['title'] }}" loading="lazy" decoding="async"
+                    @php $cropped = \App\Support\MachinePhoto::cropped($card['img']); @endphp
+                    <img src="{{ $cropped ?? $card['img'] }}" alt="{{ $card['title'] }}" loading="lazy" decoding="async"
                          class="transition-transform duration-500 hover:-translate-y-2"
-                         style="width:{{ $card['box'] }}px; max-width:100%; height:{{ $card['box'] }}px; object-fit:contain;">
+                         style="{{ $cropped ? 'width:auto; height:220px;' : 'width:300px; height:auto;' }} max-width:100%; object-fit:contain; object-position:bottom;">
                 </div>
-                <a href="{{ $card['route'] }}" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm px-5 py-4 rounded-lg transition-colors mt-auto">
+                <a href="{{ $card['route'] }}" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm px-3 xl:whitespace-nowrap py-4 rounded-lg transition-colors mt-auto">
                     {{ $card['cta'] }}
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>

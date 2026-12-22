@@ -229,8 +229,7 @@
                 'text'  => 'Professional washing and drying equipment designed for frequent use in smaller laundry spaces.',
                 'cta'   => 'Discover more',
                 'route' => route('equipment.category', 'compact-washers-dryers'),
-                // TODO: Generation 7000 washer + dryer pair extracted from the client's Hub preview (602x325) — swap for the authorised original when supplied.
-                'img'   => '/images/pages/equipment/compact-washers-dryers-pair.webp',
+                'img'   => '/images/pages/compact-washers-dryers/WP7-washer.webp',
             ],
             [
                 'title' => 'High Spin Commercial Washers',
@@ -286,7 +285,7 @@
                     <div class="flex-shrink-0 w-full lg:w-1/2 px-3">
                         <div class="grid grid-cols-1 sm:grid-cols-[160px_1fr] lg:grid-cols-[180px_1fr] gap-4 lg:gap-6 items-center bg-white border border-gray-200 rounded-xl p-6 lg:p-8 h-full" style="min-height:300px;">
                             <div class="flex items-center justify-center">
-                                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}" class="w-full {{ $card['imgClass'] ?? 'h-44 lg:h-52' }} object-contain">
+                                <img src="{{ \App\Support\MachinePhoto::cropped($card['img']) ?? $card['img'] }}" alt="{{ strip_tags($card['title']) }}" class="w-full h-44 lg:h-52 object-contain">
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{!! $card['title'] !!}</h3>
@@ -345,13 +344,13 @@
             @foreach([
                 // TODO: Generation 7000 washer + dryer pair extracted from the client's Hub preview — swap for the authorised original when supplied.
                 ['title' => 'Compact Washers &amp; Dryers', 'route' => route('equipment.category', 'compact-washers-dryers'), 'img' => '/images/pages/equipment/compact-washers-dryers-pair.webp', 'double' => true],
-                ['title' => 'Commercial Washers',          'route' => route('equipment.category', 'commercial-washers'),          'img' => '/images/pages/equipment/commercialwasherscard.webp'],
-                ['title' => 'Barrier Washers',              'route' => route('equipment.category', 'barrier-washers'),  'img' => '/images/pages/equipment/barrierwashercards.webp'],
+                ['title' => 'Commercial Washers',          'route' => route('equipment.category', 'commercial-washers'),          'img' => '/images/pages/equipment/commercialwasherscard.webp', 'pad' => 'p-0'],
+                ['title' => 'Barrier Washers',              'route' => route('equipment.category', 'barrier-washers'),  'img' => '/images/pages/equipment/barrierwashercards.webp', 'pad' => 'p-2'],
                 ['title' => 'Tumble Dryers',                'route' => route('equipment.category', 'tumble-dryers'),    'img' => '/images/pages/equipment/tumbledryerscard.webp'],
                 ['title' => 'Drying Cabinets',              'route' => route('equipment.category', 'drying-cabinets'),  'img' => '/images/shared/drying_cabinetscards.jpg'],
                 ['title' => 'Hot Cylinder Ironers',         'route' => route('equipment.category', 'ironers'),          'img' => '/images/pages/equipment/hot_ciliders_ironerscards.jpg'],
                 ['title' => 'Wet Cleaning',                 'route' => route('equipment.category', 'wet-cleaning'),     'img' => '/images/pages/equipment/wetcleaningcards.webp', 'pad' => 'p-0 scale-[1.15]'],
-                ['title' => 'Semi-Professional',            'route' => route('equipment.category', 'semi-professional'),'img' => '/images/pages/equipment/semiprofessionalcards.webp'],
+                ['title' => 'Semi-Professional',            'route' => route('equipment.category', 'semi-professional'),'img' => '/images/pages/equipment/semiprofessionalcards.webp', 'pad' => 'p-2'],
                 ['title' => 'Accessories &amp; Consumables','route' => route('equipment.category', 'accessories'),      'img' => '/images/pages/equipment/accessoriesandconsumablescardimage.webp'],
             ] as $cat)
             <a href="{{ $cat['route'] }}" class="group relative rounded-xl overflow-hidden block border border-gray-100 bg-white {{ !empty($cat['double']) ? 'col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-square xl:col-span-2 xl:aspect-auto' : 'aspect-square' }}">
@@ -406,7 +405,7 @@
                         ] as $fc)
                         <div class="rounded-xl border border-gray-200 bg-white p-4 flex flex-col">
                             <div class="rounded-lg bg-white border border-gray-100 overflow-hidden h-44 mb-3 flex items-center justify-center">
-                                <img src="/images/pages/finishing-equipment/{{ $fc['img'] }}" alt="{{ strip_tags($fc['t']) }}" class="w-full h-full object-contain p-1">
+                                <img src="{{ \App\Support\MachinePhoto::cropped('/images/pages/finishing-equipment/'.$fc['img']) }}" alt="{{ strip_tags($fc['t']) }}" class="h-[145px] w-auto max-w-full object-contain">
                             </div>
                             <h3 class="font-heading font-bold text-navy text-sm leading-snug mb-1">{!! $fc['t'] !!}</h3>
                             <p class="font-body text-gray-500 text-xs leading-snug mb-2">{{ $fc['b'] }}</p>

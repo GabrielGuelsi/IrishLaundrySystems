@@ -275,10 +275,10 @@
 
         @php
         $rangeCards = [
-            ['name' => 'Line 6000 Commercial Washers', 'copy' => 'Main commercial washer range for busy laundry rooms where capacity, controls, dosing, high spin and support need to work together.', 'cta' => 'View Washer Range', 'route' => '#washer-range', 'img' => '/images/pages/commercial-washers/commercialwasher.webp', 'sc' => 'scale-[1.30]'],
-            ['name' => 'myPRO / myPRO XL',             'copy' => 'For smaller sites that need more than domestic equipment without moving straight into a full commercial laundry setup.', 'cta' => 'Discover myPRO', 'route' => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-washer']), 'img' => '/images/pages/semi-professional/mypro-hp-front.webp', 'sc' => 'scale-[0.90]'],
-            ['name' => 'Barrier Washers',               'copy' => 'For hygiene-critical laundry rooms where soiled and clean handling must stay separate.', 'cta' => 'Explore Barrier Washers', 'route' => route('equipment.category', 'barrier-washers'), 'img' => '/images/pages/barrier-washers/line6000-barrier-washer.webp', 'sc' => 'scale-[1.28]'],
-            ['name' => 'Lagoon Advanced Care',          'copy' => 'For specialist wet cleaning and textile care where delicate garments, leathers or shoes need a different process.', 'cta' => 'Explore Wet Cleaning', 'route' => route('equipment.product', ['category' => 'wet-cleaning', 'product' => 'lagoon-advanced-care']), 'img' => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg', 'sc' => 'scale-[1.10]'],
+            ['name' => 'Line 6000 Commercial Washers', 'copy' => 'Main commercial washer range for busy laundry rooms where capacity, controls, dosing, high spin and support need to work together.', 'cta' => 'View Washer Range', 'route' => '#washer-range', 'img' => '/images/pages/commercial-washers/commercialwasher.webp'],
+            ['name' => 'myPRO / myPRO XL',             'copy' => 'For smaller sites that need more than domestic equipment without moving straight into a full commercial laundry setup.', 'cta' => 'Discover myPRO', 'route' => route('equipment.product', ['category' => 'semi-professional', 'product' => 'mypro-washer']), 'img' => '/images/pages/semi-professional/mypro-hp-front.webp'],
+            ['name' => 'Barrier Washers',               'copy' => 'For hygiene-critical laundry rooms where soiled and clean handling must stay separate.', 'cta' => 'Explore Barrier Washers', 'route' => route('equipment.category', 'barrier-washers'), 'img' => '/images/pages/barrier-washers/line6000-barrier-washer.webp'],
+            ['name' => 'Lagoon Advanced Care',          'copy' => 'For specialist wet cleaning and textile care where delicate garments, leathers or shoes need a different process.', 'cta' => 'Explore Wet Cleaning', 'route' => route('equipment.product', ['category' => 'wet-cleaning', 'product' => 'lagoon-advanced-care']), 'img' => '/images/pages/commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg'],
         ];
         @endphp
 
@@ -329,7 +329,7 @@
                     <div class="flex-shrink-0 w-full lg:w-1/2 px-3">
                         <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] lg:grid-cols-[215px_1fr] gap-4 lg:gap-6 items-center bg-white border border-gray-200 rounded-xl p-6 lg:p-8 h-full" style="min-height:300px;">
                             <div class="flex items-center justify-center overflow-hidden">
-                                <img src="{{ $p['img'] }}" alt="{{ $p['name'] }}" class="w-full h-52 lg:h-60 object-contain {{ $p['sc'] ?? '' }}">
+                                <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="{{ $p['name'] }}" class="w-full h-48 lg:h-[215px] object-contain">
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{{ $p['name'] }}</h3>
@@ -346,7 +346,7 @@
                     <div class="flex-shrink-0 w-full lg:w-1/2 px-3" aria-hidden="true">
                         <div class="grid grid-cols-1 sm:grid-cols-[190px_1fr] lg:grid-cols-[215px_1fr] gap-4 lg:gap-6 items-center bg-white border border-gray-200 rounded-xl p-6 lg:p-8 h-full" style="min-height:300px;">
                             <div class="flex items-center justify-center overflow-hidden">
-                                <img src="{{ $p['img'] }}" alt="" class="w-full h-52 lg:h-60 object-contain {{ $p['sc'] ?? '' }}">
+                                <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="" class="w-full h-48 lg:h-[215px] object-contain">
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{{ $p['name'] }}</h3>

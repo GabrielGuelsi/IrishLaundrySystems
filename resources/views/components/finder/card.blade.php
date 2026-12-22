@@ -13,7 +13,8 @@
 <div {{ $attributes->class('flex flex-col') }} @if (! empty($card['extra'])) style="display:none" @endif>
     <a href="{{ $url }}" class="flex items-center justify-center {{ $image }} mb-5">
         @if ($card['img'])
-        <img src="{{ $card['img'] }}" alt="{{ $card['alt'] ?? $card['name'] }}" loading="lazy" decoding="async" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
+        @php $cropped = \App\Support\MachinePhoto::cropped($card['img']); @endphp
+        <img src="{{ $cropped ?? $card['img'] }}" alt="{{ $card['alt'] ?? $card['name'] }}" loading="lazy" decoding="async" class="{{ $cropped ? 'h-[96%] max-w-full' : 'max-h-full' }} w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
         @else
         <img src="{{ \App\Support\EquipmentCards::FINISHING_PLACEHOLDER }}" alt="Electrolux Professional" title="Product image coming soon" class="max-w-[160px] w-auto object-contain opacity-25 transition-transform duration-300 hover:-translate-y-1.5">
         @endif

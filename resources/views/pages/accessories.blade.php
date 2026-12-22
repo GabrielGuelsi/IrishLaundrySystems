@@ -105,10 +105,10 @@
         {{-- Setup flow mirroring the Electrolux slide: washer + dosing unit + detergents (stacked) + storage cabinet, joined by plus signs at mid-height --}}
         @php
         $setupSteps = [
-            ['n' => '01', 'label' => 'Washer',        'body' => 'Load weight and programme data provide the basis for accurate detergent dosing.',        'imgs' => ['/images/pages/commercial-washers/commercialwasher.webp'], 'imgClass' => 'max-h-full'],
+            ['n' => '01', 'label' => 'Washer',        'body' => 'Load weight and programme data provide the basis for accurate detergent dosing.',        'imgs' => ['/images/pages/commercial-washers/commercialwasher.webp'], 'imgClass' => 'h-[220px] max-w-full'],
             ['n' => '02', 'label' => 'Dosing System', 'body' => 'Calculates and delivers the right detergent quantity for each load.',                     'imgs' => ['/images/pages/accessories/dosing-unit.webp'], 'imgClass' => 'max-h-[110px]'],
             ['n' => '03', 'label' => 'Detergents',    'body' => 'Selected products support the textiles, hygiene requirements and wash results needed.',   'imgs' => ['/images/pages/accessories/l02-laundry-eco-wash.webp', '/images/pages/accessories/l06-laundry-swan-wash.jpg'], 'imgClass' => 'max-h-[118px]'],
-            ['n' => '04', 'label' => 'Safe Storage',  'body' => 'Keeps dosing equipment and detergent containers organised, contained and accessible.',    'imgs' => ['/images/pages/accessories/dispenseringreycabinet.webp'], 'imgClass' => 'max-h-full'],
+            ['n' => '04', 'label' => 'Safe Storage',  'body' => 'Keeps dosing equipment and detergent containers organised, contained and accessible.',    'imgs' => ['/images/pages/accessories/dispenseringreycabinet.webp'], 'imgClass' => 'h-[220px] max-w-full'],
         ];
         @endphp
 
@@ -122,7 +122,7 @@
                     </div>
                     @endunless
                     @foreach($s['imgs'] as $img)
-                    <img src="{{ $img }}" alt="{{ $s['label'] }}" loading="lazy" decoding="async" class="{{ $s['imgClass'] }} w-auto object-contain">
+                    <img src="{{ \App\Support\MachinePhoto::cropped($img) ?? $img }}" alt="{{ $s['label'] }}" loading="lazy" decoding="async" class="{{ $s['imgClass'] }} w-auto object-contain">
                     @endforeach
                 </div>
                 <p class="font-heading font-bold text-[#148af4] text-sm tracking-[0.16em] mb-1">{{ $s['n'] }}</p>
@@ -948,20 +948,21 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
             @foreach([
-                ['title' => 'Commercial Washing Machines', 'copy' => 'For washer setups where detergent choice, dosing accuracy and load type directly affect wash results.', 'cta' => 'View Washing Machines', 'route' => route('equipment.category', 'commercial-washers'), 'img' => '/images/pages/commercial-washers/WH6-27.webp', 'box' => 270],
-                ['title' => 'Commercial Tumble Dryers',    'copy' => 'For drying capacity planned around the wash process, textile care and daily laundry demand.', 'cta' => 'View Dryers', 'route' => route('equipment.category', 'tumble-dryers'), 'img' => '/images/pages/dryers/line6000-tumble-dryer.webp', 'box' => 270],
-                ['title' => 'Wet Cleaning Equipment',      'copy' => 'For specialist garment care where detergents, stain treatment, drying and finishing need to work together.', 'cta' => 'View Wet Cleaning', 'route' => route('equipment.category', 'wet-cleaning'), 'img' => '/images/pages/wet-cleaning/WH6-27LAC.webp', 'box' => 270],
-                ['title' => 'Commercial Ironers',          'copy' => 'For finishing and flatwork where wash quality, fabric care and handling affect the final result.', 'cta' => 'View Ironers', 'route' => route('equipment.category', 'ironers'), 'img' => '/images/pages/ironers/IB623_FRONT_NEW.jpg', 'box' => 300],
+                ['title' => 'Commercial Washing Machines', 'copy' => 'For washer setups where detergent choice, dosing accuracy and load type directly affect wash results.', 'cta' => 'View Washing Machines', 'route' => route('equipment.category', 'commercial-washers'), 'img' => '/images/pages/commercial-washers/WH6-27.webp'],
+                ['title' => 'Commercial Tumble Dryers',    'copy' => 'For drying capacity planned around the wash process, textile care and daily laundry demand.', 'cta' => 'View Dryers', 'route' => route('equipment.category', 'tumble-dryers'), 'img' => '/images/pages/dryers/line6000-tumble-dryer.webp'],
+                ['title' => 'Wet Cleaning Equipment',      'copy' => 'For specialist garment care where detergents, stain treatment, drying and finishing need to work together.', 'cta' => 'View Wet Cleaning', 'route' => route('equipment.category', 'wet-cleaning'), 'img' => '/images/pages/wet-cleaning/WH6-27LAC.webp'],
+                ['title' => 'Commercial Ironers',          'copy' => 'For finishing and flatwork where wash quality, fabric care and handling affect the final result.', 'cta' => 'View Ironers', 'route' => route('equipment.category', 'ironers'), 'img' => '/images/pages/ironers/IB623_FRONT_NEW.jpg'],
             ] as $card)
             <div class="flex flex-col gap-6 h-full">
-                <div style="min-height:112px;">
+                <div style="min-height:140px;">
                     <p class="font-heading font-bold text-navy text-xl leading-snug mb-2">{{ $card['title'] }}</p>
                     <p class="font-body text-gray-600 text-sm leading-relaxed">{{ $card['copy'] }}</p>
                 </div>
                 <div class="w-full flex items-end justify-center" style="height:300px;">
-                    <img src="{{ $card['img'] }}" alt="{{ $card['title'] }}"
+                    @php $cropped = \App\Support\MachinePhoto::cropped($card['img']); @endphp
+                    <img src="{{ $cropped ?? $card['img'] }}" alt="{{ $card['title'] }}"
                          class="transition-transform duration-500 hover:-translate-y-2"
-                         style="width:{{ $card['box'] }}px; max-width:100%; height:{{ $card['box'] }}px; object-fit:contain; object-position:bottom;">
+                         style="{{ $cropped ? 'width:auto; height:220px;' : 'width:300px; height:auto;' }} max-width:100%; object-fit:contain; object-position:bottom;">
                 </div>
                 <a href="{{ $card['route'] }}" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm px-5 py-4 rounded-lg transition-colors mt-auto">
                     {{ $card['cta'] }}
