@@ -198,7 +198,7 @@ class Post extends Model
         $base = Str::slug($source) ?: 'post';
         $slug = $base;
         $i = 2;
-        while (static::where('slug', $slug)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->exists()) {
+        while ($slug === 'topics' || static::where('slug', $slug)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->exists()) {
             $slug = $base.'-'.$i++;
         }
 

@@ -138,6 +138,27 @@ class EnquiryFormsTest extends TestCase
         Mail::assertSent(ContactRequest::class, fn ($mail) => $mail->envelope()->subject === 'New ILS Enquiry — R+vive information from Test');
     }
 
+    public function test_product_page_form_names_the_product(): void
+    {
+        Mail::fake();
+        \App\Models\Equipment::updateOrCreate(['slug' => 'ws6'], ['name' => 'WS6 Washer', 'category' => 'commercial-washers', 'is_active' => true]);
+        [$dom, $forms] = $this->formsOn($path = '/equipment/commercial-washers/ws6');
+        $this->assertCount(1, $forms);
+
+        $this->from($path)->post('/contact', ['email' => ''] + $data = $this->filledForm($dom, $forms[0]))->assertSessionHasErrors('email');
+        $this->from($path)->post('/contact', $data)->assertSessionHasNoErrors();
+        $row = ContactSubmission::firstOrFail();
+        $this->assertSame(['WS6 Washer', 'Not requested'], [$row->equipment, $row->phone]);
+        Mail::assertSent(ContactRequest::class);
+    }
+
+    public function test_a_mail_problem_does_not_lose_the_enquiry(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('smtp down'));
+        $this->post('/contact', $this->validEnquiry())->assertSessionHasNoErrors()->assertSessionHas('success');
+        $this->assertSame(1, ContactSubmission::count());
+    }
+
     public function test_repairs_form_arrives_as_a_breakdown(): void
     {
         $form = $this->dom($this->get(route('repairs'))->getContent());

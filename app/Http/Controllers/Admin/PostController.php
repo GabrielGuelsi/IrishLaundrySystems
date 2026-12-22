@@ -82,7 +82,7 @@ class PostController extends Controller
         }
         $post->save();
 
-        return back()->with('success', '"'.$post->title.'" is now '.($post->is_published ? 'published.' : 'a draft (hidden from the site).'));
+        return back()->with('success', '"'.$post->title.'" is now '.($post->is_live ? 'published.' : ($post->is_published ? 'scheduled for '.$post->published_at->format('d M Y H:i').'.' : 'a draft (hidden from the site).')));
     }
 
     /** Image dropped into the article editor. Returns the address the editor puts in the text. */

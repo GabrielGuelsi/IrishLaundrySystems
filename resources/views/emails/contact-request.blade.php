@@ -56,20 +56,17 @@
             <div class="section-title">Enquiry Details</div>
             <div class="row">
                 <span class="label">Sector</span>
-                <span class="value">{{ ucfirst($data['sector']) }}</span>
+                <span class="value">{{ \App\Models\ContactSubmission::SECTORS[$data['sector']] ?? $data['sector'] }}</span>
             </div>
             <div class="row">
                 <span class="label">Request Type</span>
-                <span class="value">{{ ucwords(str_replace('_', ' ', $data['request_type'])) }}</span>
+                <span class="value">{{ \App\Models\ContactSubmission::REQUEST_TYPES[$data['request_type']] ?? $data['request_type'] }}</span>
             </div>
             <div class="row">
                 <span class="label">Urgency</span>
                 <span class="value">
-                    @php
-                        $urgencyLabels = ['today' => 'Today', '24_48h' => '24–48 hours', 'this_week' => 'This week', 'planning' => 'Planning ahead'];
-                    @endphp
                     <span class="badge {{ $data['urgency'] === 'today' ? 'badge-urgent' : 'badge-normal' }}">
-                        {{ $urgencyLabels[$data['urgency']] ?? $data['urgency'] }}
+                        {{ \App\Models\ContactSubmission::URGENCIES[$data['urgency']] ?? $data['urgency'] }}
                     </span>
                 </span>
             </div>

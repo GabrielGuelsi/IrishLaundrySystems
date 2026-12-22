@@ -9,13 +9,18 @@ class SubmissionController extends Controller
 {
     public function index()
     {
-        $submissions = ContactSubmission::orderByDesc('created_at')->get();
-
-        return view('admin.submissions.index', compact('submissions'));
+        return view('admin.submissions.index', ['submissions' => ContactSubmission::orderByDesc('id')->paginate(50)]);
     }
 
     public function show(ContactSubmission $sub)
     {
         return view('admin.submissions.show', compact('sub'));
+    }
+
+    public function destroy(ContactSubmission $sub)
+    {
+        $sub->delete();
+
+        return redirect()->route('admin.submissions.index')->with('success', 'The enquiry from '.$sub->name.' was deleted.');
     }
 }

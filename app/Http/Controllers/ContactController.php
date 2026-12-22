@@ -64,8 +64,9 @@ class ContactController extends Controller
         ContactSubmission::create($rowData);
 
         // Send email notification (with any uploaded photos attached)
-        Mail::to(config('mail.to_address', 'contact@irishlaundrysystems.com'))
-            ->send(new ContactRequest($rowData, $photos));
+        // The enquiry is already saved: a mail problem is logged, not shown to the visitor.
+        rescue(fn () => Mail::to(config('mail.to_address', 'contact@irishlaundrysystems.com'))
+            ->send(new ContactRequest($rowData, $photos)));
 
         RateLimiter::hit($limiterKey, 3600);
 
@@ -90,7 +91,8 @@ class ContactController extends Controller
                 $map[$field] = $default;
             }
         }
-        if ($request->input('page_source') === self::RVIVE) {
+        // The R+vive and product page forms have no phone field.
+        if (! $request->has('phone')) {
             $map['phone'] = 'Not requested';
         }
         if (! $filled('equipment') && ($filled('equipment_type') || $filled('equipment_model'))) {

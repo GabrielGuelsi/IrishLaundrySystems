@@ -110,6 +110,58 @@ class AdminTest extends TestCase
         $this->assertSame(0, Equipment::where('slug', 'new-washer')->count());
     }
 
+    public function test_saving_a_product_keeps_its_specifications(): void
+    {
+        $specs = ['Main specification' => ['Capacity' => '13 – 110 kg', '400' => '"A" & <b>'], 'Dimensions' => ['Footprint' => 'Floor']];
+        $item = $this->equipment(['specs' => $specs]);
+        $data = ['name' => 'WS6', 'category' => 'commercial-washers', 'is_active' => '1'];
+
+        // As stored, and as the editor sends it (pairs, so the order never changes); empty rows are left out.
+        $pairs = [['Main specification', [['Capacity', '13 – 110 kg'], ['400', '"A" & <b>'], ['', '']]], ['Dimensions', [['Footprint', 'Floor']]], ['', []]];
+        foreach ([$specs, $pairs] as $sent) {
+            $this->asAdmin()->put("/admin/equipment/{$item->id}", $data + ['specs' => json_encode($sent)])->assertSessionHasNoErrors();
+            $this->assertEquals($specs, $item->refresh()->specs);
+            $this->get('/equipment/commercial-washers/ws6')->assertOk()->assertSee('13 – 110 kg');
+        }
+
+        // A list without sections used to break the product page.
+        $this->put("/admin/equipment/{$item->id}", $data + ['specs' => '{"Capacity":"18 kg"}'])->assertSessionHasNoErrors();
+        $this->assertSame(['Main specification' => ['Capacity' => '18 kg']], $item->refresh()->specs);
+
+        // Anything that is not text is refused, and the saved specifications stay.
+        $this->put("/admin/equipment/{$item->id}", $data + ['specs' => '{"Main":{"A":{"B":"C"}}}'])->assertSessionHasErrors('specs');
+        $this->assertSame(['Main specification' => ['Capacity' => '18 kg']], $item->refresh()->specs);
+    }
+
+    public function test_a_product_can_be_created_hidden_and_needs_its_own_url(): void
+    {
+        $data = ['name' => 'New Washer', 'category' => 'commercial-washers', 'is_active' => '0'];
+        $this->asAdmin()->post('/admin/equipment', $data)->assertSessionHasNoErrors();
+        $this->assertFalse(Equipment::where('slug', 'new-washer')->firstOrFail()->is_active);
+        $this->post('/admin/equipment', $data)->assertSessionHasErrors('name');
+    }
+
+    public function test_enquiries_show_every_answer_and_can_be_deleted(): void
+    {
+        $sub = $this->enquiry();
+        $sub->update(['urgency' => '24_48h', 'sector' => 'care', 'serial_number' => 'SN-77', 'part_required' => 'Door seal']);
+
+        $this->asAdmin()->get('/admin/submissions')->assertSee('24–48 hours')->assertSee('Care Facilities');
+        $this->get("/admin/submissions/{$sub->id}")->assertSee('SN-77')->assertSee('Door seal')->assertDontSee('24_48h');
+        $this->delete("/admin/submissions/{$sub->id}")->assertRedirect(route('admin.submissions.index'));
+        $this->assertNull($sub->fresh());
+    }
+
+    public function test_an_article_called_topics_does_not_take_the_topics_page(): void
+    {
+        $this->asAdmin()->post('/admin/posts', ['type' => 'article', 'title' => 'Topics', 'is_published' => '1', 'published_at' => now()->addDay()->format('Y-m-d\TH:i')])->assertSessionHasNoErrors();
+        $post = Post::firstOrFail();
+        $this->assertSame('topics-2', $post->slug);
+
+        $this->patch("/admin/posts/{$post->id}/toggle");
+        $this->patch("/admin/posts/{$post->id}/toggle")->assertSessionHas('success', fn ($m) => str_contains($m, 'scheduled for'));
+    }
+
     public function test_posts_are_saved_clean_and_published(): void
     {
         Storage::fake('public');

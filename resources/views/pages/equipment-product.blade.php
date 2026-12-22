@@ -38,7 +38,7 @@
             {{-- Left: title / model / description / actions --}}
             <div class="order-2 lg:order-1 lg:pl-4">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">{{ $item->title ?? $product }}</p>
-                <h1 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-6">{!! preg_replace('/ (\S+)$/u', '&nbsp;$1', e($product)) !!}</h1>{{-- last two words stay together: no single-word line --}}
+                <h1 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-6">{!! preg_replace(['/ (\S+)$/u', '/(\d) (?=(kg|mm)\b)/u', '/\b(Line|Heat) (?=(6000|Pump)\b)/u'], ['&nbsp;$1', '$1&nbsp;', '$1&nbsp;'], e($product)) !!}</h1>{{-- kept on one line: the last two words, "6 kg", "Line 6000", "Heat Pump" --}}
                 <p class="font-body text-navy/70 text-base leading-relaxed mb-8 max-w-md">{{ $summary }}</p>
 
                 <div class="flex flex-wrap items-center gap-3">
@@ -60,7 +60,9 @@
 
             {{-- Right: product image --}}
             <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+                @if ($imagePath)
                 <img src="{{ asset($imagePath) }}" alt="{{ $product }}" class="max-h-[300px] lg:max-h-[420px] w-auto object-contain">
+                @endif
             </div>
 
         </div>
@@ -185,46 +187,52 @@
         {{-- Request form --}}
         <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl text-center text-balance mb-10">Complete the form below to request more information</h2>
 
-        <div class="max-w-2xl mx-auto">
-            <div class="space-y-5">
+        <div class="max-w-2xl mx-auto scroll-mt-28" id="product-form">
+            @include('components.form-feedback', ['target' => 'product-form'])
+            <x-form source="Product page" urgency="planning" class="space-y-5">
+                <input type="hidden" name="equipment" value="{{ $product }}">
                 @php
                     $field = 'relative border border-gray-300 rounded-md px-4 pt-5 pb-2';
                     $lbl   = 'absolute -top-2.5 left-3 bg-white px-1 font-body text-xs font-bold text-navy';
                     $inp   = 'w-full font-body text-navy text-sm outline-none bg-transparent';
                 @endphp
 
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Request type *</label>
-                    <select class="{{ $inp }}"><option>Select an option</option><option>Product information</option><option>Request a quote</option><option>Rental</option></select>
+                @foreach ([
+                    'request_type' => ['Request type *', ['other' => 'Product information', 'equipment_quote' => 'Request a quote', 'rental' => 'Rental']],
+                    'name' => ['Surname *', 'text'],
+                    'email' => ['Email *', 'email'],
+                    'company' => ['Company name *', 'text'],
+                    'sector' => ['Business type *', ['healthcare' => 'Healthcare', 'hospitality' => 'Hospitality', 'care' => 'Care facility', 'commercial' => 'Commercial laundry']],
+                    'location' => ['Country *', ['Ireland' => 'Ireland', 'United Kingdom' => 'United Kingdom', 'Other' => 'Other']],
+                ] as $name => [$label, $kind])
+                <div class="{{ $field }}"><label class="{{ $lbl }}" for="product_{{ $name }}">{{ $label }}</label>
+                    @if (is_array($kind))
+                    <select id="product_{{ $name }}" name="{{ $name }}" required class="{{ $inp }}"><option value="">Select an option</option>@foreach ($kind as $value => $text)<option value="{{ $value }}" @selected(old($name) === $value)>{{ $text }}</option>@endforeach</select>
+                    @else
+                    <input type="{{ $kind }}" id="product_{{ $name }}" name="{{ $name }}" value="{{ old($name) }}" required maxlength="255" class="{{ $inp }}">
+                    @endif
                 </div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Surname *</label><input type="text" class="{{ $inp }}"></div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Email *</label><input type="email" class="{{ $inp }}"></div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Company name *</label><input type="text" class="{{ $inp }}"></div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Business type *</label>
-                    <select class="{{ $inp }}"><option>Select an option</option><option>Healthcare</option><option>Hospitality</option><option>Care facility</option><option>Commercial laundry</option></select>
-                </div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Country *</label>
-                    <select class="{{ $inp }}"><option>Select an option</option><option>Ireland</option><option>United Kingdom</option><option>Other</option></select>
-                </div>
-                <div class="{{ $field }}"><label class="{{ $lbl }}">Request</label>
-                    <textarea rows="3" class="{{ $inp }} resize-none">I would like to find out more about {{ $product }}. Please get in touch with me.</textarea>
+                @endforeach
+                <div class="{{ $field }}"><label class="{{ $lbl }}" for="product_message">Request</label>
+                    <textarea rows="3" id="product_message" name="message" maxlength="2000" class="{{ $inp }} resize-none">{{ old('message', "I would like to find out more about {$product}. Please get in touch with me.") }}</textarea>
                 </div>
 
                 <div class="space-y-3 pt-2">
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="gdpr_consent" value="1" required class="mt-0.5 w-4 h-4 rounded border-gray-300 accent-[#148af4]">
+                        <input type="checkbox" name="gdpr_consent" value="1" required class="mt-0.5 w-4 h-4 flex-shrink-0 rounded border-gray-300 accent-[#148af4]">
                         <span class="font-body text-sm text-navy/80">I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-400">*</span> <a href="{{ route('privacy') }}" class="underline hover:text-navy transition-colors" target="_blank">Privacy Policy</a>.</span>
                     </label>
                     <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="marketing_consent" value="1" class="mt-0.5 w-4 h-4 rounded border-gray-300 accent-[#148af4]">
+                        <input type="checkbox" name="marketing_consent" value="1" class="mt-0.5 w-4 h-4 flex-shrink-0 rounded border-gray-300 accent-[#148af4]">
                         <span class="font-body text-sm text-navy/60">I would like to receive occasional updates from Irish Laundry Systems. Optional.</span>
                     </label>
                 </div>
 
-                <a href="{{ route('contact') }}"
+                <button type="submit"
                    class="inline-flex items-center bg-navy text-white font-body font-bold text-xs uppercase tracking-wide px-8 py-3.5 rounded-full hover:bg-navy/90 transition-colors mt-2">
                     Contact Us
-                </a>
-            </div>
+                </button>
+            </x-form>
         </div>
     </div>
 </section>

@@ -390,7 +390,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">myPRO Product Finder</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Compare individual myPRO models for <span style="color:#148af4;">your setup</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -490,7 +490,7 @@
 
             <div class="lg:col-span-4 reveal reveal-left">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">myPRO Owner Resources</p>
-                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-4">
+                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-4xl 2xl:text-5xl leading-tight text-balance mb-4">
                     Practical help for <span style="color:#148af4;">day-to-day use</span>
                 </h2>
                 <p class="font-body text-gray-500 text-base leading-relaxed mb-7">

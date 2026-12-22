@@ -11,14 +11,7 @@
     .char-count { font-size: .75rem; }
 </style>
 
-@if ($errors->any())
-<div class="alert alert-danger">
-    <i class="bi bi-exclamation-triangle me-1"></i> Please check the highlighted fields.
-    <ul class="mb-0 small mt-1">
-        @foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach
-    </ul>
-</div>
-@endif
+@include('admin.partials.form-errors')
 
 <div class="row g-4">
 
@@ -186,7 +179,7 @@
             </div>
         </div>
 
-        <div class="card shadow-sm mb-4" id="pdf-card">
+        <div class="card shadow-sm mb-4" id="pdf-card" @if ($post->file_url) data-has-file @endif>
             <div class="card-header fw-semibold"><i class="bi bi-file-earmark-pdf text-danger me-1"></i> Guide PDF</div>
             <div class="card-body">
                 @if ($post->file_url)
@@ -301,9 +294,9 @@
 <script src="https://cdn.jsdelivr.net/npm/trix@2.1.15/dist/trix.umd.min.js"></script>
 <script>
 (function () {
-    // PDF card only for guides
+    // PDF card only for guides, or while an article still has a file that can be removed
     var type = document.getElementById('type-input'), pdf = document.getElementById('pdf-card');
-    function syncType() { pdf.classList.toggle('d-none', type.value !== 'guide'); }
+    function syncType() { pdf.classList.toggle('d-none', type.value !== 'guide' && !pdf.hasAttribute('data-has-file')); }
     type.addEventListener('change', syncType); syncType();
 
     // Character counters for the SEO fields

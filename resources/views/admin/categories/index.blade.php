@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Categories')
+@section('title', 'Article Categories')
 @section('page-title', 'Article Categories')
 
 @section('content')

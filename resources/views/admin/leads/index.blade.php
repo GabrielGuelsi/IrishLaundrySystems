@@ -49,13 +49,7 @@
             </tbody>
         </table>
     </div>
-    @if ($leads->hasPages())
-    <div class="card-footer d-flex justify-content-between small">
-        <span>@if ($leads->previousPageUrl())<a href="{{ $leads->previousPageUrl() }}">Newer</a>@endif</span>
-        <span class="text-muted">Page {{ $leads->currentPage() }} of {{ $leads->lastPage() }}</span>
-        <span>@if ($leads->nextPageUrl())<a href="{{ $leads->nextPageUrl() }}">Older</a>@endif</span>
-    </div>
-    @endif
+    @include('admin.partials.pager', ['list' => $leads])
     @endif
 </div>
 @endsection

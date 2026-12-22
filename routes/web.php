@@ -76,5 +76,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('integrations', [Admin\IntegrationController::class, 'update'])->name('integrations.update');
         Route::get('submissions',       [Admin\SubmissionController::class, 'index'])->name('submissions.index');
         Route::get('submissions/{sub}', [Admin\SubmissionController::class, 'show'])->name('submissions.show');
+        Route::delete('submissions/{sub}', [Admin\SubmissionController::class, 'destroy'])->name('submissions.destroy');
     });
 });
