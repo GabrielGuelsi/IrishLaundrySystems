@@ -50,10 +50,10 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Irish Laundry Systems Guides</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl xl:text-[2.5vw] 2xl:text-[2.5rem] leading-tight text-balance mb-3">
                 Practical guidance for <span style="color:#148af4;">equipment, rental and maintenance decisions</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
+            <p class="font-body text-gray-500 text-base leading-relaxed">
                 Practical resources for planning equipment, comparing purchase and Equipment Rental, and caring for equipment over time.
             </p>
         </div>
@@ -274,10 +274,10 @@
 
         <div class="mb-8 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Official Electrolux Professional Documents</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl xl:text-[2.5vw] 2xl:text-[2.5rem] leading-tight text-balance mb-3">
                 Find documents by <span style="color:#148af4;">equipment, sector or document type</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
+            <p class="font-body text-gray-500 text-base leading-relaxed">
                 Browse official brochures, range overviews, product leaflets and application guides for the equipment and laundry environments supported by Irish Laundry Systems.
             </p>
         </div>
@@ -460,10 +460,24 @@
             $equipFilters  = array_values(array_filter($equipOrder,  fn($e) => isset($pE[$e])));
             $sectorFilters = array_values(array_filter($sectorOrder, fn($e) => isset($pS[$e])));
             $typeFilters   = array_values(array_filter($typeOrder,   fn($e) => isset($pT[$e])));
+
+            // Cover (first page of the PDF) and page count: scripts/build-document-covers.py
+            $documents = array_map(function ($d) {
+                $slug  = \Illuminate\Support\Str::slug($d['title']);
+                $pages = config("document_covers.$slug");
+
+                return $d + ['cover' => $pages ? "/images/pages/resources/covers/$slug.webp" : null, 'pages' => $pages];
+            }, $documents);
+
+            $selects = [
+                ['model' => 'equip',  'label' => 'Equipment',     'all' => ['All Documents', 'All equipment'], 'options' => $equipFilters],
+                ['model' => 'sector', 'label' => 'Sector',        'all' => ['All', 'All sectors'],             'options' => $sectorFilters],
+                ['model' => 'type',   'label' => 'Document type', 'all' => ['All Types', 'All types'],         'options' => $typeFilters],
+            ];
         @endphp
 
         <div x-data="{
-                q: '', equip: 'All Documents', sector: 'All', type: 'All Types', shown: 6,
+                q: '', equip: 'All Documents', sector: 'All', type: 'All Types', shown: 8,
                 docs: {{ \Illuminate\Support\Js::from($documents) }},
                 match(d) {
                     const e = this.equip === 'All Documents' || d.equipment.includes(this.equip);
@@ -480,52 +494,31 @@
                 get filtered() { return this.docs.filter(d => this.match(d)); },
                 get visible() { return this.filtered.slice(0, this.shown); },
                 get hasFilters() { return this.q.trim() !== '' || this.equip !== 'All Documents' || this.sector !== 'All' || this.type !== 'All Types'; },
-                clearAll() { this.q = ''; this.equip = 'All Documents'; this.sector = 'All'; this.type = 'All Types'; this.shown = 6; },
+                clearAll() { this.q = ''; this.equip = 'All Documents'; this.sector = 'All'; this.type = 'All Types'; this.shown = 8; },
              }"
-             x-init="$watch('q', () => shown = 6); $watch('equip', () => shown = 6); $watch('sector', () => shown = 6); $watch('type', () => shown = 6);">
+             x-init="$watch('q', () => shown = 8); $watch('equip', () => shown = 8); $watch('sector', () => shown = 8); $watch('type', () => shown = 8);">
 
-            {{-- Search --}}
-            <div class="relative max-w-xl mb-6 reveal">
-                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <input type="text" x-model="q" placeholder="Search by document, equipment or sector"
-                       class="w-full border border-gray-200 rounded-lg pl-11 pr-4 py-3.5 font-body text-sm text-navy placeholder-gray-400 focus:outline-none focus:border-[#148af4] transition-colors bg-white">
-            </div>
-
-            {{-- Filter groups --}}
-            <div class="space-y-4 mb-8">
-                {{-- Equipment & Systems --}}
-                <div>
-                    <p class="font-heading font-bold text-navy text-xs uppercase tracking-[0.22em] mb-2.5">By Equipment &amp; Systems</p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach(array_merge(['All Documents'], $equipFilters) as $e)
-                        <button type="button" @click="equip = '{{ $e }}'"
-                                :class="equip === '{{ $e }}' ? 'bg-[#148af4] border-[#148af4] text-white' : 'bg-white border-gray-200 text-gray-600 hover:text-navy hover:border-gray-300'"
-                                class="cursor-pointer font-body font-bold text-xs px-4 py-2 rounded-full border transition-colors duration-200">{{ $e }}</button>
-                        @endforeach
-                    </div>
+            {{-- Search and filters in one bar --}}
+            <div class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-[1fr_repeat(3,minmax(0,14rem))] gap-3 bg-white border border-gray-200 rounded-2xl shadow-sm p-3 mb-6">
+                <div class="relative sm:col-span-3 xl:col-span-1">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <input type="text" x-model="q" placeholder="Search by document, equipment or sector" aria-label="Search documents"
+                           class="w-full h-14 border border-gray-200 rounded-lg pl-11 pr-4 text-ellipsis font-body text-sm text-navy placeholder-gray-500 focus:outline-none focus:border-[#148af4] transition-colors bg-gray-50">
                 </div>
-                {{-- Sector & Application --}}
-                <div>
-                    <p class="font-heading font-bold text-navy text-xs uppercase tracking-[0.22em] mb-2.5">By Sector &amp; Application</p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach(array_merge(['All'], $sectorFilters) as $s)
-                        <button type="button" @click="sector = '{{ $s }}'"
-                                :class="sector === '{{ $s }}' ? 'bg-[#148af4] border-[#148af4] text-white' : 'bg-white border-gray-200 text-gray-600 hover:text-navy hover:border-gray-300'"
-                                class="cursor-pointer font-body font-bold text-xs px-4 py-2 rounded-full border transition-colors duration-200">{{ $s === 'All' ? 'All Sectors' : $s }}</button>
+                @foreach($selects as $s)
+                <label class="relative block">
+                    <span class="absolute left-[17px] top-2 font-body text-xs text-gray-500 pointer-events-none">{{ $s['label'] }}</span>
+                    <select x-model="{{ $s['model'] }}"
+                            :class="{{ $s['model'] }} === '{{ $s['all'][0] }}' ? 'border-gray-200' : 'border-[#148af4]'"
+                            class="appearance-none cursor-pointer w-full h-14 border rounded-lg bg-white pl-4 pr-10 pt-5 pb-1 font-body font-bold text-sm text-navy truncate focus:outline-none focus:border-[#148af4] transition-colors">
+                        <option value="{{ $s['all'][0] }}">{{ $s['all'][1] }}</option>
+                        @foreach($s['options'] as $o)
+                        <option value="{{ $o }}">{{ $o }}</option>
                         @endforeach
-                    </div>
-                </div>
-                {{-- Document Type --}}
-                <div>
-                    <p class="font-heading font-bold text-navy text-xs uppercase tracking-[0.22em] mb-2.5">By Document Type</p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach(array_merge(['All Types'], $typeFilters) as $t)
-                        <button type="button" @click="type = '{{ $t }}'"
-                                :class="type === '{{ $t }}' ? 'bg-[#148af4] border-[#148af4] text-white' : 'bg-white border-gray-200 text-gray-600 hover:text-navy hover:border-gray-300'"
-                                class="cursor-pointer font-body font-bold text-xs px-4 py-2 rounded-full border transition-colors duration-200">{{ $t }}</button>
-                        @endforeach
-                    </div>
-                </div>
+                    </select>
+                    <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-navy pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                </label>
+                @endforeach
             </div>
 
             {{-- Result count + Clear --}}
@@ -535,26 +528,35 @@
             </div>
 
             {{-- Document cards --}}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-7 gap-y-10">
                 <template x-for="d in visible" :key="d.title">
-                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col">
-                        <div class="relative mb-5 rounded-xl overflow-hidden flex items-center justify-center" style="height:120px; background:linear-gradient(135deg,#011E41 0%,#0d3568 100%);">
-                            <span class="absolute top-3 left-3 bg-[#148af4] text-white font-heading font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wide" x-text="d.type"></span>
-                            <svg class="w-10 h-10 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-                        </div>
-                        <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-5 flex-1" x-text="d.title"></h3>
-                        <a :href="d.pdf" target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 font-body font-bold text-sm text-[#148af4] hover:underline py-1.5 -my-1.5 w-fit">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-                            Download PDF
+                    <div class="flex flex-col">
+                        <a :href="d.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
+                           class="block rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-1" style="aspect-ratio:1/1.414; background:linear-gradient(135deg,#011E41 0%,#0d3568 100%);">
+                            <template x-if="d.cover">
+                                <img :src="d.cover" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
+                            </template>
+                            <template x-if="!d.cover">
+                                <span class="w-full h-full flex items-center justify-center"><svg class="w-10 h-10 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+                            </template>
                         </a>
+                        <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-wider mt-4 mb-1.5" x-text="d.type"></p>
+                        <h3 class="font-heading font-bold text-navy text-base sm:text-lg leading-snug mb-3 flex-1" x-text="d.title"></h3>
+                        <div class="flex flex-wrap items-center justify-between gap-x-3">
+                            <a :href="d.pdf" target="_blank" rel="noopener" :aria-label="'Download PDF: ' + d.title"
+                               class="inline-flex items-center gap-2 font-body font-bold text-sm text-[#148af4] hover:underline py-1.5 -my-1.5 w-fit">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                Download PDF
+                            </a>
+                            <span x-show="d.pages" class="font-body text-sm text-gray-500"><span x-text="d.pages"></span> <span x-text="d.pages === 1 ? 'page' : 'pages'"></span></span>
+                        </div>
                     </div>
                 </template>
             </div>
 
             {{-- Load More --}}
             <div class="text-center mt-10" x-show="visible.length < filtered.length" x-cloak>
-                <button type="button" @click="shown += 6"
+                <button type="button" @click="shown += 8"
                         class="inline-flex items-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-8 py-4 rounded-lg transition-colors">
                     Load More
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>

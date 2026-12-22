@@ -301,8 +301,8 @@
                         {{-- grounding glow, scales with the column --}}
                         <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 h-6 rounded-[50%] pointer-events-none"
                               style="background:radial-gradient(ellipse at center, rgba(1,30,65,0.16) 0%, rgba(1,30,65,0) 70%);" aria-hidden="true"></span>
-                        <img src="{{ $p['img'] }}" alt="{{ $plain }}" loading="lazy" decoding="async"
-                             class="relative max-h-full max-w-full w-auto object-contain">
+                        <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="{{ $plain }}" loading="lazy" decoding="async"
+                             class="relative h-full max-w-full w-auto object-contain object-bottom">
                     </div>
                     <p class="font-body font-bold text-navy text-xs leading-tight mt-4">{!! $p['label'] !!}</p>
                 </div>

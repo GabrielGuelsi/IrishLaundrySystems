@@ -2,10 +2,10 @@
 {{-- Equipment Categories --}}
 @php
 $equipmentList = $equipment ?? [
-    ['img' => 'line6000-barrier-washer', 'name' => 'Barrier Washers', 'desc' => 'For hygiene-critical laundry where soiled and clean linen must stay separated across a barrier.', 'box' => 250, 'mb' => -20],
-    ['img' => 'commercialwasher',        'name' => 'Washing Machines', 'desc' => 'For broader healthcare wash needs, daily capacity and consistent professional washing.',                       'box' => 270, 'mb' => -35],
-    ['img' => 'Tumble-dryers_Heat-Pump_1-1',   'name' => 'Dryers',      'desc' => 'For post-wash continuity, drying control and steady clean-side movement through the day.',                    'box' => 245],
-    ['img' => 'drying-cabinet', 'src' => '/images/pages/drying-cabinets/Drying-cabinets_image.webp', 'name' => 'Drying Cabinets', 'desc' => 'For gentle drying of delicate garments, bulky items and specialist textiles where fabric care matters.', 'box' => 260, 'mb' => 20],
+    ['img' => 'line6000-barrier-washer', 'name' => 'Barrier Washers', 'desc' => 'For hygiene-critical laundry where soiled and clean linen must stay separated across a barrier.'],
+    ['img' => 'commercialwasher',        'name' => 'Washing Machines', 'desc' => 'For broader healthcare wash needs, daily capacity and consistent professional washing.'],
+    ['img' => 'Tumble-dryers_Heat-Pump_1-1',   'name' => 'Dryers',      'desc' => 'For post-wash continuity, drying control and steady clean-side movement through the day.'],
+    ['img' => 'drying-cabinet', 'src' => '/images/pages/drying-cabinets/Drying-cabinets_image.webp', 'name' => 'Drying Cabinets', 'desc' => 'For gentle drying of delicate garments, bulky items and specialist textiles where fabric care matters.'],
     ['img' => 'IB623_FRONT_NEW', 'ext' => 'jpg', 'name' => 'Ironers & Flatwork', 'desc' => 'For finishing, hygiene presentation and linen ready for storage or return to use.'],
 ];
 @endphp
@@ -41,24 +41,13 @@ $equipmentList = $equipment ?? [
                     <p class="font-body text-gray-600 text-base leading-relaxed">{{ $eq['desc'] }}</p>
                 </div>
                 @php $imgSrc = $eq['src'] ?? '/images/shared/' . $eq['img'] . '.' . ($eq['ext'] ?? 'webp'); @endphp
-                @if($loop->last)
-                {{-- Ironer: wide/flat — bottom-align so the base sits flush with the others --}}
+                {{-- Cropped photos at one height, so the machines come out the same size --}}
                 <div class="w-full flex items-end justify-center" style="height:300px;">
-                    <img src="{{ $imgSrc }}"
+                    <img src="{{ \App\Support\MachinePhoto::cropped($imgSrc) ?? $imgSrc }}"
                          alt="{{ $eq['name'] }}"
                          class="transition-transform duration-500 hover:-translate-y-2"
-                         style="width:100%; height:auto; object-fit:contain;">
+                         style="width:auto; max-width:100%; height:220px; object-fit:contain; object-position:bottom;">
                 </div>
-                @else
-                {{-- Per-machine box size so actual machine visual size looks equal --}}
-                @php $box = $eq['box'] ?? 260; $mb = $eq['mb'] ?? 0; @endphp
-                <div class="w-full flex items-end justify-center" style="height:300px;">
-                    <img src="{{ $imgSrc }}"
-                         alt="{{ $eq['name'] }}"
-                         class="transition-transform duration-500 hover:-translate-y-2"
-                         style="width:{{ $box }}px; max-width:100%; height:{{ $box }}px; object-fit:contain; margin-bottom:{{ $mb }}px;{{ isset($eq['shiftX']) ? ' transform:translateX('.$eq['shiftX'].');' : '' }}">
-                </div>
-                @endif
                 @php
                     $cardRoute = $eq['route'] ?? null;
                     $cardHref  = $cardRoute

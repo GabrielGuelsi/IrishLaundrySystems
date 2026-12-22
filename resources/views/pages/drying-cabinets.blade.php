@@ -220,7 +220,7 @@
             ] as $p)
             <div class="bg-white border border-gray-200 rounded-2xl p-6 lg:p-8 flex flex-col h-full">
                 <div class="flex items-center justify-center h-56 mb-5">
-                    <img src="{{ $p['img'] ?? '/images/pages/drying-cabinets/Drying-cabinets_image.webp' }}" alt="{{ $p['name'] }}" class="max-h-full w-auto object-contain">
+                    <img src="{{ \App\Support\MachinePhoto::cropped($p['img']) ?? $p['img'] }}" alt="{{ $p['name'] }}" class="h-[96%] max-w-full w-auto object-contain">
                 </div>
                 <h3 class="font-heading font-bold text-navy text-xl leading-tight mb-3">{{ $p['name'] }}</h3>
                 <p class="font-body text-gray-500 text-sm leading-relaxed mb-5">{{ $p['copy'] }}</p>

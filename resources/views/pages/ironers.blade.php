@@ -93,9 +93,9 @@
                     <p class="font-body text-gray-600 text-sm leading-relaxed">{{ $card['copy'] }}</p>
                 </div>
                 <div class="w-full flex items-end justify-center" style="height:280px;">
-                    <img src="{{ $card['img'] }}" alt="{{ $card['title'] }}"
+                    <img src="{{ \App\Support\MachinePhoto::cropped($card['img']) ?? $card['img'] }}" alt="{{ $card['title'] }}"
                          class="transition-transform duration-500 hover:-translate-y-2"
-                         style="max-width:100%; max-height:280px; object-fit:contain;">
+                         style="width:auto; max-width:100%; height:220px; object-fit:contain; object-position:bottom;">
                 </div>
                 <a href="{{ $card['href'] }}" class="inline-flex items-center justify-center gap-1.5 bg-navy hover:bg-navy/90 text-white font-heading font-bold text-sm px-4 py-3 rounded-lg transition-colors mt-auto w-fit mx-auto">
                     {{ $card['cta'] }}
@@ -360,8 +360,8 @@
                 <div class="grid grid-cols-3 gap-1 sm:gap-2 bg-white rounded-2xl">
                     @foreach(['FIT2B', 'FPM-WC', 'FFT6-WC'] as $prod)
                     <div class="relative flex items-start justify-center h-[190px] sm:h-[230px] lg:h-[290px]">
-                        <img src="/images/pages/ironers/{{ $prod }}.jpg" alt=""
-                             class="relative z-10 w-full max-h-full object-contain" style="mix-blend-mode:multiply;">
+                        <img src="{{ \App\Support\MachinePhoto::cropped("/images/pages/ironers/$prod.jpg") ?? "/images/pages/ironers/$prod.jpg" }}" alt=""
+                             class="relative z-10 h-[110px] sm:h-[190px] max-w-full object-contain" style="mix-blend-mode:multiply;">
                     </div>
                     @endforeach
                 </div>

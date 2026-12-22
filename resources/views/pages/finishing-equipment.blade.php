@@ -411,10 +411,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach([
-                ['title' => 'Commercial Ironers', 'copy' => 'For sheets, table linen and other flatwork that require a consistent ironed finish.',                 'cta' => 'View Commercial Ironers', 'route' => route('equipment.category', 'ironers'),       'img' => '/images/pages/ironers/bed-230-ib623.jpg', 'box' => 260, 'mb' => 0],
-                ['title' => 'Wet Cleaning',       'copy' => 'For garments and delicate items that require a controlled water-based cleaning process before finishing.', 'cta' => 'View Wet Cleaning',       'route' => route('equipment.category', 'wet-cleaning'),  'img' => '/images/pages/wet-cleaning/WH6-27LAC.webp', 'box' => 250, 'mb' => 32],
-                ['title' => 'Commercial Dryers',  'copy' => 'For drying garments and other textiles before pressing, shaping or final finishing.',                    'cta' => 'View Commercial Dryers',  'route' => route('equipment.category', 'tumble-dryers'), 'img' => '/images/pages/dryers/TD6-14.webp', 'box' => 250, 'mb' => 32],
-                ['title' => 'Drying Cabinets',    'copy' => 'For garments and delicate items that are better suited to cabinet drying than tumble drying.',            'cta' => 'View Drying Cabinets',    'route' => route('equipment.category', 'drying-cabinets'), 'img' => '/images/pages/drying-cabinets/DC6-4.jpg', 'box' => 260, 'mb' => 0],
+                ['title' => 'Commercial Ironers', 'copy' => 'For sheets, table linen and other flatwork that require a consistent ironed finish.',                 'cta' => 'View Commercial Ironers', 'route' => route('equipment.category', 'ironers'),       'img' => '/images/pages/ironers/bed-230-ib623.jpg'],
+                ['title' => 'Wet Cleaning',       'copy' => 'For garments and delicate items that require a controlled water-based cleaning process before finishing.', 'cta' => 'View Wet Cleaning',       'route' => route('equipment.category', 'wet-cleaning'),  'img' => '/images/pages/wet-cleaning/WH6-27LAC.webp'],
+                ['title' => 'Commercial Dryers',  'copy' => 'For drying garments and other textiles before pressing, shaping or final finishing.',                    'cta' => 'View Commercial Dryers',  'route' => route('equipment.category', 'tumble-dryers'), 'img' => '/images/pages/dryers/TD6-14.webp'],
+                ['title' => 'Drying Cabinets',    'copy' => 'For garments and delicate items that are better suited to cabinet drying than tumble drying.',            'cta' => 'View Drying Cabinets',    'route' => route('equipment.category', 'drying-cabinets'), 'img' => '/images/pages/drying-cabinets/DC6-4.jpg'],
             ] as $card)
             <div class="flex flex-col gap-5 h-full">
                 <div style="min-height:120px;">
@@ -422,9 +422,10 @@
                     <p class="font-body text-gray-600 text-sm leading-relaxed">{{ $card['copy'] }}</p>
                 </div>
                 <div class="w-full flex items-end justify-center" style="height:300px;">
-                    <img src="{{ $card['img'] }}" alt="{{ $card['title'] }}"
+                    @php $cropped = \App\Support\MachinePhoto::cropped($card['img']); @endphp
+                    <img src="{{ $cropped ?? $card['img'] }}" alt="{{ $card['title'] }}"
                          class="transition-transform duration-500 hover:-translate-y-2"
-                         style="width:{{ $card['box'] ?? 260 }}px; max-width:100%; height:{{ $card['box'] ?? 260 }}px; object-fit:contain; margin-bottom:{{ $card['mb'] ?? 0 }}px;">
+                         style="{{ $cropped ? 'width:auto; height:220px;' : 'width:300px; height:auto;' }} max-width:100%; object-fit:contain; object-position:bottom;">
                 </div>
                 <a href="{{ $card['route'] }}" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-heading font-bold text-sm px-5 py-3.5 rounded-lg transition-colors mt-auto">
                     {{ $card['cta'] }}
