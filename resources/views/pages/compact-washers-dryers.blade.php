@@ -71,7 +71,7 @@
 
         <div class="reveal mb-12 lg:mb-14">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Life-Cycle Cost</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.3vw] 2xl:text-5xl leading-tight text-balance mb-5">
                 Compare purchase price with <span style="color:#148af4;">lifetime operating cost</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -215,7 +215,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dosing &amp; Laundry Control</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.1vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Control detergent use and spend <span style="color:#148af4;">with automatic dosing</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -380,7 +380,7 @@
 
         <div class="mb-8">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Service Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Keep your equipment supported <span style="color:#148af4;">beyond installation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
