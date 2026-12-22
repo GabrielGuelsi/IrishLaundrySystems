@@ -70,7 +70,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Control the <span style="color:#148af4;">running cost of barrier washing</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -97,7 +97,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Barrier Washer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1350px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1350px]:whitespace-nowrap">
                 Technology for <span style="color:#148af4;">hygiene control and easier handling</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -295,7 +295,7 @@
     </div>
     <div class="relative z-10 px-6 sm:px-10 lg:px-16 py-10 lg:py-14 max-w-full 2xl:max-w-[60%]">
         <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">Room Planning</p>
-        <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+        <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl 2xl:text-[2.75rem] leading-tight mb-4">
             Plan the room around <br class="hidden sm:block"><span style="color:#011E41;">separation, access and connections</span>
         </h2>
         <p class="font-body text-white text-base leading-relaxed mb-6">
@@ -364,7 +364,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dosing &amp; Wash Control</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Match detergent use to <span style="color:#148af4;">each barrier washer load</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -439,7 +439,7 @@
     'eyebrow'      => 'Equipment Rental',
     'image'        => '/images/pages/barrier-washers/rentalstripnewimage.webp',
     'mirror'       => true,
-    'headingSize'  => 'text-2xl sm:text-4xl lg:text-5xl',
+    'headingSize'  => 'text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl',
     'headingLine1' => 'Replace or add capacity<br class="hidden lg:block">',
     'headingLine2' => 'with <span style="color:#148af4;">lower upfront cost</span>',
     'body'         => 'Where suitable, Equipment Rental can support barrier washer replacement or added capacity, with service included under agreed terms.',
@@ -456,7 +456,7 @@
 
         <div class="mb-8">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Service Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-[2.1rem] 2xl:text-[2.6rem] leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-[2.1rem] 2xl:text-[2.6rem] leading-tight text-balance mb-3">
                 Keep barrier washers <span style="color:#148af4;">supported beyond installation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -484,7 +484,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
                 <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">After Installation</p>
-                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight text-balance mb-3">
                     Keep barrier washer aftercare <br class="hidden sm:block"><span style="color:#011E41;">clear and easier to manage</span>
                 </h2>
                 <p class="font-body text-white/80 text-base leading-relaxed mb-5 max-w-2xl">
@@ -544,8 +544,8 @@
 @include('components.cta-downtime-form', [
     'pageSource'        => 'barrier_washers_cta',
     'eyebrow'           => 'Request Barrier Washer Advice',
-    'headingSize'       => 'text-2xl sm:text-4xl lg:text-[2.625rem]',
-    'heading'           => 'Discuss your barrier washer<br> requirements with <span style="color:#148af4;">our<br> engineering team</span>',
+    'headingSize'       => 'text-2xl sm:text-4xl lg:text-3xl xl:text-[2.25rem] 2xl:text-[2.625rem]',
+    'heading'           => 'Discuss your barrier washer<br class="hidden sm:block"> requirements with <span style="color:#148af4;">our<br class="hidden sm:block"> engineering team</span>',
     'body'              => 'Share the main details about your site, capacity and installation requirements.<br class="hidden lg:block"> Our team will review them and contact you directly.',
     'formTitle'         => 'Request Barrier Washer Advice',
     'buttonText'        => 'Request Barrier Washer Advice',

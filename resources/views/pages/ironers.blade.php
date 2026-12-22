@@ -73,7 +73,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironing &amp; Finishing Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Compare equipment types for <span style="color:#148af4;">different finishing needs</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -113,7 +113,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Balance running costs with <span style="color:#148af4;">productive ironing capacity</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -137,7 +137,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Ironer technology for <span style="color:#148af4;">greater control in daily use</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -176,7 +176,7 @@
 
         <div class="mb-10 lg:mb-12 reveal reveal-left">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Layout</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Front or rear delivery for <span style="color:#148af4;">room layout and collection</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -305,7 +305,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Range</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Browse ironers by <span style="color:#148af4;">cylinder size and automation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -336,7 +336,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-[3fr_3fr] gap-8 lg:gap-10 items-start">
             <div class="reveal reveal-left">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Finishing Equipment</p>
-                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight mb-3">
                     <span class="sm:block">Finishing equipment for</span>
                     <span class="sm:block">garments, <span style="color:#148af4;">uniforms</span></span>
                     <span class="sm:block" style="color:#148af4;">and shaped items</span>
@@ -406,7 +406,7 @@
 
         <div class="mb-8">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Service Support</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Keep commercial ironers <span style="color:#148af4;">supported beyond installation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -485,8 +485,8 @@
 @include('components.cta-downtime-form', [
     'pageSource'        => 'ironers_cta',
     'eyebrow'           => 'Request Ironer Advice',
-    'headingSize'       => 'text-2xl sm:text-4xl lg:text-[2.625rem]',
-    'heading'           => 'Discuss your commercial ironer<br> requirements with <span style="color:#148af4;">our<br> engineering team</span>',
+    'headingSize'       => 'text-2xl sm:text-4xl lg:text-3xl xl:text-[2.25rem] 2xl:text-[2.625rem]',
+    'heading'           => 'Discuss your commercial ironer<br class="hidden sm:block"> requirements with <span style="color:#148af4;">our<br class="hidden sm:block"> engineering team</span>',
     'body'              => 'Tell us what you process, your expected volume and the space available.<br class="hidden lg:block"> We’ll review the requirements and contact you directly.',
     'formTitle'         => 'Request Ironer Advice',
     'buttonText'        => 'Request Ironer Advice',

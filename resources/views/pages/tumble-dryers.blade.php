@@ -151,7 +151,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Look beyond the purchase price for <span style="color:#148af4;">better cost control</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -175,7 +175,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dryer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1490px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1490px]:whitespace-nowrap">
                 Dryer features that support <span style="color:#148af4;">fabric care and easier daily use</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -467,7 +467,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Commercial Dryer Range</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Browse dryer models by <span style="color:#148af4;">capacity and type</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -572,7 +572,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
                 <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">After Installation</p>
-                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight text-balance mb-3">
                     Keep dryer service history clear<br class="hidden sm:block"><span style="color:#011E41;">for easier service and repairs</span>
                 </h2>
                 <p class="font-body text-white/80 text-base leading-relaxed mb-5 max-w-2xl">
@@ -631,8 +631,8 @@
 @include('components.cta-downtime-form', [
     'pageSource'        => 'dryers_cta',
     'eyebrow'           => 'Request Dryer Advice',
-    'headingSize'       => 'text-2xl sm:text-4xl lg:text-[2.625rem]',
-    'heading'           => 'Discuss your commercial dryer<br> requirements with <span style="color:#148af4;">our<br> engineering team</span>',
+    'headingSize'       => 'text-2xl sm:text-4xl lg:text-3xl xl:text-[2.25rem] 2xl:text-[2.625rem]',
+    'heading'           => 'Discuss your commercial dryer<br class="hidden sm:block"> requirements with <span style="color:#148af4;">our<br class="hidden sm:block"> engineering team</span>',
     'body'              => 'Share the main details about your site, drying demand and existing equipment.<br class="hidden lg:block"> Our team will review what is needed and contact you directly.',
     'formTitle'         => 'Request Dryer Advice',
     'buttonText'        => 'Request Dryer Advice',

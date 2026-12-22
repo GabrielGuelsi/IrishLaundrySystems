@@ -13,7 +13,7 @@
     <div class="relative z-10 px-6 sm:px-10 lg:px-16 py-10 lg:py-14 max-w-full 2xl:max-w-[60%]">
         <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">OnE Connected</p>
         <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4">
-            Take your laundry operation<br>to <span style="color:#148af4;">the next level</span>
+            Take your laundry operation <br class="hidden sm:block">to <span style="color:#148af4;">the next level</span>
         </h2>
         <p class="font-body text-white/80 text-base leading-relaxed mb-6">
             OnE Connected is the digital ecosystem for compatible Electrolux Professional equipment, giving<br class="hidden lg:block"> laundry teams clearer visibility over performance, consumption and service needs in one place.

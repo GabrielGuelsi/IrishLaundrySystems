@@ -42,11 +42,6 @@
                 <p class="font-body text-navy/70 text-base leading-relaxed mb-8 max-w-md">{{ $summary }}</p>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <button type="button"
-                            class="inline-flex items-center gap-2 bg-[#eaf1f8] text-navy font-body font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-full hover:bg-[#dce8f4] transition-colors">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                        Compare
-                    </button>
                     <a href="{{ route('contact') }}"
                        class="inline-flex items-center bg-navy text-white font-body font-bold text-xs uppercase tracking-wide px-6 py-3 rounded-full hover:bg-navy/90 transition-colors">
                         Where to Buy
