@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Privacy Policy | Irish Laundry Systems')
-@section('metaDescription', 'Irish Laundry Systems privacy policy — how we collect, use and protect your personal data.')
-
 @section('content')
 
 <!-- HERO -->
@@ -35,6 +32,7 @@
                     <li>Equipment details and service requirements</li>
                     <li>Any additional notes you choose to include</li>
                 </ul>
+                <p class="mt-3">When you request a guide or sign up to our newsletter, we collect your email address and, for guides, your name, your company if you give it, and which guide you asked for. We also record the campaign link that brought you to the site, if there was one.</p>
             </div>
 
             <div>
@@ -70,12 +68,29 @@
                 </ul>
             </div>
 
+            <div id="cookies" class="scroll-mt-28">
+                <h2 class="font-heading font-bold text-navy text-xl mb-3">Cookies</h2>
+                <ul class="list-disc pl-6 space-y-1 text-sm">
+                    <li><strong>Necessary:</strong> keep the site and its forms working and remember your cookie choice. They are always on.</li>
+                    <li><strong>Analytics:</strong> Google Analytics, to measure how the site is used. Its cookies are only set if you accept them.</li>
+                    @if (\App\Models\Setting::usesMarketingCookies())
+                    <li><strong>Marketing:</strong> {{ implode(' and ', array_filter([\App\Models\Setting::hubspotTracking() ? 'HubSpot' : null, \App\Models\Setting::value('gtm_container_id') ? 'tools managed with Google Tag Manager' : null])) }}, to understand which campaigns and pages lead to an enquiry. Only used if you accept them.</li>
+                    @endif
+                </ul>
+                @if (\App\Models\Setting::usesMarketingCookies())
+                <p class="mt-3">You can change your choice at any time: <button type="button" data-cookie-settings class="text-steel underline hover:text-navy transition-colors">open the cookie settings</button>.</p>
+                @endif
+                @if (\App\Models\Setting::value('hubspot_newsletter_form') || \App\Models\Setting::value('hubspot_download_form') || \App\Models\Setting::hubspotTracking())
+                <p class="mt-3">Some of our forms are provided by HubSpot, which processes the details you enter on our behalf.</p>
+                @endif
+            </div>
+
             <div>
                 <h2 class="font-heading font-bold text-navy text-xl mb-3">Contact</h2>
                 <p>To exercise any of your rights or to ask questions about this policy, please contact us at <a href="mailto:contact@irishlaundrysystems.com" class="text-steel underline hover:text-navy transition-colors">contact@irishlaundrysystems.com</a>.</p>
             </div>
 
-            <p class="text-xs text-gray-400 pt-4 border-t border-border">Last updated: March 2026</p>
+            <p class="text-xs text-gray-400 pt-4 border-t border-border">Last updated: January 2027</p>
         </div>
     </div>
 </section>

@@ -10,6 +10,20 @@ use Illuminate\Support\Str;
  */
 class EquipmentCards
 {
+    /** Cards on /equipment/compact-washers-dryers (Electrolux Professional Generation 7000 — The Compact Power). */
+    public static function compactFamilies(): array
+    {
+        $dir = '/images/pages/compact-washers-dryers/';
+
+        return [
+            ['name' => 'WP7-6 — 6 kg Washer', 'model' => 'WP7-6', 'slug' => 'wp7-6', 'type' => 'Washer', 'cap' => '6', 'topLine' => 'Generation 7000 · Compact Washer', 'fit' => 'A compact 6 kg washer for frequent smaller loads.', 'badges' => ['6 kg', '600 G', 'UniVibe', 'Automatic Savings'], 'img' => $dir.'WP7-washer.webp'],
+            ['name' => 'WP7-7 — 7 kg Washer', 'model' => 'WP7-7', 'slug' => 'wp7-7', 'type' => 'Washer', 'cap' => '7', 'topLine' => 'Generation 7000 · Compact Washer', 'fit' => 'A 7 kg washer for regular professional washing in a compact room.', 'badges' => ['7 kg', '600 G', 'UniVibe', 'Automatic Savings'], 'img' => $dir.'WP7-washer.webp'],
+            ['name' => 'WP7-8 — 8 kg Washer', 'model' => 'WP7-8', 'slug' => 'wp7-8', 'type' => 'Washer', 'cap' => '8', 'topLine' => 'Generation 7000 · Compact Washer', 'fit' => 'The largest washer capacity in the Compact Power range.', 'badges' => ['8 kg', '600 G', 'UniVibe', 'Automatic Savings'], 'img' => $dir.'WP7-washer.webp'],
+            ['name' => 'TD7-7 — 7 kg Dryer', 'model' => 'TD7-7', 'slug' => 'td7-7', 'type' => 'Dryer', 'cap' => '7', 'topLine' => 'Generation 7000 · Compact Dryer', 'fit' => 'A compact 7 kg dryer available in vented or condensing formats.', 'badges' => ['7 kg class', 'Electric', 'UniVibe', 'Vented / condensing'], 'img' => $dir.'TD7-7.webp'],
+            ['name' => 'TD7-8 — 8 kg Dryer', 'model' => 'TD7-8', 'slug' => 'td7-8', 'type' => 'Dryer', 'cap' => '8', 'topLine' => 'Generation 7000 · Compact Dryer', 'fit' => 'An 8 kg class dryer with vented and heat pump options.', 'badges' => ['8 kg class', 'Heat pump option', 'UniVibe', 'Vented options'], 'img' => $dir.'TD7-8.webp'],
+        ];
+    }
+
     /** Cards on /equipment/commercial-washers. */
     public static function washerFamilies(): array
     {
@@ -126,57 +140,92 @@ class EquipmentCards
         ];
     }
 
-    /** Cards on /equipment/semi-professional. */
+    /**
+     * Cards on /equipment/semi-professional (Product Finder). The first ten are the
+     * default view; 'extra' => true models only show behind the "Show additional
+     * models (check availability)" toggle, with neutral names.
+     */
     public static function myproModels(): array
     {
+        $img = '/images/pages/semi-professional/';
+
         return [
-            ['group' => 'myPRO Edge Washers', 'line' => 'myPRO Edge', 'type' => 'Washer',
-             'name' => 'WE170P', 'topLine' => 'myPRO Edge Washer', 'slug' => 'we170p',
-             'fit' => 'Semi-professional washer for small sites moving beyond domestic appliances.',
-             'badges' => ['Semi-professional', 'Daily use', 'Small sites'],
-             'img' => '/images/pages/semi-professional/myPRO%20Edge%20-%20WashersWE170P.jpg'],
-            ['group' => 'myPRO Edge Washers', 'line' => 'myPRO Edge', 'type' => 'Washer',
-             'name' => 'WE170V', 'topLine' => 'myPRO Edge Washer', 'slug' => 'we170v',
-             'fit' => 'myPRO Edge washer variant for everyday commercial washing.',
-             'badges' => ['Semi-professional', 'Daily use', 'Small sites'],
-             'img' => '/images/pages/semi-professional/myPRO%20Edge%20-%20WashersWE170V.jpg'],
-            ['group' => 'myPRO Edge Washers', 'line' => 'myPRO Edge', 'type' => 'Washer',
-             'name' => 'WE2-9', 'topLine' => 'myPRO Edge Washer', 'slug' => 'we2-9',
-             'fit' => 'Larger myPRO Edge washer for sites handling heavier daily volumes.',
-             'badges' => ['Semi-professional', 'Heavier loads', 'Busier sites'],
-             'img' => '/images/pages/semi-professional/myPRO%20Edge%20-%20Washers%20we2-9.jpg'],
+            ['line' => 'myPRO XL', 'type' => 'Washer',
+             'name' => 'WE1100P', 'topLine' => 'myPRO XL · Washer', 'slug' => 'we1100p',
+             'fit' => '12 kg washer for bulkier business laundry loads.',
+             'badges' => ['12 kg', 'Washer', 'Drain pump'],
+             'img' => $img.'WE1100P.jpg'],
+            ['line' => 'myPRO XL', 'type' => 'Electric Vented Dryer',
+             'name' => 'TE1220E', 'topLine' => 'myPRO XL · Electric Vented Dryer', 'slug' => 'te1220e',
+             'fit' => '12 kg electric vented dryer for larger daily loads.',
+             'badges' => ['12 kg', 'Electric', 'Vented'],
+             'img' => $img.'TE1220.jpg'],
+            ['line' => 'myPRO XL', 'type' => 'Gas Vented Dryer',
+             'name' => 'TE1220G', 'topLine' => 'myPRO XL · Gas Vented Dryer', 'slug' => 'te1220g',
+             'fit' => '12 kg gas vented dryer for suitable installations.',
+             'badges' => ['12 kg', 'Gas', 'Vented'],
+             'img' => $img.'TE1220.jpg'],
 
-            ['group' => 'myPRO Edge Dryers', 'line' => 'myPRO Edge', 'type' => 'Condense Dryer',
-             'name' => 'TE1120', 'topLine' => 'Condense Dryer', 'slug' => 'te1120',
-             'fit' => 'Condense dryer that pairs with myPRO Edge washers where venting is not possible.',
-             'badges' => ['No venting needed', 'Pairs with washers'],
-             'img' => '/images/pages/semi-professional/Condense%20dryerte1120.jpg'],
-            ['group' => 'myPRO Edge Dryers', 'line' => 'myPRO Edge', 'type' => 'Heat Pump Dryer',
-             'name' => 'TE1120HP', 'topLine' => 'Heat Pump Dryer', 'slug' => 'te1120hp',
-             'fit' => 'Heat pump dryer for lower energy use across regular drying cycles.',
-             'badges' => ['Lower energy use', 'Heat pump'],
-             'img' => '/images/pages/semi-professional/Heat%20pump%20dryersTE1120HP.jpg'],
-            ['group' => 'myPRO Edge Dryers', 'line' => 'myPRO Edge', 'type' => 'Condense Dryer',
-             'name' => 'TD2-8', 'topLine' => 'Condense Dryer', 'slug' => 'td2-8',
-             'fit' => 'Compact condense dryer for smaller laundry rooms without external venting.',
-             'badges' => ['No venting needed', 'Compact'],
-             'img' => '/images/pages/semi-professional/Condense%20dryertd2-8.jpg'],
-            ['group' => 'myPRO Edge Dryers', 'line' => 'myPRO Edge', 'type' => 'Heat Pump Dryer',
-             'name' => 'TD2-9HP', 'topLine' => 'Heat Pump Dryer', 'slug' => 'td2-9hp',
-             'fit' => 'Heat pump dryer for sites prioritising running costs and gentler drying.',
-             'badges' => ['Lower energy use', 'Heat pump', 'Gentler drying'],
-             'img' => '/images/pages/semi-professional/Heat%20pump%20dryers%20TD2-9HP.jpg'],
+            ['line' => 'myPRO Edge', 'type' => 'Washer',
+             'name' => 'WE2-9', 'topLine' => 'myPRO Edge · Washer', 'slug' => 'we2-9',
+             'fit' => '9 kg washer for regular business laundry.',
+             'badges' => ['9 kg', 'Washer', 'Edge'],
+             'img' => $img.'myPRO%20Edge%20-%20Washers%20we2-9.jpg'],
+            ['line' => 'myPRO Edge', 'type' => 'Condenser Dryer',
+             'name' => 'TD2-8', 'topLine' => 'myPRO Edge · Condenser Dryer', 'slug' => 'td2-8',
+             'fit' => '8 kg condenser dryer for smaller laundry rooms.',
+             'badges' => ['8 kg', 'Condenser', 'Edge'],
+             'img' => $img.'Condense%20dryertd2-8.jpg'],
+            ['line' => 'myPRO Edge', 'type' => 'Heat Pump Dryer',
+             'name' => 'TD2-9HP', 'topLine' => 'myPRO Edge · Heat Pump Dryer', 'slug' => 'td2-9hp',
+             'fit' => '9 kg heat pump dryer for daily laundry and lower drying energy use.',
+             'badges' => ['9 kg', 'Heat pump', 'Edge'],
+             'img' => $img.'Heat%20pump%20dryers%20TD2-9HP.jpg'],
 
-            ['group' => 'Ironing & Light Finishing', 'line' => 'myPRO', 'type' => 'Steam Ironer',
-             'name' => 'IS1103', 'topLine' => 'myPRO Steam Ironer', 'slug' => 'is1103',
-             'fit' => 'A myPRO steam ironer for practical garment and flatwork finishing.',
-             'badges' => ['Light ironing', 'Practical finishing'],
-             'img' => '/images/pages/semi-professional/IS1103.jpg'],
-            ['group' => 'Ironing & Light Finishing', 'line' => 'myPRO', 'type' => 'Steam Ironer',
-             'name' => 'IS185', 'topLine' => 'myPRO Steam Ironer', 'slug' => 'is185',
-             'fit' => 'A foldable myPRO steam ironer for a more consistent finish than hand ironing.',
-             'badges' => ['Light finishing', 'Foldable format'],
-             'img' => '/images/pages/semi-professional/myPRO%20-%20IronersIS185.jpg'],
+            // TODO: ILS official WE2-9PS / TD2-8PS photos — WE2-9 and TD2-8 photos used meanwhile.
+            ['line' => 'myPRO Go', 'type' => 'Washer',
+             'name' => 'WE2-9PS', 'topLine' => 'myPRO Go · Washer', 'slug' => 'we2-9ps',
+             'fit' => '9 kg washer for guest-operated and shared laundry.',
+             'badges' => ['9 kg', 'Guest-operated', 'Payment-ready'],
+             'img' => $img.'myPRO%20Edge%20-%20Washers%20we2-9.jpg'],
+            ['line' => 'myPRO Go', 'type' => 'Condenser Dryer',
+             'name' => 'TD2-8PS', 'topLine' => 'myPRO Go · Condenser Dryer', 'slug' => 'td2-8ps',
+             'fit' => '8 kg condenser dryer for guest-operated laundry.',
+             'badges' => ['8 kg', 'Condenser', 'Payment-ready'],
+             'img' => $img.'Condense%20dryertd2-8.jpg'],
+
+            ['line' => 'myPRO Steam Ironers', 'type' => 'Steam Ironer',
+             'name' => 'IS185', 'topLine' => 'myPRO Steam Ironer · Steam Ironer', 'slug' => 'is185',
+             'fit' => 'Foldable steam ironer for light finishing.',
+             'badges' => ['85 cm roller', 'Foldable'],
+             'img' => $img.'myPRO%20-%20IronersIS185.jpg'],
+            ['line' => 'myPRO Steam Ironers', 'type' => 'Steam Ironer',
+             'name' => 'IS1103', 'topLine' => 'myPRO Steam Ironer · Steam Ironer', 'slug' => 'is1103',
+             'fit' => 'Steam ironer with a wider roller for light finishing.',
+             'badges' => ['103 cm roller', 'Steam ironer'],
+             'img' => $img.'IS1103.jpg'],
+
+            // Additional models (check availability) — neutral names, existing product URLs kept.
+            ['line' => 'myPRO', 'type' => 'Washer', 'extra' => true,
+             'name' => 'WE170P', 'topLine' => 'myPRO · Washer', 'slug' => 'we170p',
+             'fit' => 'Contact ILS for availability or support with this model.',
+             'badges' => ['Model support', 'Availability to confirm'],
+             'img' => $img.'myPRO%20Edge%20-%20WashersWE170P.jpg'],
+            ['line' => 'myPRO', 'type' => 'Washer', 'extra' => true,
+             'name' => 'WE170V', 'topLine' => 'myPRO · Washer', 'slug' => 'we170v',
+             'fit' => 'Contact ILS for availability or support with this model.',
+             'badges' => ['Model support', 'Availability to confirm'],
+             'img' => $img.'myPRO%20Edge%20-%20WashersWE170V.jpg'],
+            ['line' => 'myPRO', 'type' => 'Condenser Dryer', 'extra' => true,
+             'name' => 'TE1120', 'topLine' => 'myPRO · Condenser Dryer', 'slug' => 'te1120',
+             'fit' => 'Contact ILS for availability or support with this model.',
+             'badges' => ['Model support', 'Availability to confirm'],
+             'img' => $img.'Condense%20dryerte1120.jpg'],
+            ['line' => 'myPRO', 'type' => 'Heat Pump Dryer', 'extra' => true,
+             'name' => 'TE1120HP', 'topLine' => 'myPRO · Heat Pump Dryer', 'slug' => 'te1120hp',
+             'fit' => 'Contact ILS for availability or support with this model.',
+             'badges' => ['Model support', 'Availability to confirm'],
+             'img' => $img.'Heat%20pump%20dryersTE1120HP.jpg'],
         ];
     }
 
@@ -347,6 +396,7 @@ class EquipmentCards
         }
 
         $rows = match ($category) {
+            'compact-washers-dryers' => array_map(fn ($c) => [$c['slug'], $c['name'], $c['topLine'], $c['badges'] ?? [], [(int) $c['cap']], $c['img']], self::compactFamilies()),
             'commercial-washers'  => array_map(fn ($c) => [$c['slug'], $c['name'], $c['topLine'], $c['badges'] ?? [], self::kgFrom($c['topLine']), $c['img']], self::washerFamilies()),
             'tumble-dryers'       => array_map(fn ($c) => [$c['slug'], $c['name'], $c['topLine'], $c['badges'] ?? [], self::kgFrom($c['topLine']), $c['img']], self::dryerFamilies()),
             'barrier-washers'     => array_map(fn ($c) => [$c['slug'], $c['name'], $c['profile'].' · '.$c['capLabel'], $c['badges'] ?? [], array_map('intval', $c['kg']), $c['img']], self::barrierFamilies()),

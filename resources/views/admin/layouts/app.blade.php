@@ -9,10 +9,11 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- AdminLTE 4 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-rc2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/css/adminlte.min.css">
     <style>
         .sidebar-brand { font-weight: 700; font-size: 1rem; }
-        .nav-sidebar .nav-link.active { background-color: rgba(255,255,255,.1); }
+        .sidebar-menu .nav-link p { white-space: normal; }
+        .card-header.d-flex::after { display: none; } /* AdminLTE's clearfix would count as a third column */
     </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
@@ -68,10 +69,42 @@
                     </li>
 
                     <li class="nav-item">
+                        <a href="{{ route('admin.posts.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-journal-text"></i>
+                            <p>Resources &amp; Blog</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.categories.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-tags"></i>
+                            <p>Article Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.leads.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.leads.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-person-lines-fill"></i>
+                            <p>Downloads &amp; Newsletter</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a href="{{ route('admin.submissions.index') }}"
                            class="nav-link {{ request()->routeIs('admin.submissions.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-envelope"></i>
                             <p>Contact Submissions</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.integrations.edit') }}"
+                           class="nav-link {{ request()->routeIs('admin.integrations.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-plug"></i>
+                            <p>Integrations</p>
                         </a>
                     </li>
 
@@ -120,7 +153,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-rc2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/js/adminlte.min.js"></script>
 @stack('scripts')
 </body>
 </html>

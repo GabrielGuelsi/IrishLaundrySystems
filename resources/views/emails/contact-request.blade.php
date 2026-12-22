@@ -47,7 +47,7 @@
             <div class="row"><span class="label">Name</span><span class="value">{{ $data['name'] }}</span></div>
             <div class="row"><span class="label">Company</span><span class="value">{{ $data['company'] }}</span></div>
             <div class="row"><span class="label">Email</span><span class="value"><a href="mailto:{{ $data['email'] }}" style="color:#2d5f8a;">{{ $data['email'] }}</a></span></div>
-            <div class="row"><span class="label">Phone</span><span class="value"><a href="tel:{{ $data['phone'] }}" style="color:#2d5f8a;">{{ $data['phone'] }}</a></span></div>
+            <div class="row"><span class="label">Phone</span><span class="value">@if (preg_match('/\d/', $data['phone']))<a href="tel:{{ $data['phone'] }}" style="color:#2d5f8a;">{{ $data['phone'] }}</a>@else{{ $data['phone'] }}@endif</span></div>
             <div class="row"><span class="label">Location / County</span><span class="value">{{ $data['location'] }}</span></div>
         </div>
 
@@ -56,20 +56,17 @@
             <div class="section-title">Enquiry Details</div>
             <div class="row">
                 <span class="label">Sector</span>
-                <span class="value">{{ ucfirst($data['sector']) }}</span>
+                <span class="value">{{ \App\Models\ContactSubmission::SECTORS[$data['sector']] ?? $data['sector'] }}</span>
             </div>
             <div class="row">
                 <span class="label">Request Type</span>
-                <span class="value">{{ ucwords(str_replace('_', ' ', $data['request_type'])) }}</span>
+                <span class="value">{{ \App\Models\ContactSubmission::REQUEST_TYPES[$data['request_type']] ?? $data['request_type'] }}</span>
             </div>
             <div class="row">
                 <span class="label">Urgency</span>
                 <span class="value">
-                    @php
-                        $urgencyLabels = ['today' => 'Today', '24_48h' => '24–48 hours', 'this_week' => 'This week', 'planning' => 'Planning ahead'];
-                    @endphp
                     <span class="badge {{ $data['urgency'] === 'today' ? 'badge-urgent' : 'badge-normal' }}">
-                        {{ $urgencyLabels[$data['urgency']] ?? $data['urgency'] }}
+                        {{ \App\Models\ContactSubmission::URGENCIES[$data['urgency']] ?? $data['urgency'] }}
                     </span>
                 </span>
             </div>
@@ -97,6 +94,8 @@
             <div class="message-box">{{ $data['message'] }}</div>
         </div>
         @endif
+
+        <div class="row"><span class="label">Marketing emails</span><span class="value">{{ ! empty($data['marketing_consent']) ? 'Yes, agreed' : 'No' }}</span></div>
 
         {{-- Quick reply CTA --}}
         <a href="mailto:{{ $data['email'] }}?subject=Re: Your ILS Enquiry" class="cta-link">Reply to {{ $data['name'] }}</a>

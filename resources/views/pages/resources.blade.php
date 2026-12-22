@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Resources | Commercial Laundry Guides & Official Electrolux Documents | ILS')
-@section('metaDescription', 'Irish Laundry Systems guides and official Electrolux Professional documents — brochures, range overviews, product leaflets and application guides for commercial laundry equipment, sectors and applications.')
-
 @section('content')
 
 {{-- ═══════════════════════════════════════
@@ -61,6 +58,98 @@
             </p>
         </div>
 
+        @php
+        // Guides published in Admin → Resources & Blog. While none is published, the
+        // "Coming soon" cards below are shown instead.
+        $dbGuides = \App\Models\Post::listing('guide');
+        $guideFallbackImgs = [
+            '/images/pages/about/Commercial Laundry Equipment Buying Guide.webp',
+            '/images/pages/about/Buyer Guide Equipment Rental or Purchase Guide.webp',
+            '/images/pages/about/Preventive Maintenance Checklist.webp',
+        ];
+        @endphp
+
+        @if ($dbGuides->isNotEmpty())
+        @php
+            $guideCards = $dbGuides->values()->map(fn ($g, $i) => [
+                'title'    => $g->title,
+                'desc'     => $g->excerpt,
+                'img'      => $g->cover_url ?: str_replace(' ', '%20', $guideFallbackImgs[$i % 3]),
+                'href'     => $g->has_body || ! $g->file_url ? $g->url : $g->download_url,
+                'readUrl'  => $g->has_body ? $g->url : null,
+                'fileUrl'  => $g->download_url,
+                'newTab'   => ! $g->asks_details, // otherwise it leads to the form on the guide's page
+                'slug'     => $g->slug,
+            ]);
+            $featuredGuide = $guideCards->first();
+            $secondaryGuides = $guideCards->slice(1);
+        @endphp
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 {{ $secondaryGuides->count() >= 2 ? 'lg:grid-rows-2' : '' }} gap-6">
+
+            {{-- Featured (spans both rows on desktop, first on mobile; full width when it is the only guide) --}}
+            <div class="group {{ $secondaryGuides->count() >= 2 ? 'lg:row-span-2' : ($secondaryGuides->isEmpty() ? 'lg:col-span-2' : '') }} rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col reveal">
+                <a href="{{ $featuredGuide['href'] }}" class="relative overflow-hidden block" style="min-height:340px;" tabindex="-1" aria-hidden="true">
+                    <img src="{{ $featuredGuide['img'] }}" alt="{{ $featuredGuide['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                    <span class="absolute top-5 left-5 z-10 bg-[#148af4] text-white font-heading font-bold text-xs px-3 py-1.5 rounded-full uppercase tracking-wide">Featured Guide</span>
+                </a>
+                <div class="p-8 lg:p-10 flex flex-col flex-1 bg-gray-50">
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-4"><a href="{{ $featuredGuide['href'] }}" class="hover:underline">{{ $featuredGuide['title'] }}</a></h3>
+                    @if ($featuredGuide['desc'])
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-7 flex-1">{{ $featuredGuide['desc'] }}</p>
+                    @endif
+                    <div class="flex flex-wrap items-center gap-3 mt-auto">
+                        @if ($featuredGuide['fileUrl'])
+                        <a href="{{ $featuredGuide['fileUrl'] }}" @if ($featuredGuide['newTab']) target="_blank" rel="noopener" download @endif data-ga-cta="resource_pdf_{{ $featuredGuide['slug'] }}"
+                           class="inline-flex items-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-6 py-3.5 rounded-lg transition-colors w-fit">
+                            Download PDF
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        </a>
+                        @endif
+                        @if ($featuredGuide['readUrl'] || ! $featuredGuide['fileUrl'])
+                        <a href="{{ $featuredGuide['readUrl'] ?: $featuredGuide['href'] }}"
+                           class="inline-flex items-center gap-2 {{ $featuredGuide['fileUrl'] ? 'font-body font-bold text-[#148af4] text-sm hover:underline' : 'bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-6 py-3.5 rounded-lg transition-colors w-fit' }}">
+                            Read the guide
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            {{-- Other guides --}}
+            @foreach ($secondaryGuides as $g)
+            <div class="group rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col sm:flex-row reveal">
+                <a href="{{ $g['href'] }}" class="relative overflow-hidden sm:w-56 flex-shrink-0 block" style="min-height:200px;" tabindex="-1" aria-hidden="true">
+                    <img src="{{ $g['img'] }}" alt="{{ $g['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                </a>
+                <div class="p-6 flex flex-col flex-1 bg-white">
+                    <span class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-2">Guide</span>
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2"><a href="{{ $g['href'] }}" class="hover:underline">{{ $g['title'] }}</a></h3>
+                    @if ($g['desc'])
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-4 flex-1">{{ $g['desc'] }}</p>
+                    @endif
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-auto">
+                        @if ($g['fileUrl'])
+                        <a href="{{ $g['fileUrl'] }}" @if ($g['newTab']) target="_blank" rel="noopener" download @endif data-ga-cta="resource_pdf_{{ $g['slug'] }}"
+                           class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm hover:underline">
+                            Download PDF
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        </a>
+                        @endif
+                        @if ($g['readUrl'] || ! $g['fileUrl'])
+                        <a href="{{ $g['readUrl'] ?: $g['href'] }}" class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm hover:underline">
+                            Read the guide
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+
+        </div>
+        @else
         @php
         $ilsGuide = [
             'label' => 'Featured Guide',
@@ -129,8 +218,53 @@
             @endforeach
 
         </div>
+        @endif
     </div>
 </section>
+
+{{-- ═══════════════════════════════════════
+     3b. LATEST ARTICLES (Admin → Resources & Blog; only shown when at least one is published)
+═══════════════════════════════════════ --}}
+@php $latestArticles = \App\Models\Post::listing('article', 6); @endphp
+@if ($latestArticles->isNotEmpty())
+<section id="latest-articles" class="bg-white pb-20 lg:pb-28 scroll-mt-28">
+    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
+
+        <div class="mb-10 reveal">
+            <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Resources</p>
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance">
+                Latest articles
+            </h2>
+            <x-topic-links :categories="\App\Models\PostCategory::inUse()" class="mt-6" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach ($latestArticles as $article)
+            <a href="{{ $article->url }}" class="group rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col bg-white reveal">
+                @if ($article->cover_url)
+                <div class="relative overflow-hidden" style="aspect-ratio:16/9;">
+                    <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+                @endif
+                <div class="p-6 flex flex-col flex-1">
+                    @if ($article->published_at)
+                    <time datetime="{{ $article->published_at->toDateString() }}" class="font-body text-xs text-gray-400 mb-2">{{ $article->published_at->format('j F Y') }}</time>
+                    @endif
+                    <h3 class="font-heading font-bold text-navy text-xl leading-snug mb-2">{{ $article->title }}</h3>
+                    @if ($article->excerpt)
+                    <p class="font-body text-gray-500 text-sm leading-relaxed mb-4 flex-1">{{ \Illuminate\Support\Str::limit($article->excerpt, 160) }}</p>
+                    @endif
+                    <span class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm group-hover:underline mt-auto">
+                        Read article
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </span>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- ═══════════════════════════════════════
      4. OFFICIAL ELECTROLUX PROFESSIONAL DOCUMENTS — integrated library
@@ -499,6 +633,11 @@
 </section>
 
 {{-- ═══════════════════════════════════════
+     5b. NEWSLETTER
+═══════════════════════════════════════ --}}
+@include('components.newsletter')
+
+{{-- ═══════════════════════════════════════
      6. SUPPORT STRIP
 ═══════════════════════════════════════ --}}
 <section class="relative overflow-hidden" style="background-color:#148af4; min-height:320px;">
@@ -553,92 +692,25 @@
                 </div>
                 @endif
 
-                <form action="{{ route('contact.submit') }}" method="POST" data-utm class="bg-gray-50 border border-gray-100 rounded-2xl p-6 lg:p-8 space-y-4">
-                    @csrf
-                    <input type="hidden" name="request_type" value="parts">
-                    <input type="hidden" name="urgency" value="planning">
-                    <input type="hidden" name="page_source" value="resources_request">
-                    <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
-
+                <x-form look="outline" source="resources_request" request-type="parts" urgency="planning" class="bg-gray-50 border border-gray-100 rounded-2xl p-6 lg:p-8 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Name <span class="text-red-400">*</span></label>
-                            <input type="text" name="name" required value="{{ old('name') }}" placeholder="Your name"
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Organisation <span class="text-red-400">*</span></label>
-                            <input type="text" name="company" required value="{{ old('company') }}" placeholder="Organisation name"
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
+                        <x-form.field name="name" />
+                        <x-form.field name="company" />
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Work Email <span class="text-red-400">*</span></label>
-                            <input type="email" name="email" required value="{{ old('email') }}" placeholder="you@company.ie"
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Phone <span class="text-red-400">*</span></label>
-                            <input type="tel" name="phone" required value="{{ old('phone') }}" placeholder="+353 (0)..."
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
+                        <x-form.field name="email" label="Work Email" />
+                        <x-form.field name="phone" />
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Sector <span class="text-red-400">*</span></label>
-                            <select name="sector" required
-                                    class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] cursor-pointer transition-all">
-                                <option value="">Select sector</option>
-                                <option value="healthcare"  {{ old('sector') === 'healthcare'  ? 'selected' : '' }}>Healthcare</option>
-                                <option value="care"        {{ old('sector') === 'care'        ? 'selected' : '' }}>Care Facilities</option>
-                                <option value="hospitality" {{ old('sector') === 'hospitality' ? 'selected' : '' }}>Hospitality</option>
-                                <option value="commercial"  {{ old('sector') === 'commercial'  ? 'selected' : '' }}>Commercial &amp; Industrial</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Site location <span class="text-red-400">*</span></label>
-                            <input type="text" name="location" required value="{{ old('location') }}" placeholder="e.g. Dublin, Cork..."
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
+                        <x-form.field name="sector" :options="['healthcare' => 'Healthcare', 'care' => 'Care Facilities', 'hospitality' => 'Hospitality', 'commercial' => 'Commercial & Industrial']" />
+                        <x-form.field name="location" />
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Equipment or model</label>
-                            <input type="text" name="equipment" value="{{ old('equipment') }}" placeholder="e.g. WH6-20, TD6-14..."
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
-                        <div>
-                            <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Resource or topic required</label>
-                            <input type="text" name="part_required" value="{{ old('part_required') }}" placeholder="Brochure, data sheet, manual..."
-                                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 transition-all">
-                        </div>
+                        <x-form.field name="equipment" label="Equipment or model" placeholder="e.g. WH6-20, TD6-14..." />
+                        <x-form.field name="part_required" label="Resource or topic required" placeholder="Brochure, data sheet, manual..." />
                     </div>
-
-                    <div>
-                        <label class="block font-body text-sm font-light text-gray-700 mb-1.5">Message</label>
-                        <textarea name="message" rows="4" placeholder="Anything else that would help us find the right document."
-                                  class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-[#148af4] placeholder-gray-400 resize-none leading-relaxed transition-all">{{ old('message') }}</textarea>
-                    </div>
-
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="gdpr_consent" required value="1" {{ old('gdpr_consent') ? 'checked' : '' }}
-                               class="mt-0.5 w-4 h-4 rounded border-gray-300 text-navy focus:ring-navy/30 flex-shrink-0 cursor-pointer">
-                        <span class="font-body text-xs text-gray-500 leading-relaxed">
-                            I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-400">*</span>
-                            <a href="{{ route('privacy') }}" class="underline hover:text-navy transition-colors" target="_blank">Privacy Policy</a>.
-                        </span>
-                    </label>
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="marketing_consent" value="1" {{ old('marketing_consent') ? 'checked' : '' }}
-                               class="mt-0.5 w-4 h-4 rounded border-gray-300 text-navy focus:ring-navy/30 flex-shrink-0 cursor-pointer">
-                        <span class="font-body text-xs text-gray-400 leading-relaxed">
-                            I would like to receive occasional updates from Irish Laundry Systems. Optional.
-                        </span>
-                    </label>
+                    <x-form.field name="message" type="textarea" label="Message" placeholder="Anything else that would help us find the right document." />
+                    <x-form.consent />
 
                     <div class="pt-2">
                         <button type="submit" data-ga-cta="form-request-resource"
@@ -647,7 +719,7 @@
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"/></svg>
                         </button>
                     </div>
-                </form>
+                </x-form>
             </div>
 
         </div>

@@ -26,6 +26,12 @@ return [
 
     'categories' => [
 
+        // Generation 7000 — The Compact Power (wp7-6, wp7-7, wp7-8, td7-7, td7-8).
+        // No local document files yet, so every type shows "available on request".
+        // TODO: The_Compact_Power.pdf from ILS — once it is in public/pdfs/, add:
+        //   'compact-washers-dryers' => ['Brochures' => [['label' => 'The Compact Power — Generation 7000 Brochure', 'url' => '/pdfs/The_Compact_Power.pdf']]],
+        // TODO: per-model data sheets / installation manuals from ILS go under 'products' => ['wp7-6' => ['Data Sheet' => [...]], ...].
+
         // Range-wide washer brochures — shown on every commercial washer that
         // doesn't define its own Brochures (wn6, wh6-cv, wh6-lac, wh6-lag, …).
         'commercial-washers' => [

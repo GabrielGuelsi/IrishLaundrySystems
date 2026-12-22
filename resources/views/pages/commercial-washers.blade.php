@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Washers | Electrolux Professional Washers | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial washers selected around daily demand, running costs and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional commercial washers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}
@@ -75,7 +69,7 @@
         {{-- Title + intro (original copy) --}}
         <div class="reveal mb-12 lg:mb-14">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Life-Cycle Cost</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-5">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
                 Compare purchase price with <span style="color:#148af4;">lifetime operating cost</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -174,7 +168,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 See where washer technology can <span style="color:#148af4;">lower daily costs</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -201,7 +195,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Electrolux Washer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1410px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1410px]:whitespace-nowrap">
                 Washer features that improve <span style="color:#148af4;">load and cycle control</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -240,7 +234,7 @@
     </div>
     <div class="relative z-10 px-6 sm:px-10 lg:px-16 py-10 lg:py-14 max-w-full 2xl:max-w-[70%]">
         <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">Room Planning</p>
-        <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+        <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-4">
             Plan washer installation around<br class="hidden lg:block"> <span style="color:#011E41;">available space and connections</span>
         </h2>
         <p class="font-body text-white text-base leading-relaxed mb-6">
@@ -271,7 +265,7 @@
 
         <div class="mb-8 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Washer Range Highlights</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1440px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1440px]:whitespace-nowrap">
                 Explore washer options for <span style="color:#148af4;">different laundry applications</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -403,7 +397,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Commercial Washer Range</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1480px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1480px]:whitespace-nowrap">
                 Compare commercial washers by <span style="color:#148af4;">capacity and application</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -411,161 +405,18 @@
             </p>
         </div>
 
-        @php
-            // Full washer universe relevant to ILS, in three groups. Only the WH6 standard line is excluded;
-            // WH6-CV / WH6-LAC / WH6-LAG variants are included (ClarusVibe, Lagoon Advanced Care, specialist washing).
-            $washerFamilies = \App\Support\EquipmentCards::washerFamilies();
-            $groupOrder = ['Core Line 6000 Washer Range', 'Compact / Heavy-Duty Washer Options', 'Specialist Washing Routes'];
-            $lineOrder  = ['Line 6000 High Spin','Line 6000 Normal Spin','ClarusVibe Variants','Lagoon / Wet Cleaning Variants','Compact / Small Business','Heavy-Duty Washer-Extractors','Semi-Professional','Barrier Washers'];
-            $rangeOrder = ['6–9 kg','11–14 kg','20–35 kg','40 kg+'];
-            $techOrder  = ['ClarusVibe','CompassPro','Automatic Savings','Integrated Savings','Power Balance','Efficient Dosing','Intelligent Dosing','ERGOCERT'];
-            $lineOpts = []; $rangeOpts = []; $techOpts = [];
-            foreach($washerFamilies as $f) {
-                $lineOpts[$f['line']] = ($lineOpts[$f['line']] ?? 0) + 1;
-                foreach($f['ranges'] as $r) { $rangeOpts[$r] = ($rangeOpts[$r] ?? 0) + 1; }
-                foreach($f['tech'] as $t)   { $techOpts[$t]  = ($techOpts[$t]  ?? 0) + 1; }
-            }
-            $famJs = array_map(fn($f) => ['group' => $f['group'], 'line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']], $washerFamilies);
-        @endphp
-
-        <div x-data="{
-                line: [],
-                range: [],
-                tech: [],
-                moreOpen: false,
-                families: {{ \Illuminate\Support\Js::from($famJs) }},
-                matches(f) {
-                    const ln = this.line.length === 0 || this.line.includes(f.line);
-                    const rg = this.range.length === 0 || (f.ranges && f.ranges.some(r => this.range.includes(r)));
-                    const tc = this.tech.length === 0 || (f.tech && f.tech.some(t => this.tech.includes(t)));
-                    return ln && rg && tc;
-                },
-                groupShown(g) { return this.families.some(f => f.group === g && this.matches(f)); },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.line = []; this.range = []; this.tech = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: Option B filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter washer range</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Product Line (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Product Line</p>
-                    <div class="space-y-2.5">
-                        @foreach($lineOrder as $val) @if(isset($lineOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="line" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $lineOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- Capacity / Range (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Capacity / Range</p>
-                    <div class="space-y-2.5">
-                        @foreach($rangeOrder as $val) @if(isset($rangeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="range" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $rangeOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- More filters (collapsed) → Control / Technology --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <button @click="moreOpen = !moreOpen" class="w-full flex items-center justify-between font-heading font-bold text-navy text-sm">
-                        <span>More filters</span>
-                        <svg class="w-4 h-4 transition-transform duration-200" :class="moreOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
-                    </button>
-                    <div x-show="moreOpen" class="mt-3" style="display:none">
-                        <p class="font-body font-semibold text-gray-400 text-xs uppercase tracking-wide mb-2.5">Control / Technology</p>
-                        <div class="space-y-2.5">
-                            @foreach($techOrder as $val) @if(isset($techOpts[$val]))
-                            <label class="flex items-center justify-between cursor-pointer group">
-                                <span class="flex items-center gap-2.5">
-                                    <input type="checkbox" value="{{ $val }}" x-model="tech" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                    <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                                </span>
-                                <span class="font-body text-xs text-gray-400">{{ $techOpts[$val] }}</span>
-                            </label>
-                            @endif @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'option' : 'options'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: grouped product tiles --}}
-            <div>
-                @foreach($groupOrder as $gName)
-                @php $groupItems = array_values(array_filter($washerFamilies, fn($f) => $f['group'] === $gName)); @endphp
-                <div x-show="groupShown('{{ $gName }}')" class="mb-12 last:mb-0">
-                    <h3 class="font-heading font-bold text-navy text-lg mb-6 pb-2 border-b border-gray-200">{{ $gName }}</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                        @foreach($groupItems as $f)
-                        <div x-show="matches({{ \Illuminate\Support\Js::from(['line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']]) }})" class="flex flex-col">
-                            <a href="{{ $f['route'] }}" class="flex items-center justify-center h-48 lg:h-56 mb-5">
-                                <img src="{{ $f['img'] }}" alt="{{ $f['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                            </a>
-                            <p class="font-body text-xs font-bold text-[#148af4] mb-1.5">{{ $f['topLine'] }}</p>
-                            <h4 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ $f['route'] }}" class="hover:text-[#148af4] transition-colors">{{ $f['name'] }}</a></h4>
-                            <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $f['fit'] }}</p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                @foreach(array_slice($f['badges'], 0, 4) as $b)
-                                <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                                @endforeach
-                            </div>
-                            <div class="mt-auto flex flex-col gap-2.5">
-                                <a href="#washer-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                    Request Advice
-                                </a>
-                                <a href="{{ $f['route'] }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                    View Details
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endforeach
-
-                <div x-show="count === 0" class="text-center py-16" style="display:none">
-                    <p class="font-body text-gray-500 text-base">No washers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#washer-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-
-                <p class="font-body text-gray-500 text-sm leading-relaxed mt-10">
-                    Full specifications, capacities, dimensions, technical documents, brochures and manuals live on each product or sub-range detail page.
-                </p>
-            </div>
-        </div>
+        <x-finder category="commercial-washers" :cards="\App\Support\EquipmentCards::washerFamilies()"
+            title="Filter washer range" noun="option" empty="No washers match that combination." form="#washer-form" full-range
+            :groups="['Core Line 6000 Washer Range', 'Compact / Heavy-Duty Washer Options', 'Specialist Washing Routes']"
+            :filters="[
+                'line' => ['title' => 'Product Line', 'options' => ['Line 6000 High Spin', 'Line 6000 Normal Spin', 'ClarusVibe Variants', 'Lagoon / Wet Cleaning Variants', 'Compact / Small Business', 'Heavy-Duty Washer-Extractors', 'Semi-Professional', 'Barrier Washers']],
+                'ranges' => ['title' => 'Capacity / Range', 'options' => ['6–9 kg', '11–14 kg', '20–35 kg', '40 kg+']],
+                'tech' => ['title' => 'Control / Technology', 'more' => true, 'options' => ['ClarusVibe', 'CompassPro', 'Automatic Savings', 'Integrated Savings', 'Power Balance', 'Efficient Dosing', 'Intelligent Dosing', 'ERGOCERT']],
+            ]">
+            <p class="font-body text-gray-500 text-sm leading-relaxed mt-10">
+                Full specifications, capacities, dimensions, technical documents, brochures and manuals live on each product or sub-range detail page.
+            </p>
+        </x-finder>
     </div>
 </section>
 
@@ -575,7 +426,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dosing &amp; Laundry Control</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1410px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1410px]:whitespace-nowrap">
                 Control detergent use and spend with <span style="color:#148af4;">automatic dosing</span>
             </h2>
             <p class="font-body text-gray-500 text-base lg:text-[15px] 2xl:text-base leading-relaxed">
@@ -623,105 +474,7 @@
         ];
         @endphp
 
-        <div
-            x-data="{
-                active: 0,
-                count: 4,
-                timer: null,
-                next()  { this.active = (this.active + 1) % this.count; this.restart(); },
-                prev()  { this.active = (this.active - 1 + this.count) % this.count; this.restart(); },
-                go(i)   { this.active = i; this.restart(); },
-                restart() { clearInterval(this.timer); this.timer = setInterval(() => this.next(), 5000); },
-            }"
-            x-init="timer = setInterval(() => next(), 5000)"
-            class="relative reveal"
-        >
-            {{-- Slides --}}
-            <div class="grid [&>*]:[grid-area:1/1]">
-                @foreach($dosingProducts as $i => $p)
-                <div
-                    class="transition-opacity duration-500"
-                    :class="active === {{ $i }} ? 'opacity-100' : 'opacity-0 pointer-events-none'"
-                >
-                    <div class="grid grid-cols-1 lg:grid-cols-12" style="min-height:340px;">
-
-                        {{-- Left: context photo --}}
-                        <div class="lg:col-span-3 overflow-hidden pt-8 lg:pt-10" style="align-self:start;">
-                            <img src="{{ $p['scene'] ?? '/images/shared/Laundry-Double-Banner-965x965-1.webp' }}"
-                                 alt="Electrolux Professional laundry equipment"
-                                 class="w-full object-cover object-center" style="height:260px;">
-                        </div>
-
-                        {{-- Right: product name + tabs indicator + description + unit image --}}
-                        <div class="lg:col-span-9 flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-
-                            {{-- Tab indicators (product selector) --}}
-                            <div class="flex gap-1 border-b border-gray-100 mb-6 overflow-x-auto">
-                                @foreach($dosingProducts as $j => $tab)
-                                <button @click="go({{ $j }})"
-                                        :class="active === {{ $j }} ? 'border-b-2 border-navy text-navy font-bold' : 'text-gray-400 hover:text-navy'"
-                                        class="font-heading text-sm pb-3 pr-6 transition-colors whitespace-nowrap">
-                                    {{ $tab['name'] }}
-                                </button>
-                                @endforeach
-                            </div>
-
-                            {{-- Content + unit image side by side --}}
-                            <div class="flex flex-col sm:flex-row gap-6 items-start flex-1">
-
-                                {{-- Copy --}}
-                                <div class="flex-1">
-                                    <p class="font-body font-bold text-[#148af4] text-sm mb-2">{{ $p['label'] }}</p>
-                                    <p class="font-body text-gray-600 text-base leading-relaxed mb-5">{{ $p['body'] }}</p>
-                                    <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
-                                        @if(in_array('clarusvibe', $p['logos'] ?? []))
-                                        <img src="/images/shared/clarusvibeicon.webp" alt="ClarusVibe" class="h-12 w-auto object-contain opacity-80">
-                                        @endif
-                                        @if(in_array('compasspro', $p['logos'] ?? []))
-                                        <img src="/images/shared/Compass-Pro_1-300x88.webp" alt="CompassPro" class="h-12 w-auto object-contain opacity-80">
-                                        @endif
-                                    </div>
-                                </div>
-
-                                {{-- Unit image --}}
-                                @if($p['img'])
-                                <div class="flex-shrink-0 w-full max-w-[220px] sm:max-w-none sm:w-56 lg:w-80 mx-auto flex items-center justify-center">
-                                    <img src="{{ $p['img'] }}" alt="{{ $p['name'] }}"
-                                         class="w-full h-auto object-contain">
-                                </div>
-                                @endif
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-                @endforeach
-            </div>
-
-            {{-- Prev / Next buttons --}}
-            <button @click="prev()"
-                    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-            </button>
-            <button @click="next()"
-                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-            </button>
-
-            {{-- Dot navigation --}}
-            <div class="flex items-center justify-center gap-2 mt-3">
-                @foreach($dosingProducts as $i => $p)
-                <button
-                    @click="go({{ $i }})"
-                    :class="active === {{ $i }} ? 'bg-[#148af4] w-6' : 'bg-navy/20 hover:bg-navy/40 w-2'"
-                    class="h-2 rounded-full transition-all duration-300">
-                </button>
-                @endforeach
-            </div>
-
-        </div>
+        <x-dosing-carousel :products="$dosingProducts" />
 
         {{-- CTA --}}
         <div class="mt-4 text-center">
@@ -764,66 +517,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                [
-                    'title' => 'Repairs &amp; Call-Outs',
-                    'text'  => 'Service and breakdown support when washer faults interrupt wash flow, staff routines or daily output.',
-                    'cta'   => 'Request Call-Out',
-                    'route' => route('repairs'),
-                    'img'   => '/images/shared/repairs-callouts.webp',
-                    'pos'   => '50% 35%',
-                ],
-                [
-                    'title' => 'Preventive Maintenance',
-                    'text'  => 'Planned washer servicing to reduce unexpected repairs and keep equipment condition visible.',
-                    'cta'   => 'View Maintenance Options',
-                    'route' => route('service-contracts'),
-                    'img'   => '/images/shared/service-contracts-hero.webp',
-                    'pos'   => '90% 35%',
-                ],
-                [
-                    'title' => 'Equipment Rental',
-                    'text'  => 'Lower upfront cost for washer replacement, capacity planning or expansion where rental is the right fit.',
-                    'cta'   => 'See Rental Options',
-                    'route' => route('rental'),
-                    'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
-                    'pos'   => '66% center',
-                ],
-                [
-                    'title' => 'Support &amp; Aftercare',
-                    'text'  => 'Service history, follow-up guidance and parts access where needed after installation, rental, repair or inspection.',
-                    'cta'   => 'Explore Support Options',
-                    'route' => route('parts-aftercare'),
-                    'img'   => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'   => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title' => 'Repairs &amp; Call-Outs',
+                'text'  => 'Service and breakdown support when washer faults interrupt wash flow, staff routines or daily output.',
+                'cta'   => 'Request Call-Out',
+                'route' => route('repairs'),
+                'img'   => '/images/shared/repairs-callouts.webp',
+                'pos'   => '50% 35%',
+            ],
+            [
+                'title' => 'Preventive Maintenance',
+                'text'  => 'Planned washer servicing to reduce unexpected repairs and keep equipment condition visible.',
+                'cta'   => 'View Maintenance Options',
+                'route' => route('service-contracts'),
+                'img'   => '/images/shared/service-contracts-hero.webp',
+                'pos'   => '90% 35%',
+            ],
+            [
+                'title' => 'Equipment Rental',
+                'text'  => 'Lower upfront cost for washer replacement, capacity planning or expansion where rental is the right fit.',
+                'cta'   => 'See Rental Options',
+                'route' => route('rental'),
+                'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
+                'pos'   => '66% center',
+            ],
+            [
+                'title' => 'Support &amp; Aftercare',
+                'text'  => 'Service history, follow-up guidance and parts access where needed after installation, rental, repair or inspection.',
+                'cta'   => 'Explore Support Options',
+                'route' => route('parts-aftercare'),
+                'img'   => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'   => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 
@@ -838,7 +565,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
                 <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">After Installation</p>
-                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-[2.6rem] 2xl:text-[3rem] leading-tight mb-3">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-[2.6rem] 2xl:text-[3rem] leading-tight text-balance mb-3">
                     Keep washer maintenance planned <span style="color:#011E41;">throughout the equipment&rsquo;s working life</span>
                 </h2>
                 <p class="font-body text-white/80 text-base leading-relaxed mb-5">

@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Preventive Maintenance Contracts | Irish Laundry Systems')
-@section('metaDescription', 'Preventive Maintenance Contracts for commercial laundry — scheduled servicing, preferential call-out support, reporting and aftercare around the equipment already in operation.')
-
 @section('content')
 
 <style>
@@ -929,81 +926,21 @@ $faqs = [
                     </div>
                     @endif
 
-                    <form action="{{ route('contact.submit') }}" method="POST" class="space-y-4" data-utm id="book-visit-form-el">
-                        @csrf
-                        <input type="hidden" name="request_type" value="contract">
-                        <input type="hidden" name="page_source" value="service-contracts">
-                        <input type="hidden" name="urgency" value="planning">
-                        <input type="hidden" name="utm_source">
-                        <input type="hidden" name="utm_medium">
-                        <input type="hidden" name="utm_campaign">
-                        <input type="hidden" name="utm_content">
-                        <input type="hidden" name="utm_term">
-
+                    <x-form look="bold" ids="bv" source="service-contracts" request-type="contract" urgency="planning" id="book-visit-form-el" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="bv_name" class="block text-xs font-body font-bold text-navy mb-1.5">Name <span class="text-red-500">*</span></label>
-                                <input type="text" id="bv_name" name="name" required value="{{ old('name') }}"
-                                       placeholder="Your full name"
-                                       class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                            </div>
-                            <div>
-                                <label for="bv_company" class="block text-xs font-body font-bold text-navy mb-1.5">Organisation <span class="text-red-500">*</span></label>
-                                <input type="text" id="bv_company" name="company" required value="{{ old('company') }}"
-                                       placeholder="Organisation or facility"
-                                       class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                            </div>
+                            <x-form.field name="name" placeholder="Your full name" />
+                            <x-form.field name="company" placeholder="Organisation or facility" />
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="bv_phone" class="block text-xs font-body font-bold text-navy mb-1.5">Phone <span class="text-red-500">*</span></label>
-                                <input type="tel" id="bv_phone" name="phone" required value="{{ old('phone') }}"
-                                       placeholder="+353 (0)..."
-                                       class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                            </div>
-                            <div>
-                                <label for="bv_email" class="block text-xs font-body font-bold text-navy mb-1.5">Email <span class="text-red-500">*</span></label>
-                                <input type="email" id="bv_email" name="email" required value="{{ old('email') }}"
-                                       placeholder="you@company.ie"
-                                       class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                            </div>
+                            <x-form.field name="phone" />
+                            <x-form.field name="email" />
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="bv_location" class="block text-xs font-body font-bold text-navy mb-1.5">Site Location <span class="text-red-500">*</span></label>
-                                <input type="text" id="bv_location" name="location" required value="{{ old('location') }}"
-                                       placeholder="e.g. Dublin, Cork"
-                                       class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                            </div>
-                            <div>
-                                <label for="bv_sector" class="block text-xs font-body font-bold text-navy mb-1.5">Sector <span class="text-red-500">*</span></label>
-                                <select id="bv_sector" name="sector" required
-                                        class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent cursor-pointer">
-                                    <option value="">Select sector</option>
-                                    <option value="healthcare" {{ old('sector') === 'healthcare' ? 'selected' : '' }}>Healthcare</option>
-                                    <option value="hospitality" {{ old('sector') === 'hospitality' ? 'selected' : '' }}>Hospitality</option>
-                                    <option value="care" {{ old('sector') === 'care' ? 'selected' : '' }}>Care Facilities</option>
-                                    <option value="commercial" {{ old('sector') === 'commercial' ? 'selected' : '' }}>Commercial &amp; Industrial</option>
-                                </select>
-                            </div>
+                            <x-form.field name="location" label="Site Location" placeholder="e.g. Dublin, Cork" />
+                            <x-form.field name="sector" />
                         </div>
-
-                        <div>
-                            <label for="bv_equipment" class="block text-xs font-body font-bold text-navy mb-1.5">Equipment Type</label>
-                            <input type="text" id="bv_equipment" name="equipment" value="{{ old('equipment') }}"
-                                   placeholder="e.g. Electrolux WH6-18 washer"
-                                   class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                        </div>
-
-                        <div>
-                            <label for="bv_issue" class="block text-xs font-body font-bold text-navy mb-1.5">Current Issue or Maintenance Need</label>
-                            <input type="text" id="bv_issue" name="issue" value="{{ old('issue') }}"
-                                   placeholder="What prompted this enquiry?"
-                                   class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400">
-                        </div>
-
+                        <x-form.field name="equipment" label="Equipment Type" placeholder="e.g. Electrolux WH6-18 washer" />
+                        <x-form.field name="issue" label="Current Issue or Maintenance Need" placeholder="What prompted this enquiry?" />
                         <div>
                             <label class="block text-xs font-body font-bold text-navy mb-1.5">Preferred Contact Method</label>
                             <div class="grid grid-cols-2 gap-2">
@@ -1020,28 +957,8 @@ $faqs = [
                                 @endforeach
                             </div>
                         </div>
-
-                        <div>
-                            <label for="bv_message" class="block text-xs font-body font-bold text-navy mb-1.5">Message / Requirement</label>
-                            <textarea id="bv_message" name="message" rows="3"
-                                      placeholder="Anything else we should know about your site or equipment."
-                                      class="w-full border border-border rounded-lg px-4 py-2.5 text-sm font-body text-gray-800 focus:outline-none focus:ring-2 focus:ring-steel focus:border-transparent placeholder-gray-400 resize-none leading-relaxed">{{ old('message') }}</textarea>
-                        </div>
-
-                        <label class="flex items-start gap-3 cursor-pointer pt-1">
-                            <input type="checkbox" name="gdpr_consent" required value="1" {{ old('gdpr_consent') ? 'checked' : '' }}
-                                   class="mt-0.5 w-4 h-4 rounded border-border text-steel focus:ring-steel flex-shrink-0">
-                            <span class="font-body text-xs text-gray-600 leading-relaxed">
-                                I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-500">*</span> <a href="{{ route('privacy') }}" class="text-steel underline hover:text-navy" target="_blank">Privacy Policy</a>.
-                            </span>
-                        </label>
-                        <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" name="marketing_consent" value="1" {{ old('marketing_consent') ? 'checked' : '' }}
-                                   class="mt-0.5 w-4 h-4 rounded border-border text-steel focus:ring-steel flex-shrink-0">
-                            <span class="font-body text-xs text-gray-400 leading-relaxed">
-                                I would like to receive occasional updates from Irish Laundry Systems. Optional.
-                            </span>
-                        </label>
+                        <x-form.field name="message" type="textarea" rows="3" label="Message / Requirement" placeholder="Anything else we should know about your site or equipment." />
+                        <x-form.consent />
 
                         <button type="submit"
                                 data-ga-cta="book-visit-submit"
@@ -1051,7 +968,7 @@ $faqs = [
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
                             </svg>
                         </button>
-                    </form>
+                    </x-form>
                 </div>
 
             </div>

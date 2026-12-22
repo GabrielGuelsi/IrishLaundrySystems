@@ -116,6 +116,9 @@
             <div class="flex items-center gap-5">
                 <a href="{{ route('privacy') }}" class="text-xs text-gray-600 hover:text-gray-400 font-body transition-colors">Privacy Policy</a>
                 <a href="{{ route('privacy') }}" class="text-xs text-gray-600 hover:text-gray-400 font-body transition-colors">Cookie Policy</a>
+                @if (\App\Models\Setting::usesMarketingCookies())
+                <button type="button" data-cookie-settings class="text-xs text-gray-600 hover:text-gray-400 font-body transition-colors">Cookie Settings</button>
+                @endif
             </div>
         </div>
     </div>

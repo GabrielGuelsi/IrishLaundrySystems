@@ -42,31 +42,12 @@
                         </td>
                         <td class="align-middle small">{{ $sub->company }}</td>
                         <td class="align-middle">
-                            @php
-                            $typeLabels = [
-                                'contract'        => ['label' => 'Contract',       'color' => 'primary'],
-                                'rental'          => ['label' => 'Rental',         'color' => 'info'],
-                                'breakdown'       => ['label' => 'Breakdown',      'color' => 'danger'],
-                                'parts'           => ['label' => 'Parts',          'color' => 'secondary'],
-                                'equipment_quote' => ['label' => 'Equipment Quote','color' => 'warning'],
-                            ];
-                            $type = $typeLabels[$sub->request_type] ?? ['label' => $sub->request_type, 'color' => 'secondary'];
-                            @endphp
-                            <span class="badge bg-{{ $type['color'] }}">{{ $type['label'] }}</span>
+                            <span class="badge text-bg-{{ ['breakdown' => 'danger', 'contract' => 'primary', 'rental' => 'info', 'equipment_quote' => 'warning'][$sub->request_type] ?? 'secondary' }}">{{ \App\Models\ContactSubmission::REQUEST_TYPES[$sub->request_type] ?? $sub->request_type }}</span>
                         </td>
                         <td class="align-middle">
-                            @php
-                            $urgencyLabels = [
-                                'today'     => ['label' => 'Today',      'color' => 'danger'],
-                                '24_48h'    => ['label' => '24–48h',     'color' => 'warning'],
-                                'this_week' => ['label' => 'This week',  'color' => 'info'],
-                                'planning'  => ['label' => 'Planning',   'color' => 'secondary'],
-                            ];
-                            $urg = $urgencyLabels[$sub->urgency] ?? ['label' => $sub->urgency, 'color' => 'secondary'];
-                            @endphp
-                            <span class="badge bg-{{ $urg['color'] }}">{{ $urg['label'] }}</span>
+                            <span class="badge text-bg-{{ ['today' => 'danger', '24_48h' => 'warning', 'this_week' => 'info'][$sub->urgency] ?? 'secondary' }}">{{ \App\Models\ContactSubmission::URGENCIES[$sub->urgency] ?? $sub->urgency }}</span>
                         </td>
-                        <td class="align-middle small text-muted">{{ ucfirst($sub->sector) }}</td>
+                        <td class="align-middle small text-muted">{{ \App\Models\ContactSubmission::SECTORS[$sub->sector] ?? $sub->sector }}</td>
                         <td class="align-middle text-end">
                             <a href="{{ route('admin.submissions.show', $sub) }}"
                                class="btn btn-sm btn-outline-primary">
@@ -79,6 +60,7 @@
             </table>
         </div>
     </div>
+    @include('admin.partials.pager', ['list' => $submissions])
 </div>
 @endif
 

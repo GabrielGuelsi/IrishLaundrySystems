@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Ironers, Roller Ironing & Finishing Equipment | Electrolux Professional | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial ironers, roller ironing advice and finishing equipment chosen around linen finish, output, room layout and long-term support. Irish Laundry Systems supplies, installs, rents and supports Electrolux Professional ironers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}
@@ -79,7 +73,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironing &amp; Finishing Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Compare equipment types for <span style="color:#148af4;">different finishing needs</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -119,7 +113,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Balance running costs with <span style="color:#148af4;">productive ironing capacity</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -143,7 +137,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Ironer technology for <span style="color:#148af4;">greater control in daily use</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -182,7 +176,7 @@
 
         <div class="mb-10 lg:mb-12 reveal reveal-left">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Layout</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Front or rear delivery for <span style="color:#148af4;">room layout and collection</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -311,7 +305,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Ironer Range</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Browse ironers by <span style="color:#148af4;">cylinder size and automation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -321,151 +315,18 @@
 
         {{-- Ironer configurations — 8 buyer-facing cards; Ø480 cards list their available widths inside the card --}}
         @php
-            $ironerCards = \App\Support\EquipmentCards::ironerCards();
-
-            // facet option lists (fixed order) + counts derived from the cards
-            $cylOrder = ['Ø330 mm', 'Ø480 mm'];
-            $deliveryOrder = ['Front Delivery', 'Rear Delivery'];
-            $autoOrder = ['No Automation', 'Length Folding', 'Feeding & Length Folding', 'Feeding, Folding & Stacking', 'Length Folding & Integrated Feeder'];
-            $cylOpts = []; $deliveryOpts = []; $autoOpts = [];
-            foreach($ironerCards as $c) {
-                $cylOpts[$c['cyl']] = ($cylOpts[$c['cyl']] ?? 0) + 1;
-                if($c['delivery']) $deliveryOpts[$c['delivery']] = ($deliveryOpts[$c['delivery']] ?? 0) + 1;
-                if($c['auto']) $autoOpts[$c['auto']] = ($autoOpts[$c['auto']] ?? 0) + 1;
-            }
+            $cards = array_map(fn ($c) => ['topLine' => $c['cyl'], 'note' => $c['delivery']] + $c, \App\Support\EquipmentCards::ironerCards());
+            // Delivery and automation only apply to the Ø480 ironers.
+            $when = "picked.cyl.length === 0 || picked.cyl.includes('Ø480 mm')";
         @endphp
-
-        <div x-data="{
-                cyl: [],
-                delivery: [],
-                auto: [],
-                matches(c) {
-                    if (c.cyl === 'Ø330 mm') {
-                        return (this.cyl.length === 0 || this.cyl.includes('Ø330 mm')) && this.delivery.length === 0 && this.auto.length === 0;
-                    }
-                    const cy = this.cyl.length === 0 || this.cyl.includes(c.cyl);
-                    const d  = this.delivery.length === 0 || this.delivery.includes(c.delivery);
-                    const a  = this.auto.length === 0 || this.auto.includes(c.auto);
-                    return cy && d && a;
-                },
-                cards: {{ \Illuminate\Support\Js::from(array_map(fn($c) => ['cyl'=>$c['cyl'],'delivery'=>$c['delivery'],'auto'=>$c['auto']], $ironerCards)) }},
-                get count() { return this.cards.filter(c => this.matches(c)).length; },
-                clearAll() { this.cyl = []; this.delivery = []; this.auto = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter Configurations</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Cylinder Size --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Cylinder Size</p>
-                    <div class="space-y-2.5">
-                        @foreach($cylOrder as $val)
-                        @if(isset($cylOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="cyl" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $cylOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Delivery (Ø480 only) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100" x-show="cyl.length === 0 || cyl.includes('Ø480 mm')">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Delivery</p>
-                    <div class="space-y-2.5">
-                        @foreach($deliveryOrder as $val)
-                        @if(isset($deliveryOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="delivery" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $deliveryOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Automation (Ø480 only) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100" x-show="cyl.length === 0 || cyl.includes('Ø480 mm')">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Automation</p>
-                    <div class="space-y-2.5">
-                        @foreach($autoOrder as $val)
-                        @if(isset($autoOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="auto" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $autoOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'configuration' : 'configurations'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: configuration cards (widths listed inside each card) --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($ironerCards as $c)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['cyl'=>$c['cyl'],'delivery'=>$c['delivery'],'auto'=>$c['auto']]) }})" class="flex flex-col">
-                        <a href="{{ route('equipment.product', ['category' => 'ironers', 'product' => $c['slug']]) }}" class="flex items-center justify-center h-44 lg:h-48 mb-5">
-                            <img src="{{ $c['img'] }}" alt="{{ $c['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                        </a>
-                        <p class="font-body text-xs mb-1.5"><span class="font-bold text-[#148af4]">{{ $c['cyl'] }}</span>@if($c['delivery'])<span class="text-gray-400"> &middot; {{ $c['delivery'] }}</span>@endif</p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-3"><a href="{{ route('equipment.product', ['category' => 'ironers', 'product' => $c['slug']]) }}" class="hover:text-[#148af4] transition-colors">{{ $c['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $c['fit'] }}</p>
-
-                        {{-- Available sizes (widths) as options inside the card --}}
-                        <p class="font-body font-bold text-navy text-xs uppercase tracking-[0.16em] mb-2">Available sizes</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach($c['widths'] as $wd)
-                            <span class="font-body text-[11px] font-bold text-navy bg-gray-100 px-2.5 py-1 rounded">{{ $wd['w'] }} <span class="text-gray-400 font-normal">· {{ $wd['m'] }}</span></span>
-                            @endforeach
-                        </div>
-
-                        <div class="mt-auto">
-                            <a href="#ironer-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors w-full">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Ironer Advice
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                {{-- Empty state --}}
-                <div x-show="count === 0" x-cloak class="text-center py-16">
-                    <p class="font-body text-gray-500 text-base">No ironers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#ironer-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                {{-- View full range --}}
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <x-finder category="ironers" :cards="$cards" image="h-44 lg:h-48"
+            title="Filter Configurations" noun="configuration" empty="No ironers match that combination." form="#ironer-form" full-range
+            advice="Request Ironer Advice" :details="false"
+            :filters="[
+                'cyl' => ['title' => 'Cylinder Size', 'options' => ['Ø330 mm', 'Ø480 mm']],
+                'delivery' => ['title' => 'Delivery', 'when' => $when, 'options' => ['Front Delivery', 'Rear Delivery']],
+                'auto' => ['title' => 'Automation', 'when' => $when, 'options' => ['No Automation', 'Length Folding', 'Feeding & Length Folding', 'Feeding, Folding & Stacking', 'Length Folding & Integrated Feeder']],
+            ]" />
     </div>
 </section>
 
@@ -475,7 +336,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-[3fr_3fr] gap-8 lg:gap-10 items-start">
             <div class="reveal reveal-left">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Finishing Equipment</p>
-                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight mb-3">
                     <span class="sm:block">Finishing equipment for</span>
                     <span class="sm:block">garments, <span style="color:#148af4;">uniforms</span></span>
                     <span class="sm:block" style="color:#148af4;">and shaped items</span>
@@ -545,7 +406,7 @@
 
         <div class="mb-8">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Service Support</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Keep commercial ironers <span style="color:#148af4;">supported beyond installation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed max-w-4xl">
@@ -553,66 +414,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                [
-                    'title' => 'Repairs &amp; Call-Outs',
-                    'text'  => 'Service and breakdown support when ironer faults interrupt linen finishing or daily operation.',
-                    'cta'   => 'Request Support',
-                    'route' => route('repairs'),
-                    'img'   => '/images/shared/repairs-callouts.webp',
-                    'pos'   => '50% 35%',
-                ],
-                [
-                    'title' => 'Preventive Maintenance',
-                    'text'  => 'Planned servicing to help keep ironer condition, safety checks and maintenance needs organised.',
-                    'cta'   => 'View Maintenance Support',
-                    'route' => route('service-contracts'),
-                    'img'   => '/images/shared/service-contracts-hero.webp',
-                    'pos'   => '90% 35%',
-                ],
-                [
-                    'title' => 'Equipment Rental',
-                    'text'  => 'Lower upfront cost where suitable, with selected ironer equipment installed and supported under Equipment Rental terms.',
-                    'cta'   => 'Explore Equipment Rental',
-                    'route' => route('rental'),
-                    'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
-                    'pos'   => '66% center',
-                ],
-                [
-                    'title' => 'Support &amp; Aftercare',
-                    'text'  => 'Service history, aftercare and parts support after installation, rental, repair or inspection.',
-                    'cta'   => 'View Support &amp; Aftercare',
-                    'route' => route('parts-aftercare'),
-                    'img'   => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'   => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title' => 'Repairs &amp; Call-Outs',
+                'text'  => 'Service and breakdown support when ironer faults interrupt linen finishing or daily operation.',
+                'cta'   => 'Request Support',
+                'route' => route('repairs'),
+                'img'   => '/images/shared/repairs-callouts.webp',
+                'pos'   => '50% 35%',
+            ],
+            [
+                'title' => 'Preventive Maintenance',
+                'text'  => 'Planned servicing to help keep ironer condition, safety checks and maintenance needs organised.',
+                'cta'   => 'View Maintenance Support',
+                'route' => route('service-contracts'),
+                'img'   => '/images/shared/service-contracts-hero.webp',
+                'pos'   => '90% 35%',
+            ],
+            [
+                'title' => 'Equipment Rental',
+                'text'  => 'Lower upfront cost where suitable, with selected ironer equipment installed and supported under Equipment Rental terms.',
+                'cta'   => 'Explore Equipment Rental',
+                'route' => route('rental'),
+                'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
+                'pos'   => '66% center',
+            ],
+            [
+                'title' => 'Support &amp; Aftercare',
+                'text'  => 'Service history, aftercare and parts support after installation, rental, repair or inspection.',
+                'cta'   => 'View Support &amp; Aftercare',
+                'route' => route('parts-aftercare'),
+                'img'   => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'   => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 
@@ -650,8 +485,8 @@
 @include('components.cta-downtime-form', [
     'pageSource'        => 'ironers_cta',
     'eyebrow'           => 'Request Ironer Advice',
-    'headingSize'       => 'text-2xl sm:text-4xl lg:text-[2.625rem]',
-    'heading'           => 'Discuss your commercial ironer<br> requirements with <span style="color:#148af4;">our<br> engineering team</span>',
+    'headingSize'       => 'text-2xl sm:text-4xl lg:text-3xl xl:text-[2.25rem] 2xl:text-[2.625rem]',
+    'heading'           => 'Discuss your commercial ironer<br class="hidden sm:block"> requirements with <span style="color:#148af4;">our<br class="hidden sm:block"> engineering team</span>',
     'body'              => 'Tell us what you process, your expected volume and the space available.<br class="hidden lg:block"> We’ll review the requirements and contact you directly.',
     'formTitle'         => 'Request Ironer Advice',
     'buttonText'        => 'Request Ironer Advice',

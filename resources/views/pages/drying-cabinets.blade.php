@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Drying Cabinets | Electrolux Professional | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial drying cabinets selected around gentle drying, capacity and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional drying cabinets for garments, mops and PPE across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}
@@ -260,95 +254,11 @@
 
         {{-- Drying cabinet families — one card/image per range, filterable by type and line (like the washers page) --}}
         @php
-            // One card per model; same product across kg shares one image.
-            $cabinetFamilies = \App\Support\EquipmentCards::cabinetFamilies();
+            $cards = array_map(fn ($c) => ['topLine' => $c['cat']] + $c, \App\Support\EquipmentCards::cabinetFamilies());
         @endphp
-
-        @php
-            // derive facet option arrays with counts from the family data (no new copy)
-            $typeOpts = [];
-            foreach($cabinetFamilies as $cf) {
-                $typeOpts[$cf['type']] = ($typeOpts[$cf['type']] ?? 0) + 1;
-            }
-            $typeOrder = ['Standard','Heat Pump'];
-            $famJs = array_map(fn($cf) => ['type' => $cf['type']], $cabinetFamilies);
-        @endphp
-
-        <div x-data="{
-                type: [],
-                families: {{ \Illuminate\Support\Js::from($famJs) }},
-                matches(f) {
-                    return this.type.length === 0 || this.type.includes(f.type);
-                },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.type = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter Products</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Cabinet Type --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Cabinet Type</p>
-                    <div class="space-y-2.5">
-                        @foreach($typeOrder as $val)
-                        @if(isset($typeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="type" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $typeOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'model' : 'models'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: product cards (floating images) --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($cabinetFamilies as $f)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['type'=>$f['type']]) }})" class="flex flex-col">
-                        <a href="{{ route('equipment.product', ['category' => 'drying-cabinets', 'product' => $f['slug']]) }}" class="flex items-center justify-center h-44 lg:h-48 mb-5">
-                            <img src="{{ $f['img'] }}" alt="{{ $f['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                        </a>
-                        <p class="font-body text-xs mb-1.5"><span class="font-bold text-[#148af4]">{{ $f['cat'] }}</span></p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ route('equipment.product', ['category' => 'drying-cabinets', 'product' => $f['slug']]) }}" class="hover:text-[#148af4] transition-colors">{{ $f['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-5">{{ $f['fit'] }}</p>
-                        <div class="mt-auto flex flex-col gap-2.5">
-                            <a href="#drying-cabinet-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Advice
-                            </a>
-                            <a href="{{ route('equipment.product', ['category' => 'drying-cabinets', 'product' => $f['slug']]) }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                View Details
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                {{-- Empty state --}}
-                <div x-show="count === 0" x-cloak class="text-center py-16">
-                    <p class="font-body text-gray-500 text-base">No cabinets match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#drying-cabinet-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-            </div>
-        </div>
+        <x-finder category="drying-cabinets" :cards="$cards" image="h-44 lg:h-48"
+            title="Filter Products" noun="model" empty="No cabinets match that combination." form="#drying-cabinet-form"
+            :filters="['type' => ['title' => 'Cabinet Type', 'options' => ['Standard', 'Heat Pump']]]" />
     </div>
 </section>
 
@@ -450,66 +360,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                [
-                    'title' => 'Repairs &amp; Call-Outs',
-                    'text'  => 'For drying cabinet faults, drying performance issues, control problems or service needs that require practical engineering support.',
-                    'cta'   => 'Request a Repair',
-                    'route' => route('repairs'),
-                    'img'   => '/images/shared/repairs-callouts.webp',
-                    'pos'   => '50% 35%',
-                ],
-                [
-                    'title' => 'Preventive Maintenance',
-                    'text'  => 'Planned servicing to reduce avoidable disruption and keep cabinet condition on track.',
-                    'cta'   => 'View Preventive Maintenance',
-                    'route' => route('service-contracts'),
-                    'img'   => '/images/shared/service-contracts-hero.webp',
-                    'pos'   => '90% 35%',
-                ],
-                [
-                    'title' => 'Equipment Rental',
-                    'text'  => 'For sites considering lower upfront cost where rental is suitable for the selected equipment and site needs.',
-                    'cta'   => 'See Rental Options',
-                    'route' => route('rental'),
-                    'img'   => '/images/pages/drying-cabinets/equipmentrentalcards.webp',
-                    'pos'   => '40% center',
-                ],
-                [
-                    'title' => 'Support &amp; Aftercare',
-                    'text'  => 'For follow-up, service history, parts support where needed and clearer repair or replacement decisions.',
-                    'cta'   => 'Explore Support &amp; Aftercare',
-                    'route' => route('parts-aftercare'),
-                    'img'   => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'   => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title' => 'Repairs &amp; Call-Outs',
+                'text'  => 'For drying cabinet faults, drying performance issues, control problems or service needs that require practical engineering support.',
+                'cta'   => 'Request a Repair',
+                'route' => route('repairs'),
+                'img'   => '/images/shared/repairs-callouts.webp',
+                'pos'   => '50% 35%',
+            ],
+            [
+                'title' => 'Preventive Maintenance',
+                'text'  => 'Planned servicing to reduce avoidable disruption and keep cabinet condition on track.',
+                'cta'   => 'View Preventive Maintenance',
+                'route' => route('service-contracts'),
+                'img'   => '/images/shared/service-contracts-hero.webp',
+                'pos'   => '90% 35%',
+            ],
+            [
+                'title' => 'Equipment Rental',
+                'text'  => 'For sites considering lower upfront cost where rental is suitable for the selected equipment and site needs.',
+                'cta'   => 'See Rental Options',
+                'route' => route('rental'),
+                'img'   => '/images/pages/drying-cabinets/equipmentrentalcards.webp',
+                'pos'   => '40% center',
+            ],
+            [
+                'title' => 'Support &amp; Aftercare',
+                'text'  => 'For follow-up, service history, parts support where needed and clearer repair or replacement decisions.',
+                'cta'   => 'Explore Support &amp; Aftercare',
+                'route' => route('parts-aftercare'),
+                'img'   => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'   => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 

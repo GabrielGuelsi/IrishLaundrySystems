@@ -58,7 +58,7 @@
 
 {{-- FAQPage structured data: the same questions and answers shown above, for search engines and AI answers. --}}
 @if (count($faqs))
-<script type="application/ld+json">{!! json_encode([
+{!! \App\Support\StructuredData::script([
     '@context' => 'https://schema.org',
     '@type' => 'FAQPage',
     'mainEntity' => array_map(fn ($f) => [
@@ -66,5 +66,5 @@
         'name' => trim(strip_tags($f['question'])),
         'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(strip_tags($f['answer']))],
     ], array_values($faqs)),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+]) !!}
 @endif

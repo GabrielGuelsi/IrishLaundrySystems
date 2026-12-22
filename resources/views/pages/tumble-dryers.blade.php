@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Tumble Dryers | Electrolux Professional Dryers | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial tumble dryers selected around energy use, linen turnaround and long-term support. Irish Laundry Systems supplies, installs and supports Electrolux Professional commercial tumble dryers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 2. HERO --}}
@@ -157,7 +151,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Look beyond the purchase price for <span style="color:#148af4;">better cost control</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -181,7 +175,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dryer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3 min-[1490px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1490px]:whitespace-nowrap">
                 Dryer features that support <span style="color:#148af4;">fabric care and easier daily use</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -473,7 +467,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Commercial Dryer Range</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Browse dryer models by <span style="color:#148af4;">capacity and type</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -481,148 +475,13 @@
             </p>
         </div>
 
-        @php
-            // One card per dryer model (photo where available); imageless sizes/variants fold into the nearest card's range.
-            $dryerFamilies = \App\Support\EquipmentCards::dryerFamilies();
-            $lineOrder  = ['Single Pocket Dryers','Lagoon Advanced Care','Stacked Dryers','Heavy-Duty Dryers','Compact / Small Business'];
-            $rangeOrder = ['6–10 kg','11–20 kg','30–37 kg','45–60 kg','Stacked formats','Compact / small-site drying'];
-            $techOrder  = ['Moisture Balance','Drum Speed','CompassPro','ERGOCERT'];
-            $lineOpts = []; $rangeOpts = []; $techOpts = [];
-            foreach($dryerFamilies as $f) {
-                $lineOpts[$f['line']] = ($lineOpts[$f['line']] ?? 0) + 1;
-                foreach($f['ranges'] as $r) { $rangeOpts[$r] = ($rangeOpts[$r] ?? 0) + 1; }
-                foreach($f['tech'] as $t)   { $techOpts[$t]  = ($techOpts[$t]  ?? 0) + 1; }
-            }
-            $famJs = array_map(fn($f) => ['line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']], $dryerFamilies);
-        @endphp
-
-        <div x-data="{
-                line: [],
-                range: [],
-                tech: [],
-                moreOpen: false,
-                families: {{ \Illuminate\Support\Js::from($famJs) }},
-                matches(f) {
-                    const ln = this.line.length === 0 || this.line.includes(f.line);
-                    const rg = this.range.length === 0 || (f.ranges && f.ranges.some(r => this.range.includes(r)));
-                    const tc = this.tech.length === 0 || (f.tech && f.tech.some(t => this.tech.includes(t)));
-                    return ln && rg && tc;
-                },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.line = []; this.range = []; this.tech = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: Option B filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter dryer range</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Product Line (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Product Line</p>
-                    <div class="space-y-2.5">
-                        @foreach($lineOrder as $val) @if(isset($lineOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="line" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $lineOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- Capacity / Range (open) --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Capacity / Range</p>
-                    <div class="space-y-2.5">
-                        @foreach($rangeOrder as $val) @if(isset($rangeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="range" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $rangeOpts[$val] }}</span>
-                        </label>
-                        @endif @endforeach
-                    </div>
-                </div>
-
-                {{-- More filters (collapsed) → Control / Technology --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <button @click="moreOpen = !moreOpen" class="w-full flex items-center justify-between font-heading font-bold text-navy text-sm">
-                        <span>More filters</span>
-                        <svg class="w-4 h-4 transition-transform duration-200" :class="moreOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
-                    </button>
-                    <div x-show="moreOpen" class="mt-3" style="display:none">
-                        <p class="font-body font-semibold text-gray-400 text-xs uppercase tracking-wide mb-2.5">Control / Technology</p>
-                        <div class="space-y-2.5">
-                            @foreach($techOrder as $val) @if(isset($techOpts[$val]))
-                            <label class="flex items-center justify-between cursor-pointer group">
-                                <span class="flex items-center gap-2.5">
-                                    <input type="checkbox" value="{{ $val }}" x-model="tech" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                    <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                                </span>
-                                <span class="font-body text-xs text-gray-400">{{ $techOpts[$val] }}</span>
-                            </label>
-                            @endif @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'range' : 'ranges'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: product tiles --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($dryerFamilies as $f)
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['line' => $f['line'], 'ranges' => $f['ranges'], 'tech' => $f['tech']]) }})" class="flex flex-col">
-                        <a href="{{ route('equipment.product', ['category' => 'tumble-dryers', 'product' => $f['slug']]) }}" class="flex items-center justify-center h-48 lg:h-56 mb-5">
-                            <img src="{{ $f['img'] }}" alt="{{ $f['name'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                        </a>
-                        <p class="font-body text-xs font-bold text-[#148af4] mb-1.5">{{ $f['topLine'] }}</p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ route('equipment.product', ['category' => 'tumble-dryers', 'product' => $f['slug']]) }}" class="hover:text-[#148af4] transition-colors">{{ $f['name'] }}</a></h3>
-                        <p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $f['fit'] }}</p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach(array_slice($f['badges'], 0, 4) as $b)
-                            <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $b }}</span>
-                            @endforeach
-                        </div>
-                        <div class="mt-auto flex flex-col gap-2.5">
-                            <a href="#dryer-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Advice
-                            </a>
-                            <a href="{{ route('equipment.product', ['category' => 'tumble-dryers', 'product' => $f['slug']]) }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                View Details
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                <div x-show="count === 0" class="text-center py-16" style="display:none">
-                    <p class="font-body text-gray-500 text-base">No dryers match that combination. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#dryer-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-
-                <div class="text-center mt-12">
-                    <a href="{{ route('equipment') }}" class="inline-flex items-center gap-2 font-body font-bold text-[#148af4] hover:underline">
-                        View full product range
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <x-finder category="tumble-dryers" :cards="\App\Support\EquipmentCards::dryerFamilies()"
+            title="Filter dryer range" noun="range" empty="No dryers match that combination." form="#dryer-form" full-range
+            :filters="[
+                'line' => ['title' => 'Product Line', 'options' => ['Single Pocket Dryers', 'Lagoon Advanced Care', 'Stacked Dryers', 'Heavy-Duty Dryers', 'Compact / Small Business']],
+                'ranges' => ['title' => 'Capacity / Range', 'options' => ['6–10 kg', '11–20 kg', '30–37 kg', '45–60 kg', 'Stacked formats', 'Compact / small-site drying']],
+                'tech' => ['title' => 'Control / Technology', 'more' => true, 'options' => ['Moisture Balance', 'Drum Speed', 'CompassPro', 'ERGOCERT']],
+            ]" />
     </div>
 </section>
 
@@ -665,66 +524,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                [
-                    'title' => 'Repairs &amp; Call-Outs',
-                    'text'  => 'Service and breakdown support when dryer faults interrupt drying capacity or daily output.',
-                    'cta'   => 'Request Call-Out',
-                    'route' => route('repairs'),
-                    'img'   => '/images/shared/repairs-callouts.webp',
-                    'pos'   => '50% 35%',
-                ],
-                [
-                    'title' => 'Preventive Maintenance',
-                    'text'  => 'Planned dryer servicing to reduce unexpected repairs and keep equipment condition visible.',
-                    'cta'   => 'View Maintenance Options',
-                    'route' => route('service-contracts'),
-                    'img'   => '/images/shared/service-contracts-hero.webp',
-                    'pos'   => '90% 35%',
-                ],
-                [
-                    'title' => 'Equipment Rental',
-                    'text'  => 'Lower upfront cost for dryer replacement, capacity planning or expansion where rental is the right fit.',
-                    'cta'   => 'See Rental Options',
-                    'route' => route('rental'),
-                    'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
-                    'pos'   => '66% center',
-                ],
-                [
-                    'title' => 'Support &amp; Aftercare',
-                    'text'  => 'Service history, follow-up support and parts access where needed after installation, rental, repair or inspection.',
-                    'cta'   => 'Explore Support Options',
-                    'route' => route('parts-aftercare'),
-                    'img'   => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'   => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title' => 'Repairs &amp; Call-Outs',
+                'text'  => 'Service and breakdown support when dryer faults interrupt drying capacity or daily output.',
+                'cta'   => 'Request Call-Out',
+                'route' => route('repairs'),
+                'img'   => '/images/shared/repairs-callouts.webp',
+                'pos'   => '50% 35%',
+            ],
+            [
+                'title' => 'Preventive Maintenance',
+                'text'  => 'Planned dryer servicing to reduce unexpected repairs and keep equipment condition visible.',
+                'cta'   => 'View Maintenance Options',
+                'route' => route('service-contracts'),
+                'img'   => '/images/shared/service-contracts-hero.webp',
+                'pos'   => '90% 35%',
+            ],
+            [
+                'title' => 'Equipment Rental',
+                'text'  => 'Lower upfront cost for dryer replacement, capacity planning or expansion where rental is the right fit.',
+                'cta'   => 'See Rental Options',
+                'route' => route('rental'),
+                'img'   => '/images/shared/td6-11-multihousing-room-front.webp',
+                'pos'   => '66% center',
+            ],
+            [
+                'title' => 'Support &amp; Aftercare',
+                'text'  => 'Service history, follow-up support and parts access where needed after installation, rental, repair or inspection.',
+                'cta'   => 'Explore Support Options',
+                'route' => route('parts-aftercare'),
+                'img'   => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'   => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 
@@ -739,7 +572,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
                 <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">After Installation</p>
-                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight text-balance mb-3">
                     Keep dryer service history clear<br class="hidden sm:block"><span style="color:#011E41;">for easier service and repairs</span>
                 </h2>
                 <p class="font-body text-white/80 text-base leading-relaxed mb-5 max-w-2xl">
@@ -798,8 +631,8 @@
 @include('components.cta-downtime-form', [
     'pageSource'        => 'dryers_cta',
     'eyebrow'           => 'Request Dryer Advice',
-    'headingSize'       => 'text-2xl sm:text-4xl lg:text-[2.625rem]',
-    'heading'           => 'Discuss your commercial dryer<br> requirements with <span style="color:#148af4;">our<br> engineering team</span>',
+    'headingSize'       => 'text-2xl sm:text-4xl lg:text-3xl xl:text-[2.25rem] 2xl:text-[2.625rem]',
+    'heading'           => 'Discuss your commercial dryer<br class="hidden sm:block"> requirements with <span style="color:#148af4;">our<br class="hidden sm:block"> engineering team</span>',
     'body'              => 'Share the main details about your site, drying demand and existing equipment.<br class="hidden lg:block"> Our team will review what is needed and contact you directly.',
     'formTitle'         => 'Request Dryer Advice',
     'buttonText'        => 'Request Dryer Advice',

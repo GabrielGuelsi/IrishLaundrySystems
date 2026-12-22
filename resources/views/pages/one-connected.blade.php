@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'OnE Connected Ireland | Electrolux Professional Connected Laundry Intelligence')
-
-@section('meta')
-<meta name="description" content="OnE Connected connects compatible Electrolux Professional laundry equipment to performance data that can reduce costs and waste, improve production flow, monitor consumption and support service decisions. Talk to Irish Laundry Systems about compatibility, setup and support in Ireland.">
-@endsection
-
 @section('content')
 
 {{-- 1. HERO --}}

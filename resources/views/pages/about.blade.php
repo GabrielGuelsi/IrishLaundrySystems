@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Irish Laundry Systems supplies, installs and supports Electrolux Professional commercial laundry equipment across Dublin and Ireland — equipment, rental, maintenance, repairs and aftercare since 1987.">
-@endsection
-
 @section('content')
 
 <!-- ══════════════════════════════════════════

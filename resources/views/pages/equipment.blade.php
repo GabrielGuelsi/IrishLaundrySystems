@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('meta')
-<meta name="description" content="Commercial laundry equipment selected around your operation — selected Electrolux Professional washers, dryers, ironers and more, with supply, commissioning and aftercare from Irish Laundry Systems.">
-@endsection
-
 @section('content')
 
 <!-- 1. HERO -->
@@ -109,29 +105,46 @@
     <div>
 
         @php
+        // Copy and order follow the client's Equipment Hub preview (Dec 2026):
+        // Generation 7000, Line 6000, myPRO Edge, Go & XL, lagoon.
         $teasers = [
             [
-                'eyebrow'  => 'Line 6000',
-                'headline' => 'Energy-saving options for professional laundry',
-                'subline'  => 'Line 6000 equipment options for sites looking to manage energy use, water use and daily laundry demand.',
+                'eyebrow'  => 'Electrolux Professional Lines',
+                'headline' => 'Generation 7000 —<br> The Compact Power',
+                'alt'      => 'Generation 7000 — The Compact Power',
+                'subline'  => 'Professional laundry performance in less space.',
+                'cta'      => 'Explore Compact Washers &amp; Dryers',
+                'route'    => route('equipment.category', 'compact-washers-dryers'),
+                // TODO: campaign artwork extracted from the client's Hub preview (963x1360) — swap for the authorised full-resolution original when ILS supplies it.
+                'img'      => '/images/pages/equipment/generation-7000-compact-power-banner.webp',
+                // Desktop: artwork pinned right (640px tall → ~453px wide), its left edge feathered into a matching backdrop.
+                'imgClass' => 'object-contain object-center lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_calc(100%-453px),#000_calc(100%-300px))]',
+                // Backdrop matches the artwork's left-edge colours so the portrait image blends into the wide banner.
+                'imgStyle' => 'background: linear-gradient(to bottom, #9098a0 0%, #909aa0 19%, #a1a9b0 31%, #afb7be 44%, #acb4ba 56%, #9ca4aa 69%, #939da5 75%, #9199a2 81%, #babbbf 88%, #919598 100%);',
+            ],
+            [
+                'eyebrow'  => 'Electrolux Professional Lines',
+                'headline' => 'Line 6000',
+                'subline'  => 'Energy-saving options for professional laundry',
                 'cta'      => 'Explore Commercial Washers',
                 'route'    => route('equipment.category', 'commercial-washers'),
                 'img'      => '/images/shared/Line 6000 solutions products_72dpi.webp',
                 'imgClass' => 'object-[50%_90%]',
             ],
             [
-                'eyebrow'  => 'myPROzip',
-                'headline' => 'High speed, long life and flexibility for smaller sites',
-                'subline'  => 'myPROzip washer and dryer options for operations that need more than domestic equipment in a compact professional setup.',
+                'eyebrow'  => 'Electrolux Professional Lines',
+                'headline' => 'myPRO Edge, Go &amp; XL',
+                'subline'  => 'Laundry equipment for regular business use, shared facilities and larger daily loads.',
                 'cta'      => 'Explore myPRO Options',
                 'route'    => route('equipment.category', 'semi-professional'),
+                // TODO: preview uses the official myPRO Edge side-by-side artwork (not available locally) — existing myPRO family image kept until supplied.
                 'img'      => '/images/pages/equipment/mypro-family.webp',
                 'imgClass' => 'object-[50%_80%]',
             ],
             [
-                'eyebrow'  => 'lagoon Advanced Care',
-                'headline' => 'Specialist textile care where the fabric needs more',
-                'subline'  => 'lagoon Advanced Care and wet cleaning options for garments and textiles that need a different approach.',
+                'eyebrow'  => 'Electrolux Professional Lines',
+                'headline' => 'lagoon Advanced Care',
+                'subline'  => 'Specialist textile care where the fabric needs more.',
                 'cta'      => 'Explore Wet Cleaning',
                 'route'    => route('equipment.category', 'wet-cleaning'),
                 'img'      => '/images/pages/wet-cleaning/lagoon-advanced-care-internal.webp',
@@ -142,7 +155,7 @@
         <div
             x-data="{
                 active: 0,
-                count: 3,
+                count: {{ count($teasers) }},
                 timer: null,
                 next()  { this.active = (this.active + 1) % this.count; this.restart(); },
                 prev()  { this.active = (this.active - 1 + this.count) % this.count; this.restart(); },
@@ -157,19 +170,21 @@
                 <div
                     class="transition-opacity duration-500"
                     :class="active === {{ $i }} ? 'opacity-100' : 'opacity-0 pointer-events-none'"
+                    @isset($t['imgStyle']) style="{{ $t['imgStyle'] }}" @endisset
                 >
                     <div class="mobile-equipment-teaser relative" style="min-height:640px;">
-                        <img src="{{ $t['img'] }}" alt="{{ $t['eyebrow'] }}"
-                             class="absolute inset-0 w-full h-full object-cover {{ $t['imgClass'] ?? 'object-center' }}">
+                        <img src="{{ $t['img'] }}" alt="{{ $t['alt'] ?? strip_tags(html_entity_decode($t['headline'])) }}"
+                             class="absolute inset-0 w-full h-full {{ isset($t['imgStyle']) ? '' : 'object-cover' }} {{ $t['imgClass'] ?? 'object-center' }}"
+                             @isset($t['imgStyle']) style="{{ $t['imgStyle'] }}" @endisset>
                         <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.8) 25%, rgba(1,30,65,0.55) 45%, rgba(1,30,65,0.25) 65%, rgba(1,30,65,0.06) 85%, transparent 100%);"></div>
                         <div class="relative z-10 flex items-end" style="min-height:640px;">
                             <div class="p-8 lg:p-14 max-w-2xl">
                                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">{{ $t['eyebrow'] }}</p>
-                                <h3 class="font-heading font-bold text-white text-2xl sm:text-3xl lg:text-4xl leading-tight mb-4">{{ $t['headline'] }}</h3>
+                                <h3 class="font-heading font-bold text-white text-2xl sm:text-3xl lg:text-4xl leading-tight mb-4">{!! $t['headline'] !!}</h3>
                                 <p class="font-body text-white/80 text-base leading-relaxed mb-7 max-w-xl">{{ $t['subline'] }}</p>
                                 <a href="{{ $t['route'] }}"
                                    class="inline-flex items-center gap-2 bg-white text-navy font-heading font-bold text-sm px-6 py-3 rounded-lg hover:bg-white/90 transition-colors tracking-wide">
-                                    {{ $t['cta'] }}
+                                    {!! $t['cta'] !!}
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                                 </a>
                             </div>
@@ -210,6 +225,14 @@
         @php
         $highlighted = [
             [
+                'title' => 'Compact Washers &amp; Dryers',
+                'text'  => 'Professional washing and drying equipment designed for frequent use in smaller laundry spaces.',
+                'cta'   => 'Discover more',
+                'route' => route('equipment.category', 'compact-washers-dryers'),
+                // TODO: Generation 7000 washer + dryer pair extracted from the client's Hub preview (602x325) — swap for the authorised original when supplied.
+                'img'   => '/images/pages/equipment/compact-washers-dryers-pair.webp',
+            ],
+            [
                 'title' => 'High Spin Commercial Washers',
                 'text'  => 'For sites that need stronger wash performance, better load handling and more control around daily laundry output.',
                 'cta'   => 'View Washer Options',
@@ -218,14 +241,14 @@
             ],
             [
                 'title' => 'Heat Pump Dryers',
-                'text'  => 'For sites looking to reduce energy pressure while keeping drying performance strong for busy laundry demand.',
+                'text'  => 'For sites looking to manage drying energy use while keeping drying performance strong.',
                 'cta'   => 'View Dryer Options',
                 'route' => route('equipment.category', 'tumble-dryers'),
                 'img'   => '/images/pages/dryers/TD6-14.webp',
             ],
             [
                 'title' => 'myPRO Washers &amp; Dryers',
-                'text'  => 'For smaller operations that need more than domestic equipment without moving straight into a full commercial laundry setup.',
+                'text'  => 'For regular business use, shared facilities and larger daily loads.',
                 'cta'   => 'View myPRO Options',
                 'route' => route('equipment.category', 'semi-professional'),
                 'img'   => '/images/pages/semi-professional/mypro-hp-front.webp',
@@ -305,7 +328,7 @@
 
 <!-- 6. EQUIPMENT CATEGORIES -->
 <section id="equipment-categories" class="py-20 lg:py-28 bg-white">
-    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
+    <div class="max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-20">
         <div class="mb-12 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Equipment Categories</p>
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
@@ -315,10 +338,14 @@
                 Browse commercial laundry equipment available for quotation, supply, installation, rental discussion and ongoing support through Irish Laundry Systems.
             </p>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {{-- Compact Washers & Dryers first and two columns wide: 2 + 8 tiles = two full rows of 5 on desktop,
+             three rows of 3 (single-width) on lg, five rows of 2 on mobile. --}}
+        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
 
             @foreach([
-                ['title' => 'Commercial Washers',           'route' => route('equipment.category', 'commercial-washers'),          'img' => '/images/pages/equipment/commercialwasherscard.webp'],
+                // TODO: Generation 7000 washer + dryer pair extracted from the client's Hub preview — swap for the authorised original when supplied.
+                ['title' => 'Compact Washers &amp; Dryers', 'route' => route('equipment.category', 'compact-washers-dryers'), 'img' => '/images/pages/equipment/compact-washers-dryers-pair.webp', 'double' => true],
+                ['title' => 'Commercial Washers',          'route' => route('equipment.category', 'commercial-washers'),          'img' => '/images/pages/equipment/commercialwasherscard.webp'],
                 ['title' => 'Barrier Washers',              'route' => route('equipment.category', 'barrier-washers'),  'img' => '/images/pages/equipment/barrierwashercards.webp'],
                 ['title' => 'Tumble Dryers',                'route' => route('equipment.category', 'tumble-dryers'),    'img' => '/images/pages/equipment/tumbledryerscard.webp'],
                 ['title' => 'Drying Cabinets',              'route' => route('equipment.category', 'drying-cabinets'),  'img' => '/images/shared/drying_cabinetscards.jpg'],
@@ -327,12 +354,12 @@
                 ['title' => 'Semi-Professional',            'route' => route('equipment.category', 'semi-professional'),'img' => '/images/pages/equipment/semiprofessionalcards.webp'],
                 ['title' => 'Accessories &amp; Consumables','route' => route('equipment.category', 'accessories'),      'img' => '/images/pages/equipment/accessoriesandconsumablescardimage.webp'],
             ] as $cat)
-            <a href="{{ $cat['route'] }}" class="group relative rounded-xl overflow-hidden block aspect-square border border-gray-100 bg-white">
+            <a href="{{ $cat['route'] }}" class="group relative rounded-xl overflow-hidden block border border-gray-100 bg-white {{ !empty($cat['double']) ? 'col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-square xl:col-span-2 xl:aspect-auto' : 'aspect-square' }}">
                 <img src="{{ $cat['img'] }}" alt="{{ strip_tags($cat['title']) }}"
                      class="absolute inset-0 w-full h-full object-contain {{ $cat['pad'] ?? 'p-6' }} transition-transform duration-500 group-hover:scale-105">
                 <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(1,30,65,0.90) 0%, rgba(1,30,65,0.74) 11%, rgba(1,30,65,0.52) 21%, rgba(1,30,65,0.32) 31%, rgba(1,30,65,0.18) 41%, rgba(1,30,65,0.09) 51%, rgba(1,30,65,0.04) 61%, rgba(1,30,65,0.015) 71%, transparent 80%);"></div>
-                <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 z-10 text-center">
-                    <h3 class="font-heading font-bold text-white text-base sm:text-xl leading-snug">{!! $cat['title'] !!}</h3>
+                <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 xl:px-2 2xl:px-5 z-10 text-center">
+                    <h3 class="font-heading font-bold text-white text-base sm:text-xl xl:text-[17px] 2xl:text-xl leading-snug">{!! $cat['title'] !!}</h3>
                 </div>
             </a>
             @endforeach
@@ -392,6 +419,26 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- R+vive: an innovation story, not a product category --}}
+<section class="bg-white pb-20 lg:pb-28">
+    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="relative overflow-hidden rounded-2xl bg-navy reveal">
+            <img src="/images/pages/rvive/forest-hero.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(1,30,65,0.97),rgba(1,30,65,0.8) 45%,rgba(1,30,65,0.15) 90%);"></div>
+            <div class="relative p-8 lg:p-12 max-w-3xl">
+                <h2 class="font-heading font-bold text-white text-2xl sm:text-3xl lg:text-4xl leading-tight text-balance mb-3">Electrolux Professional R+vive</h2>
+                <p class="font-body text-white/90 text-base leading-relaxed mb-6 text-pretty">
+                    Discover how Electrolux Professional is giving commercial washers a second life through remanufacturing.
+                </p>
+                <a href="{{ route('equipment.category', 'remanufactured-laundry-equipment') }}" data-ga-cta="hub-rvive"
+                   class="inline-flex items-center gap-2 bg-white hover:bg-white/90 text-navy font-body font-bold px-5 py-3 rounded-lg text-sm transition-colors duration-200">
+                    Explore R+vive <span aria-hidden="true">→</span>
+                </a>
             </div>
         </div>
     </div>
@@ -491,71 +538,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-
-            @foreach([
-                [
-                    'title'  => 'Repairs &amp; Call-Outs',
-                    'text'   => 'Engineering support when faults or breakdowns put laundry output, linen availability or daily routines under pressure.',
-                    'cta'    => 'Request Call-Out',
-                    'route'  => route('repairs'),
-                    'img'    => '/images/shared/repairs-callouts.webp',
-                    'pos'    => 'center 40%',
-                ],
-                [
-                    'title'  => 'Preventive Maintenance',
-                    'text'   => 'For sites that need planned visits, fewer reactive maintenance decisions and better control around essential laundry equipment.',
-                    'cta'    => 'View Contracts',
-                    'route'  => route('service-contracts'),
-                    'img'    => '/images/shared/service-contracts-hero.webp',
-                    'pos'    => '88% 35%',
-                ],
-                [
-                    'title'  => 'Equipment Rental',
-                    'text'   => 'For selected equipment where lower upfront cost and included support make sense.',
-                    'cta'    => 'See Equipment Rental',
-                    'route'  => route('rental'),
-                    'img'    => '/images/shared/td6-11-multihousing-room-front.webp',
-                    'pos'    => '66% center',
-                ],
-                [
-                    'title'  => 'Support &amp; Aftercare',
-                    'text'   => 'For service history, genuine parts access where applicable and clearer repair, rental or replacement decisions after installation or inspection.',
-                    'cta'    => 'Explore Support Options',
-                    'route'  => route('parts-aftercare'),
-                    'img'    => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'    => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                {{-- Default gradient --}}
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                {{-- Hover overlay --}}
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                {{-- Content --}}
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title'  => 'Repairs &amp; Call-Outs',
+                'text'   => 'Engineering support when faults or breakdowns put laundry output, linen availability or daily routines under pressure.',
+                'cta'    => 'Request Call-Out',
+                'route'  => route('repairs'),
+                'img'    => '/images/shared/repairs-callouts.webp',
+                'pos'    => 'center 40%',
+            ],
+            [
+                'title'  => 'Preventive Maintenance',
+                'text'   => 'For sites that need planned visits, fewer reactive maintenance decisions and better control around essential laundry equipment.',
+                'cta'    => 'View Contracts',
+                'route'  => route('service-contracts'),
+                'img'    => '/images/shared/service-contracts-hero.webp',
+                'pos'    => '88% 35%',
+            ],
+            [
+                'title'  => 'Equipment Rental',
+                'text'   => 'For selected equipment where lower upfront cost and included support make sense.',
+                'cta'    => 'See Equipment Rental',
+                'route'  => route('rental'),
+                'img'    => '/images/shared/td6-11-multihousing-room-front.webp',
+                'pos'    => '66% center',
+            ],
+            [
+                'title'  => 'Support &amp; Aftercare',
+                'text'   => 'For service history, genuine parts access where applicable and clearer repair, rental or replacement decisions after installation or inspection.',
+                'cta'    => 'Explore Support Options',
+                'route'  => route('parts-aftercare'),
+                'img'    => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'    => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 
@@ -658,7 +674,7 @@
     'eyebrow' => 'Equipment FAQs',
     'heading' => 'Questions before choosing <span style="color:#148af4;">commercial laundry equipment</span>',
     'faqs' => [
-        ['question' => 'What equipment categories do you supply?',           'answer' => 'Irish Laundry Systems supplies selected Electrolux Professional commercial laundry equipment, including commercial washers, barrier washers, tumble dryers, drying cabinets, hot cylinder ironers, wet cleaning equipment, semi-professional equipment and accessories or consumables where suitable.'],
+        ['question' => 'What equipment categories do you supply?',           'answer' => 'Irish Laundry Systems supplies selected Electrolux Professional commercial laundry equipment, including compact washers and dryers, commercial washers, barrier washers, tumble dryers, drying cabinets, hot cylinder ironers, wet cleaning equipment, semi-professional equipment and accessories or consumables where suitable.'],
         ['question' => 'Can you help choose the right equipment size?',       'answer' => 'Yes. Irish Laundry Systems can review the room, workload, daily laundry demand, access, utilities and support needs before recommending the right equipment option.'],
         ['question' => 'Do you only supply Electrolux Professional equipment?', 'answer' => 'Irish Laundry Systems supplies selected Electrolux Professional equipment. The team can also review existing mixed-brand laundry rooms where service, maintenance or support is needed.'],
         ['question' => 'Is installation included with equipment supply?',     'answer' => 'Equipment proposals can include delivery, installation and commissioning. Irish Laundry Systems will confirm the agreed scope in the quote, including any additional site works that may need to be handled separately.'],

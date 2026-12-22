@@ -1,11 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Finishing Equipment | Ironing Tables, Presses & Steam | Irish Laundry Systems')
-
-@section('meta')
-<meta name="description" content="Commercial finishing equipment for care homes, hospitality and garment care. Irish Laundry Systems supplies, installs and supports Electrolux Professional ironing tables, steam support, presses and form finishers across Ireland.">
-@endsection
-
 @section('content')
 
 {{-- HERO --}}
@@ -256,18 +250,8 @@
         </div>
 
         @php
-            // Per-model images live in public/images/pages/finishing-equipment/ named by model code
-            // (FIT1 keeps its existing path). Each card shows its real photo the moment the file
-            // is dropped in; until then it falls back to the Electrolux Professional placeholder.
-            $finPlaceholder = '/images/logo/electrolux-partner.png';
-            // Resolve a model image from images/pages/finishing-equipment/,
-            // trying common extensions. Returns null (→ placeholder) when nothing is found.
-            $finResolve = fn ($code) => \App\Support\EquipmentCards::finishingModelImage($code);
-            // One card per TYPE; size/version variants are listed as the type's models.
-            $finishingGroups = \App\Support\EquipmentCards::finishingGroups();
-
-            // Short, factual description shared by every model in a category.
-            $finCatDesc = [
+            // Short, factual description shared by every model of a type.
+            $descriptions = [
                 'Traditional Form Finishers'           => 'Form finishers that shape and finish jackets, coats and garments on a heated, inflated form.',
                 'Multi-Form Finishers'                 => 'Multi-form finishers for higher-volume garment shaping across a wider range of garment types.',
                 'Tensioning Form Finishers'            => 'Tensioning form finishers that stretch and finish garments for a sharper, more uniform result.',
@@ -288,106 +272,21 @@
                 'Trouser Topper'                       => 'Trouser toppers that finish the upper trouser section quickly and consistently.',
                 'Trouser Topper · Creased Trousers'    => 'Trouser toppers set up to finish creased trousers with a sharp, defined line.',
             ];
-
-            // Flatten the groups into one filterable list + derive the Type facet.
-            $finProducts = [];
-            foreach ($finishingGroups as $grp) {
-                foreach ($grp['items'] as $it) {
-                    $finProducts[] = ['group' => $grp['group'], 'cat' => $it['cat'], 'models' => $it['models']];
+            // One card per type, listing its models; the photo is the first model that has one.
+            $cards = [];
+            foreach (\App\Support\EquipmentCards::finishingGroups() as $group) {
+                foreach ($group['items'] as $type) {
+                    $photos = array_filter(array_map(\App\Support\EquipmentCards::finishingModelImage(...), $type['models']));
+                    $cards[] = [
+                        'type' => $group['group'], 'topLine' => $group['group'], 'name' => $type['cat'], 'slug' => \Illuminate\Support\Str::slug($type['cat']),
+                        'img' => reset($photos), 'fit' => $descriptions[$type['cat']] ?? '', 'badges' => $type['models'],
+                    ];
                 }
             }
-            $finTypeOrder = array_map(fn ($g) => $g['group'], $finishingGroups);
-            $finTypeOpts = [];
-            foreach ($finProducts as $p) { $finTypeOpts[$p['group']] = ($finTypeOpts[$p['group']] ?? 0) + 1; }
-            $finJs = array_map(fn ($p) => ['group' => $p['group']], $finProducts);
         @endphp
-
-        <div x-data="{
-                type: [],
-                families: {{ \Illuminate\Support\Js::from($finJs) }},
-                matches(f) { return this.type.length === 0 || this.type.includes(f.group); },
-                get count() { return this.families.filter(f => this.matches(f)).length; },
-                clearAll() { this.type = []; },
-             }"
-             class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10 items-start">
-
-            {{-- LEFT: filter sidebar --}}
-            <aside class="lg:sticky lg:top-28 self-start border border-gray-200 rounded-xl p-5">
-                <div class="flex items-center justify-between">
-                    <span class="font-heading font-bold text-navy text-xs uppercase tracking-[0.16em]">Filter Products</span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Reset all</button>
-                </div>
-
-                {{-- Type --}}
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <p class="font-heading font-bold text-navy text-sm mb-3">Type</p>
-                    <div class="space-y-2.5">
-                        @foreach($finTypeOrder as $val)
-                        @if(isset($finTypeOpts[$val]))
-                        <label class="flex items-center justify-between cursor-pointer group">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" value="{{ $val }}" x-model="type" class="w-4 h-4 rounded border-gray-300 accent-[#148af4] cursor-pointer">
-                                <span class="font-body text-sm text-gray-600 group-hover:text-navy transition-colors">{{ $val }}</span>
-                            </span>
-                            <span class="font-body text-xs text-gray-400">{{ $finTypeOpts[$val] }}</span>
-                        </label>
-                        @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- Footer count + clear --}}
-                <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span class="font-body text-sm text-navy font-bold"><span x-text="count"></span> <span x-text="count === 1 ? 'range' : 'ranges'"></span></span>
-                    <button @click="clearAll()" class="font-body text-xs text-[#148af4] hover:underline">Clear filters</button>
-                </div>
-            </aside>
-
-            {{-- RIGHT: product cards (floating images) --}}
-            <div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                    @foreach($finProducts as $f)
-                    @php
-                        $src = null; foreach ($f['models'] as $m) { if ($src = $finResolve($m)) break; }
-                        $desc = $finCatDesc[$f['cat']] ?? '';
-                        $detailUrl = route('equipment.product', ['category' => 'finishing-equipment', 'product' => \Illuminate\Support\Str::slug($f['cat'])]);
-                    @endphp
-                    <div x-show="matches({{ \Illuminate\Support\Js::from(['group' => $f['group']]) }})" class="flex flex-col">
-                        <a href="{{ $detailUrl }}" class="flex items-center justify-center h-44 lg:h-48 mb-5">
-                            @if($src)
-                            <img src="{{ $src }}" alt="{{ $f['cat'] }}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:-translate-y-1.5">
-                            @else
-                            <img src="{{ $finPlaceholder }}" alt="Electrolux Professional" title="Product image coming soon" class="max-w-[160px] w-auto object-contain opacity-25 transition-transform duration-300 hover:-translate-y-1.5">
-                            @endif
-                        </a>
-                        <p class="font-body text-xs mb-1.5"><span class="font-bold text-[#148af4]">{{ $f['group'] }}</span></p>
-                        <h3 class="font-heading font-bold text-navy text-lg leading-snug mb-2"><a href="{{ $detailUrl }}" class="hover:text-[#148af4] transition-colors">{{ $f['cat'] }}</a></h3>
-                        @if($desc)<p class="font-body text-gray-500 text-sm leading-relaxed mb-4">{{ $desc }}</p>@endif
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            @foreach($f['models'] as $m)
-                            <span class="font-body text-[10px] font-bold uppercase tracking-wide text-[#148af4] bg-[#148af4]/10 px-2 py-1 rounded">{{ $m }}</span>
-                            @endforeach
-                        </div>
-                        <div class="mt-auto flex flex-col gap-2.5">
-                            <a href="#finishing-form" data-product-cta class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                                Request Advice
-                            </a>
-                            <a href="{{ $detailUrl }}" class="inline-flex items-center justify-center gap-2 border border-gray-300 text-navy hover:border-navy font-body font-bold px-5 py-2.5 rounded-lg text-sm transition-colors">
-                                View Details
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                {{-- Empty state --}}
-                <div x-show="count === 0" x-cloak class="text-center py-16">
-                    <p class="font-body text-gray-500 text-base">No products match that filter. <button @click="clearAll()" class="text-[#148af4] font-bold hover:underline">Clear filters</button> or <a href="#finishing-form" class="text-[#148af4] font-bold hover:underline">talk to our team</a>.</p>
-                </div>
-            </div>
-        </div>
+        <x-finder category="finishing-equipment" :cards="$cards" image="h-44 lg:h-48"
+            title="Filter Products" noun="range" empty="No products match that filter." form="#finishing-form"
+            :filters="['type' => ['title' => 'Type']]" />
     </div>
 </section>
 
@@ -459,66 +358,40 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            @foreach([
-                [
-                    'title' => 'Repairs &amp; Call-Outs',
-                    'text'  => 'Service and breakdown support when finishing equipment faults interrupt garment presentation or daily output.',
-                    'cta'   => 'Request Call-Out',
-                    'route' => route('repairs'),
-                    'img'   => '/images/shared/repairs-callouts.webp',
-                    'pos'   => '50% 35%',
-                ],
-                [
-                    'title' => 'Preventive Maintenance',
-                    'text'  => 'Planned servicing to reduce unexpected repairs and keep finishing equipment condition visible.',
-                    'cta'   => 'View Maintenance Options',
-                    'route' => route('service-contracts'),
-                    'img'   => '/images/shared/service-contracts-hero.webp',
-                    'pos'   => '90% 35%',
-                ],
-                [
-                    'title' => 'Equipment Rental',
-                    'text'  => 'Lower upfront cost for finishing equipment replacement, capacity planning or expansion where rental is the right fit.',
-                    'cta'   => 'See Rental Options',
-                    'route' => route('rental'),
-                    'img'   => '/images/pages/finishing-equipment/imageimage.png',
-                    'pos'   => 'center center',
-                ],
-                [
-                    'title' => 'Support &amp; Aftercare',
-                    'text'  => 'Service history, follow-up guidance and parts access where needed after installation, rental, repair or inspection.',
-                    'cta'   => 'Explore Support Options',
-                    'route' => route('parts-aftercare'),
-                    'img'   => '/images/shared/services-overview-hero-portrait.jpg',
-                    'pos'   => 'center center',
-                ],
-            ] as $card)
-            <a href="{{ $card['route'] }}"
-               class="mobile-support-card group relative overflow-hidden rounded-2xl block"
-               style="height:400px;">
-                <img src="{{ $card['img'] }}" alt="{{ strip_tags($card['title']) }}"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                     style="object-position: {{ $card['pos'] }};">
-                <div class="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                     style="background: linear-gradient(to top, rgba(1,30,65,0.92) 0%, rgba(1,30,65,0.4) 45%, rgba(1,30,65,0.05) 75%, transparent 100%);"></div>
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: rgba(1,30,65,0.88);"></div>
-                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
-                    <div class="max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 mb-4">
-                        <p class="font-body text-white/80 text-sm leading-relaxed">{!! $card['text'] !!}</p>
-                    </div>
-                    <h3 class="font-heading font-bold text-white text-xl leading-tight mb-4">{!! $card['title'] !!}</h3>
-                    <div class="flex justify-end">
-                        <span class="inline-flex items-center gap-2 bg-white/15 group-hover:bg-orange border border-white/30 group-hover:border-orange text-white font-body font-bold text-xs uppercase tracking-wide px-4 py-2.5 rounded-full transition-colors duration-200">
-                            {!! $card['cta'] !!}
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        </div>
+        <x-support-cards :cards="[
+            [
+                'title' => 'Repairs &amp; Call-Outs',
+                'text'  => 'Service and breakdown support when finishing equipment faults interrupt garment presentation or daily output.',
+                'cta'   => 'Request Call-Out',
+                'route' => route('repairs'),
+                'img'   => '/images/shared/repairs-callouts.webp',
+                'pos'   => '50% 35%',
+            ],
+            [
+                'title' => 'Preventive Maintenance',
+                'text'  => 'Planned servicing to reduce unexpected repairs and keep finishing equipment condition visible.',
+                'cta'   => 'View Maintenance Options',
+                'route' => route('service-contracts'),
+                'img'   => '/images/shared/service-contracts-hero.webp',
+                'pos'   => '90% 35%',
+            ],
+            [
+                'title' => 'Equipment Rental',
+                'text'  => 'Lower upfront cost for finishing equipment replacement, capacity planning or expansion where rental is the right fit.',
+                'cta'   => 'See Rental Options',
+                'route' => route('rental'),
+                'img'   => '/images/pages/finishing-equipment/imageimage.png',
+                'pos'   => 'center center',
+            ],
+            [
+                'title' => 'Support &amp; Aftercare',
+                'text'  => 'Service history, follow-up guidance and parts access where needed after installation, rental, repair or inspection.',
+                'cta'   => 'Explore Support Options',
+                'route' => route('parts-aftercare'),
+                'img'   => '/images/shared/services-overview-hero-portrait.jpg',
+                'pos'   => 'center center',
+            ],
+        ]" />
     </div>
 </section>
 

@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Laundry Services Ireland | Irish Laundry Systems')
-@section('metaDescription', 'Commercial laundry repairs, Preventive Maintenance, equipment rental and aftercare across Dublin and Ireland. Minimise downtime, protect equipment value and control service costs.')
-
 @section('content')
 
 <style>
@@ -437,25 +434,17 @@
             <p class="font-heading font-bold text-navy text-xl leading-snug mb-1">Request a Service Assessment</p>
             <p class="font-body text-gray-500 text-sm leading-relaxed mb-6">We aim to respond within 24 hours.</p>
             @include('components.form-feedback', ['target' => 'services-form'])
-            <form action="{{ route('contact.submit') ?? '#' }}" method="POST" class="space-y-3">
-                @csrf
-                <input type="hidden" name="page_source" value="services_overview_cta">
+            <x-form look="compact" source="services_overview_cta" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input type="text"  name="name"          placeholder="Name *"           required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="text"  name="organisation"  placeholder="Organisation"             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="tel"   name="phone"         placeholder="Phone *"          required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="email" name="email"         placeholder="Email *"          required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <input type="text"  name="site_location" placeholder="Site location"            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                    <select name="sector" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy bg-white">
-                        <option value="">Sector</option>
-                        <option>Healthcare</option>
-                        <option>Care Facilities</option>
-                        <option>Hospitality</option>
-                        <option>Commercial &amp; Industrial</option>
-                    </select>
+                    <x-form.field name="name" placeholder="Name *" />
+                    <x-form.field name="company" :required="false" placeholder="Organisation" />
+                    <x-form.field name="phone" placeholder="Phone *" />
+                    <x-form.field name="email" placeholder="Email *" />
+                    <x-form.field name="location" :required="false" placeholder="Site location" />
+                    <x-form.field name="sector" :required="false" empty="Sector" :options="['healthcare' => 'Healthcare', 'care' => 'Care Facilities', 'hospitality' => 'Hospitality', 'commercial' => 'Commercial & Industrial']" />
                 </div>
-                <input type="text" name="equipment_type" placeholder="Equipment type" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400">
-                <textarea name="message" rows="4" placeholder="Current issue or requirement *" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-[#148af4] focus:ring-1 focus:ring-[#148af4] outline-none font-body text-sm text-navy placeholder-gray-400 resize-none"></textarea>
+                <x-form.field name="equipment" placeholder="Equipment type" />
+                <x-form.field name="message" type="textarea" required placeholder="Current issue or requirement *" />
                 <div class="flex items-center gap-3 pt-1">
                     <span class="font-body text-gray-500 text-xs">Preferred contact:</span>
                     <label class="inline-flex items-center gap-1.5 font-body text-navy text-xs">
@@ -465,19 +454,13 @@
                         <input type="radio" name="preferred_contact" value="email" checked class="accent-[#148af4]"> Email
                     </label>
                 </div>
-                <label class="flex items-start gap-2 pt-1">
-                    <input type="checkbox" name="gdpr_consent" value="1" required class="mt-1 accent-[#148af4]">
-                    <span class="font-body text-gray-500 text-xs leading-relaxed">I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="text-red-400">*</span> <a href="{{ route('privacy') }}" class="underline hover:text-navy transition-colors" target="_blank">Privacy Policy</a>.</span>
-                </label>
-                <label class="flex items-start gap-2">
-                    <input type="checkbox" name="marketing_consent" value="1" class="mt-1 accent-[#148af4]">
-                    <span class="font-body text-gray-400 text-xs leading-relaxed">I would like to receive occasional updates from Irish Laundry Systems. Optional.</span>
-                </label>
+                <x-form.consent />
+
                 <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-[#148af4] hover:bg-[#0e79d8] text-white font-body font-bold px-6 py-3.5 rounded-lg text-sm transition-colors">
                     Request a Service Assessment
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </button>
-            </form>
+            </x-form>
         </div>
     </div>
 </section>

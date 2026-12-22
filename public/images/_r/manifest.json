@@ -1034,6 +1034,21 @@
    800
   ]
  },
+ "/images/pages/equipment/compact-washers-dryers-pair.webp": {
+  "w": 602,
+  "h": 325,
+  "v": [
+   480
+  ]
+ },
+ "/images/pages/equipment/generation-7000-compact-power-banner.webp": {
+  "w": 963,
+  "h": 1360,
+  "v": [
+   480,
+   800
+  ]
+ },
  "/images/pages/equipment/hot_ciliders_ironerscards.jpg": {
   "w": 1000,
   "h": 1000,
@@ -1306,6 +1321,44 @@
    1200
   ]
  },
+ "/images/pages/rvive/film-poster.webp": {
+  "w": 1644,
+  "h": 855,
+  "v": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/images/pages/rvive/forest-hero.webp": {
+  "w": 1920,
+  "h": 680,
+  "v": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/pages/rvive/forest-impact.webp": {
+  "w": 1629,
+  "h": 855,
+  "v": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/images/pages/rvive/seven-rs.webp": {
+  "w": 524,
+  "h": 361,
+  "v": []
+ },
+ "/images/pages/rvive/washer-water-leaves.webp": {
+  "w": 350,
+  "h": 287,
+  "v": []
+ },
  "/images/pages/sectors/ELS_PH_415x415_FIT2B.jpg": {
   "w": 415,
   "h": 415,
@@ -1364,14 +1417,6 @@
    1600
   ]
  },
- "/images/pages/sectors/detergentdoser.webp": {
-  "w": 1254,
-  "h": 1254,
-  "v": [
-   480,
-   800
-  ]
- },
  "/images/pages/sectors/healthcarehero.webp": {
   "w": 2000,
   "h": 1125,
@@ -1409,29 +1454,9 @@
    1200
   ]
  },
- "/images/pages/semi-professional/Condense dryertd2-8.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/Condense dryerte1120.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
  "/images/pages/semi-professional/Domestic machines.png": {
   "w": 218,
   "h": 300,
-  "v": []
- },
- "/images/pages/semi-professional/Heat pump dryers TD2-9HP.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/Heat pump dryersTE1120HP.jpg": {
-  "w": 255,
-  "h": 255,
   "v": []
  },
  "/images/pages/semi-professional/ILSEQUIPMENTRENTALMYPRO.webp": {
@@ -1451,30 +1476,12 @@
    1200
   ]
  },
- "/images/pages/semi-professional/IS1103.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/myPRO - IronersIS185.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/myPRO Edge - Washers we2-9.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/myPRO Edge - WashersWE170P.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
- },
- "/images/pages/semi-professional/myPRO Edge - WashersWE170V.jpg": {
-  "w": 255,
-  "h": 255,
-  "v": []
+ "/images/pages/semi-professional/compact-line6000-comparison-preview.webp": {
+  "w": 780,
+  "h": 370,
+  "v": [
+   480
+  ]
  },
  "/images/pages/semi-professional/myPROXL 12kg.webp": {
   "w": 407,
@@ -3381,6 +3388,71 @@
   "h": 941,
   "v": []
  },
+ "/images/pages/compact-washers-dryers/compact-power-hero-stacked.webp": {
+  "w": 963,
+  "h": 1360,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/compact-power-iceberg.webp": {
+  "w": 808,
+  "h": 1219,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/flowdrum-drum-detail.webp": {
+  "w": 1000,
+  "h": 750,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/GEN7000_Clean_Range_Lineup.webp": {
+  "w": 1411,
+  "h": 767,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/PREVIEW_0O3A9501_rit.webp": {
+  "w": 960,
+  "h": 540,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/PREVIEW_0O3A9746_rit.webp": {
+  "w": 960,
+  "h": 540,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/PREVIEW_EPR_Wellness_Center_V1_CAM_01.webp": {
+  "w": 960,
+  "h": 540,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/TD7-7.webp": {
+  "w": 196,
+  "h": 271,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/TD7-8.webp": {
+  "w": 195,
+  "h": 338,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/univibe-control.webp": {
+  "w": 530,
+  "h": 1000,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/univibe-interface.webp": {
+  "w": 232,
+  "h": 135,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/univibe-operator.webp": {
+  "w": 1411,
+  "h": 1015,
+  "v": []
+ },
+ "/images/pages/compact-washers-dryers/WP7-washer.webp": {
+  "w": 506,
+  "h": 568,
+  "v": []
+ },
  "/images/pages/dryers/heat-pump-dryer-lineup.png": {
   "w": 1500,
   "h": 1061,
@@ -3651,12 +3723,82 @@
   "h": 728,
   "v": []
  },
+ "/images/pages/rvive/forest-hero-mobile.webp": {
+  "w": 966,
+  "h": 712,
+  "v": []
+ },
+ "/images/pages/rvive/icon-carbon.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-extraction.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-life.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-modular.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-quality.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-rebuild.webp": {
+  "w": 56,
+  "h": 56,
+  "v": []
+ },
+ "/images/pages/rvive/icon-recover.webp": {
+  "w": 56,
+  "h": 56,
+  "v": []
+ },
+ "/images/pages/rvive/icon-results.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-test.webp": {
+  "w": 56,
+  "h": 56,
+  "v": []
+ },
+ "/images/pages/rvive/icon-waste.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/icon-water.webp": {
+  "w": 82,
+  "h": 82,
+  "v": []
+ },
+ "/images/pages/rvive/social-1200x630.jpg": {
+  "w": 1200,
+  "h": 630,
+  "v": []
+ },
  "/images/pages/sectors/carefacilitiesheroimage.jpg": {
   "w": 1920,
   "h": 883,
   "v": []
  },
  "/images/pages/sectors/detergentdoser.png": {
+  "w": 1254,
+  "h": 1254,
+  "v": []
+ },
+ "/images/pages/sectors/detergentdoser.webp": {
   "w": 1254,
   "h": 1254,
   "v": []
@@ -3706,6 +3848,16 @@
   "h": 896,
   "v": []
  },
+ "/images/pages/semi-professional/Condense dryertd2-8.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
+ "/images/pages/semi-professional/Condense dryerte1120.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
  "/images/pages/semi-professional/Facility management and cleaning teams.png": {
   "w": 1999,
   "h": 2000,
@@ -3726,6 +3878,16 @@
   "h": 725,
   "v": []
  },
+ "/images/pages/semi-professional/Heat pump dryers TD2-9HP.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
+ "/images/pages/semi-professional/Heat pump dryersTE1120HP.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
  "/images/pages/semi-professional/ILSEQUIPMENTRENTALMYPRO.png": {
   "w": 1340,
   "h": 1174,
@@ -3736,9 +3898,34 @@
   "h": 1086,
   "v": []
  },
+ "/images/pages/semi-professional/IS1103.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
  "/images/pages/semi-professional/my pro zip.webp": {
   "w": 576,
   "h": 576,
+  "v": []
+ },
+ "/images/pages/semi-professional/myPRO - IronersIS185.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
+ "/images/pages/semi-professional/myPRO Edge - Washers we2-9.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
+ "/images/pages/semi-professional/myPRO Edge - WashersWE170P.jpg": {
+  "w": 255,
+  "h": 255,
+  "v": []
+ },
+ "/images/pages/semi-professional/myPRO Edge - WashersWE170V.jpg": {
+  "w": 255,
+  "h": 255,
   "v": []
  },
  "/images/pages/semi-professional/myPRO-8K-washer.webp": {
@@ -3791,7 +3978,22 @@
   "h": 796,
   "v": []
  },
+ "/images/pages/semi-professional/TE1220.jpg": {
+  "w": 655,
+  "h": 900,
+  "v": []
+ },
+ "/images/pages/semi-professional/WE1100P.jpg": {
+  "w": 575,
+  "h": 900,
+  "v": []
+ },
  "/images/pages/services/agreementiclusions.png": {
+  "w": 1672,
+  "h": 941,
+  "v": []
+ },
+ "/images/pages/services/ChatGPT_Image_Jul_27,_2026,_12_34_33_AM.png": {
   "w": 1672,
   "h": 941,
   "v": []

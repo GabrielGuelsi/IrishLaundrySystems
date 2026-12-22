@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-@section('pageTitle', 'Commercial Laundry Sectors Served | Healthcare, Hospitality, Care & Industrial | ILS')
-@section('metaDescription', 'Explore sector-specific contracts, rental options and breakdown response — engineering-led and built around uptime.')
-
 @section('content')
 
 <!-- HERO -->

@@ -7,9 +7,13 @@ use App\Models\ContactSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
 {
+    /** page_source of the R+vive page, whose form only asks for name, company (optional), email and message. */
+    public const RVIVE = 'R+vive information';
+
     public function submit(Request $request)
     {
         // Only successful sends count, so visitors fixing validation errors are never blocked.
@@ -23,9 +27,8 @@ class ContactController extends Controller
                 ->withErrors(['rate_limit' => "Too many requests from this connection. Please try again in {$minutes} minutes or call us on +353 1 491 0402."]);
         }
 
-        $request->merge($this->mapLegacyFormFields($request));
-
-        $validated = $request->validate([
+        // Checked on a copy, so after an error the form gets back exactly what the visitor typed.
+        $validated = Validator::make(array_merge($request->all(), $this->fillMissingFields($request)), [
             'name'          => 'required|string|max:255',
             'company'       => 'required|string|max:255',
             'email'         => 'required|email|max:255',
@@ -40,7 +43,7 @@ class ContactController extends Controller
             'part_required'   => 'nullable|string|max:255',
             'request_type'  => 'required|string|in:contract,rental,breakdown,parts,equipment_quote,other',
             'urgency'       => 'required|string|in:today,24_48h,this_week,planning',
-            'message'           => 'nullable|string|max:2000',
+            'message'           => ($request->input('page_source') === self::RVIVE ? 'required' : 'nullable').'|string|max:2000',
             'gdpr_consent'      => 'required|accepted',
             'marketing_consent' => 'nullable|boolean',
             'utm_source'    => 'nullable|string|max:100',
@@ -51,7 +54,7 @@ class ContactController extends Controller
             'page_source'   => 'nullable|string|max:255',
             'photos'        => 'nullable|array|max:5',
             'photos.*'      => 'image|mimes:jpeg,jpg,png,webp|max:8192',
-        ]);
+        ])->validate();
 
         // Uploaded photos are emailed as attachments, not stored on the submission row.
         $photos  = $request->file('photos', []);
@@ -61,8 +64,9 @@ class ContactController extends Controller
         ContactSubmission::create($rowData);
 
         // Send email notification (with any uploaded photos attached)
-        Mail::to(config('mail.to_address', 'contact@irishlaundrysystems.com'))
-            ->send(new ContactRequest($rowData, $photos));
+        // The enquiry is already saved: a mail problem is logged, not shown to the visitor.
+        rescue(fn () => Mail::to(config('mail.to_address', 'contact@irishlaundrysystems.com'))
+            ->send(new ContactRequest($rowData, $photos)));
 
         RateLimiter::hit($limiterKey, 3600);
 
@@ -73,35 +77,29 @@ class ContactController extends Controller
     }
 
     /**
-     * The Repairs and Services forms use their own field names and label values
-     * (organisation, site_location, fault_details, "Healthcare", "Urgent — …") and leave out
-     * fields the rules require, so they could never pass validation. Map them onto the
-     * standard fields. Only fills a standard field the request doesn't already have, so the
-     * other forms are unaffected.
+     * The Repairs and Services forms ask for less than the rules require and word the urgency their own
+     * way ("Urgent — …"). Fills the standard fields they leave out, so a complete form is unaffected,
+     * and adds the answers that have no column of their own to the message.
      */
-    private function mapLegacyFormFields(Request $request): array
+    private function fillMissingFields(Request $request): array
     {
         $filled = fn (string $key) => trim((string) $request->input($key, '')) !== '';
         $map = [];
 
-        if (! $filled('company')) {
-            $map['company'] = $filled('organisation') ? $request->input('organisation') : 'Not specified';
+        foreach (['company' => 'Not specified', 'location' => 'Not specified', 'sector' => 'other'] as $field => $default) {
+            if (! $filled($field)) {
+                $map[$field] = $default;
+            }
         }
-        if (! $filled('location')) {
-            $map['location'] = $filled('site_location') ? $request->input('site_location') : 'Not specified';
+        // The R+vive and product page forms have no phone field.
+        if (! $request->has('phone')) {
+            $map['phone'] = 'Not requested';
         }
         if (! $filled('equipment') && ($filled('equipment_type') || $filled('equipment_model'))) {
             $map['equipment'] = trim($request->input('equipment_type', '').' '.$request->input('equipment_model', ''));
         }
-
-        $sectors = ['healthcare' => 'healthcare', 'care facilities' => 'care', 'hospitality' => 'hospitality', 'commercial & industrial' => 'commercial'];
-        $sector = strtolower(trim((string) $request->input('sector', '')));
-        if (! in_array($sector, ['healthcare', 'hospitality', 'care', 'commercial', 'other'], true)) {
-            $map['sector'] = $sectors[$sector] ?? 'other';
-        }
-
         if (! $filled('request_type')) {
-            $map['request_type'] = $request->input('page_source') === 'repairs_callout_cta' ? 'breakdown' : 'other';
+            $map['request_type'] = 'other';
         }
 
         $urgency = (string) $request->input('urgency', '');
@@ -114,16 +112,25 @@ class ContactController extends Controller
             };
         }
 
-        // Details the Repairs/Services forms collect that have no column of their own go into the message.
+        // Answers that have no column of their own go into the message, so they reach the email.
         $extra = array_filter([
             'Fault details' => $request->input('fault_details'),
             'Equipment out of use' => $request->input('out_of_use'),
-            'Urgency' => $filled('urgency') && isset($map['urgency']) ? $urgency : null,
+            'Urgency' => isset($map['urgency']) ? $urgency : null,
             'Recent service history' => $request->input('service_history'),
             'Preferred contact' => $request->input('preferred_contact'),
-        ], fn ($v) => trim((string) $v) !== '');
-        if ($extra && in_array($request->input('page_source'), ['repairs_callout_cta', 'services_overview_cta'], true)) {
-            $lines = array_map(fn ($k, $v) => "{$k}: {$v}", array_keys($extra), $extra);
+            'Number of sites' => $request->input('site_count'),
+            'Help needed with' => $request->input('help_with'),
+            'Looked at before' => $request->input('looked_before'),
+            'Machine currently working' => $request->input('machine_working'),
+            'Current issue or maintenance need' => $request->input('issue'),
+            'Current laundry setup' => $request->input('current_setup'),
+            'Considering' => $request->input('rental_intent'),
+        ], fn ($v) => is_string($v) && trim($v) !== '');
+        if ($extra) {
+            // Choice values such as "parts_or_repair" read as "Parts or repair"; typed text is kept as written.
+            $readable = fn ($v) => preg_match('/^[a-z0-9_]+$/', trim($v)) ? ucfirst(str_replace('_', ' ', trim($v))) : trim($v);
+            $lines = array_map(fn ($k, $v) => "{$k}: ".$readable($v), array_keys($extra), $extra);
             $map['message'] = mb_substr(trim(implode("\n", $lines)."\n\n".$request->input('message', '')), 0, 2000);
         }
 
