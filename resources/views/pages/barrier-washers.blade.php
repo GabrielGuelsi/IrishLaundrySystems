@@ -97,7 +97,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Barrier Washer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1350px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35vw] 2xl:text-5xl leading-tight text-balance mb-3 min-[1350px]:whitespace-nowrap">
                 Technology for <span style="color:#148af4;">hygiene control and easier handling</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -134,7 +134,7 @@
         {{-- Heading + intro (full width) --}}
         <div class="mb-10 lg:mb-16 reveal reveal-left">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Operator Comfort</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3vw] 2xl:text-5xl leading-tight text-balance mb-5">
                 Reduce handling effort across <span style="color:#148af4;">daily loading and unloading</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed xl:whitespace-nowrap">
@@ -364,7 +364,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dosing &amp; Wash Control</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.55vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Match detergent use to <span style="color:#148af4;">each barrier washer load</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">

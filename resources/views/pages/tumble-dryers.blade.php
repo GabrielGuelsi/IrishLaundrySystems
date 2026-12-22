@@ -70,7 +70,7 @@
         {{-- Full-width heading + intro so the title and body both sit wide, above the panels --}}
         <div class="reveal reveal-left mb-10 lg:mb-12">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Energy Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.2vw] 2xl:text-5xl leading-tight text-balance mb-5">
                 Reduce drying energy use with <span style="color:#148af4;">heat pump technology</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -151,7 +151,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.2vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Look beyond the purchase price for <span style="color:#148af4;">better cost control</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -175,7 +175,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dryer Technology</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3 min-[1490px]:whitespace-nowrap">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[2.95vw] 2xl:text-5xl leading-tight text-balance mb-3 min-[1490px]:whitespace-nowrap">
                 Dryer features that support <span style="color:#148af4;">fabric care and easier daily use</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -215,7 +215,7 @@
         {{-- Heading + intro (full width) --}}
         <div class="mb-12 lg:mb-16 reveal reveal-left">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Operator Comfort</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.25vw] 2xl:text-5xl leading-tight text-balance mb-5">
                 Reduce effort across <span style="color:#148af4;">loading, unloading and cleaning</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -345,7 +345,7 @@
 
         <div class="mb-8 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dryer Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.3vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Choose the dryer range for <span style="color:#148af4;">your site and level of use</span>
             </h2>
         </div>
@@ -516,7 +516,7 @@
 
         <div class="mb-8">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Service Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.15vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Keep commercial dryers <span style="color:#148af4;">supported beyond installation</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">

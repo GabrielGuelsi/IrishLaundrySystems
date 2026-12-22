@@ -131,11 +131,11 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Where It Fits</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.1vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Built for smaller sites with <span style="color:#148af4;">laundry to manage every day</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
-                <span class="xl:block xl:whitespace-nowrap">For businesses and shared sites where laundry is not industrial scale, but still affects room turnover, staff time, customer standards, resident care or day-to-day operations.</span>
+                <span class="xl:block text-pretty">For businesses and shared sites where laundry is not industrial scale, but still affects room turnover, staff time, customer standards, resident care or day-to-day operations.</span>
                 <span class="xl:block">Choose semi-professional equipment only where daily use and load requirements match its intended application.</span>
             </p>
         </div>
@@ -181,7 +181,7 @@
         <div class="mb-10 reveal flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
             <div class="min-w-0">
                 <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">myPRO XL</p>
-                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+                <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3vw] 2xl:text-5xl leading-tight text-balance mb-3">
                     A bigger step up for <span style="color:#148af4;">heavier daily laundry use</span>
                 </h2>
                 <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -227,7 +227,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">myPRO Range Options</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.25vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Compare the myPRO options <span style="color:#148af4;">before choosing a setup</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
@@ -390,7 +390,7 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">myPRO Product Finder</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.5vw] 2xl:text-5xl leading-tight text-balance mb-3">
                 Compare individual myPRO models for <span style="color:#148af4;">your setup</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
