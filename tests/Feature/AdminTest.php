@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\ContactSubmission;
 use App\Models\Equipment;
+use App\Models\Lead;
 use App\Models\Post;
+use App\Models\PostCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -37,6 +39,8 @@ class AdminTest extends TestCase
         $this->equipment();
         Post::create(['type' => 'guide', 'title' => 'Guide', 'slug' => 'guide']);
         $this->enquiry();
+        PostCategory::create(['name' => 'C', 'slug' => 'c']);
+        Lead::create(['type' => 'newsletter', 'email' => 'a@example.com']);
 
         $checked = 0;
         foreach (Route::getRoutes() as $route) {
@@ -78,7 +82,7 @@ class AdminTest extends TestCase
         $post = Post::create(['type' => 'guide', 'title' => 'Guide', 'slug' => 'guide']);
         $sub = $this->enquiry();
 
-        foreach (['equipment', 'equipment/create', "equipment/{$item->id}/edit", 'posts', 'posts/create', "posts/{$post->id}/edit", 'submissions', "submissions/{$sub->id}"] as $path) {
+        foreach (['equipment', 'equipment/create', "equipment/{$item->id}/edit", 'posts', 'posts/create', "posts/{$post->id}/edit", 'categories', 'leads', 'integrations', 'submissions', "submissions/{$sub->id}"] as $path) {
             $this->asAdmin()->get("/admin/$path")->assertOk();
         }
     }

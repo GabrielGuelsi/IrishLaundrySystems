@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\LeadController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin;
@@ -31,6 +32,11 @@ Route::view('/about', 'pages.about')->name('about');
 Route::view('/contact', 'pages.contact')->name('contact');
 Route::post('/contact', [ContactController::class, 'submit'])->middleware('throttle:20,1')->name('contact.submit');
 Route::view('/resources', 'pages.resources')->name('resources');
+Route::get('/resources/topics/{slug?}', [PostController::class, 'topics'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('resources.topics');
+Route::get('/resources/{slug}/download', [PostController::class, 'download'])->middleware('signed:relative')->name('resources.download');
+Route::post('/resources/{slug}/download', [LeadController::class, 'download'])->middleware('throttle:20,1')->name('leads.download');
+Route::post('/newsletter', [LeadController::class, 'newsletter'])->middleware('throttle:20,1')->name('leads.newsletter');
 Route::get('/resources/{slug}', [PostController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('resources.show');
 Route::redirect('/brand-protection', '/', 301);
@@ -60,7 +66,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('equipment/{equipment}/toggle', [Admin\EquipmentController::class, 'toggleActive'])->name('equipment.toggle');
         Route::resource('equipment', Admin\EquipmentController::class);
         Route::patch('posts/{post}/toggle', [Admin\PostController::class, 'togglePublished'])->name('posts.toggle');
+        Route::post('posts/images', [Admin\PostController::class, 'uploadImage'])->name('posts.images');
         Route::resource('posts', Admin\PostController::class);
+        Route::resource('categories', Admin\PostCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::get('leads', [Admin\LeadController::class, 'index'])->name('leads.index');
+        Route::get('leads/export', [Admin\LeadController::class, 'export'])->name('leads.export');
+        Route::delete('leads/{lead}', [Admin\LeadController::class, 'destroy'])->name('leads.destroy');
+        Route::get('integrations', [Admin\IntegrationController::class, 'edit'])->name('integrations.edit');
+        Route::put('integrations', [Admin\IntegrationController::class, 'update'])->name('integrations.update');
         Route::get('submissions',       [Admin\SubmissionController::class, 'index'])->name('submissions.index');
         Route::get('submissions/{sub}', [Admin\SubmissionController::class, 'show'])->name('submissions.show');
     });

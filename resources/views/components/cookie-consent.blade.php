@@ -1,5 +1,7 @@
 {{-- Cookie consent banner — drives Google Consent Mode v2 (analytics_storage). --}}
-@if(config('services.google_analytics.measurement_id'))
+@if (\App\Models\Setting::usesMarketingCookies())
+@include('components.cookie-choices')
+@elseif (config('services.google_analytics.measurement_id'))
 <div id="cookie-consent"
      class="hidden fixed bottom-0 inset-x-0 z-[60] bg-navy text-white shadow-2xl"
      role="dialog" aria-live="polite" aria-label="Cookie consent">

@@ -47,7 +47,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
     <!-- Google Analytics 4 + Consent Mode v2 -->
-    @if(config('services.google_analytics.measurement_id'))
+    @php $usesMarketing = \App\Models\Setting::usesMarketingCookies(); @endphp
+    @if ($usesMarketing)
+    @include('components.tracking')
+    @elseif (config('services.google_analytics.measurement_id'))
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -63,7 +66,7 @@
         });
         // Re-apply a previously granted choice on repeat visits
         try {
-            if (localStorage.getItem('cookie_consent') === 'granted') {
+            if (['granted', 'all', 'analytics'].indexOf(localStorage.getItem('cookie_consent')) > -1) {
                 gtag('consent', 'update', {
                     ad_storage: 'granted',
                     ad_user_data: 'granted',
@@ -73,6 +76,8 @@
             }
         } catch (e) {}
     </script>
+    @endif
+    @if (config('services.google_analytics.measurement_id'))
     <script>
         gtag('js', new Date());
         gtag('config', '{{ config('services.google_analytics.measurement_id') }}');
@@ -163,6 +168,16 @@
         (function () {
             if (typeof gtag !== 'function') return;
 
+            // A form was sent: used below and by the HubSpot forms.
+            window.ilsLead = function (type, sector, resource) {
+                var data = { event_category: 'form', event_label: type, sector: sector, page_path: window.location.pathname };
+                if (resource) data.resource_requested = resource;
+                gtag('event', 'generate_lead', data);
+                @if ($usesMarketing)
+                dataLayer.push({ event: 'ils_lead', lead_type: type, resource_requested: resource || undefined });
+                @endif
+            };
+
             // Track primary CTA button clicks (any element with data-ga-cta attribute)
             document.querySelectorAll('[data-ga-cta]').forEach(function (el) {
                 el.addEventListener('click', function () {
@@ -209,12 +224,7 @@
             // generate_lead: sent once, on the page shown after the server accepted a form
             // (any form posting to the contact route), so failed or blocked attempts don't count.
             @if (session('lead'))
-            gtag('event', 'generate_lead', {
-                event_category: 'form',
-                event_label: @json(session('lead.request_type')),
-                sector: @json(session('lead.sector')),
-                page_path: window.location.pathname,
-            });
+            window.ilsLead(@json(session('lead.request_type')), @json(session('lead.sector')), @json(session('lead.resource')));
             @endif
         })();
     </script>

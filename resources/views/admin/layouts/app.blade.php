@@ -76,10 +76,34 @@
                     </li>
 
                     <li class="nav-item">
+                        <a href="{{ route('admin.categories.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-tags"></i>
+                            <p>Article Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.leads.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.leads.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-person-lines-fill"></i>
+                            <p>Downloads &amp; Newsletter</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a href="{{ route('admin.submissions.index') }}"
                            class="nav-link {{ request()->routeIs('admin.submissions.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-envelope"></i>
                             <p>Contact Submissions</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.integrations.edit') }}"
+                           class="nav-link {{ request()->routeIs('admin.integrations.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-plug"></i>
+                            <p>Integrations</p>
                         </a>
                     </li>
 

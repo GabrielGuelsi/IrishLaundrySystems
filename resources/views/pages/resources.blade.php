@@ -75,9 +75,10 @@
                 'title'    => $g->title,
                 'desc'     => $g->excerpt,
                 'img'      => $g->cover_url ?: str_replace(' ', '%20', $guideFallbackImgs[$i % 3]),
-                'href'     => $g->has_body || ! $g->file_url ? $g->url : $g->file_url,
+                'href'     => $g->has_body || ! $g->file_url ? $g->url : $g->download_url,
                 'readUrl'  => $g->has_body ? $g->url : null,
-                'fileUrl'  => $g->file_url,
+                'fileUrl'  => $g->download_url,
+                'newTab'   => ! $g->asks_details, // otherwise it leads to the form on the guide's page
                 'slug'     => $g->slug,
             ]);
             $featuredGuide = $guideCards->first();
@@ -99,7 +100,7 @@
                     @endif
                     <div class="flex flex-wrap items-center gap-3 mt-auto">
                         @if ($featuredGuide['fileUrl'])
-                        <a href="{{ $featuredGuide['fileUrl'] }}" target="_blank" rel="noopener" download data-ga-cta="resource_pdf_{{ $featuredGuide['slug'] }}"
+                        <a href="{{ $featuredGuide['fileUrl'] }}" @if ($featuredGuide['newTab']) target="_blank" rel="noopener" download @endif data-ga-cta="resource_pdf_{{ $featuredGuide['slug'] }}"
                            class="inline-flex items-center gap-2 bg-navy hover:bg-navy/90 text-white font-body font-bold text-sm px-6 py-3.5 rounded-lg transition-colors w-fit">
                             Download PDF
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
@@ -130,7 +131,7 @@
                     @endif
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-auto">
                         @if ($g['fileUrl'])
-                        <a href="{{ $g['fileUrl'] }}" target="_blank" rel="noopener" download data-ga-cta="resource_pdf_{{ $g['slug'] }}"
+                        <a href="{{ $g['fileUrl'] }}" @if ($g['newTab']) target="_blank" rel="noopener" download @endif data-ga-cta="resource_pdf_{{ $g['slug'] }}"
                            class="inline-flex items-center gap-1.5 font-body font-bold text-[#148af4] text-sm hover:underline">
                             Download PDF
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
@@ -234,6 +235,7 @@
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance">
                 Latest articles
             </h2>
+            <x-topic-links :categories="\App\Models\PostCategory::inUse()" class="mt-6" />
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -629,6 +631,11 @@
 
     </div>
 </section>
+
+{{-- ═══════════════════════════════════════
+     5b. NEWSLETTER
+═══════════════════════════════════════ --}}
+@include('components.newsletter')
 
 {{-- ═══════════════════════════════════════
      6. SUPPORT STRIP

@@ -51,10 +51,24 @@ class HtmlSanitizer
             $out .= $doc->saveHTML($child);
         }
 
+        // Line breaks at the start or end of a paragraph: the editor adds one before a picture on every save.
+        $out = preg_replace(['#(?:<br>|\s|&nbsp;)+</p>#i', '#<p>(?:<br>|\s|&nbsp;)+#i'], ['</p>', '<p>'], $out);
         // Empty paragraphs left by the editor.
         $out = preg_replace('#<p>(\s|&nbsp;|<br>)*</p>#i', '', $out);
 
         return trim($out);
+    }
+
+    /** The saved body as the editor expects it, so the alt text of each picture shows as its caption. */
+    public static function forEditor(?string $html): string
+    {
+        return preg_replace_callback('/<img\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>/i', function ($m) {
+            $read = fn ($name) => preg_match('/\s'.$name.'=(["\'])(.*?)\1/is', $m[0], $v) ? html_entity_decode($v[2], ENT_QUOTES) : '';
+            $data = fn (array $a) => e(json_encode($a, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+
+            return '<figure data-trix-attachment="'.$data(['contentType' => 'image', 'url' => $read('src')])
+                .'" data-trix-attributes="'.$data(array_filter(['caption' => $read('alt'), 'presentation' => 'gallery'])).'">'.$m[0].'</figure>';
+        }, (string) $html);
     }
 
     private static function cleanChildren(DOMNode $parent, DOMDocument $doc): void
@@ -73,6 +87,18 @@ class HtmlSanitizer
             if (in_array($tag, self::DROP, true)) {
                 $parent->removeChild($node);
                 continue;
+            }
+
+            // The editor wraps a picture in <figure>: keep the picture, with its caption as the alt text.
+            if ($tag === 'figure' && ($img = $node->getElementsByTagName('img')->item(0))) {
+                $attributes = json_decode($node->getAttribute('data-trix-attributes'), true);
+                $caption = $attributes['caption'] ?? $node->getElementsByTagName('figcaption')->item(0)?->textContent;
+                if (trim((string) $caption) !== '') {
+                    $img->setAttribute('alt', trim((string) $caption));
+                }
+                $parent->replaceChild($img, $node);
+                $node = $img;
+                $tag = 'img';
             }
 
             if (isset(self::RENAME[$tag])) {
@@ -111,6 +137,7 @@ class HtmlSanitizer
                     $parent->removeChild($node);
                     continue;
                 }
+                $node->setAttribute('alt', $node->getAttribute('alt'));
                 $node->setAttribute('loading', 'lazy');
             }
 

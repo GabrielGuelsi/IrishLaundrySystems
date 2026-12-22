@@ -72,6 +72,9 @@
                     <dt class="col-sm-5 text-muted">Received</dt>
                     <dd class="col-sm-7">{{ $sub->created_at->format('d M Y H:i') }}</dd>
 
+                    <dt class="col-sm-5 text-muted">Marketing emails</dt>
+                    <dd class="col-sm-7">{{ $sub->marketing_consent ? 'Yes, agreed' : 'No' }}</dd>
+
                     @if ($sub->page_source)
                     <dt class="col-sm-5 text-muted">Page Source</dt>
                     <dd class="col-sm-7 text-break">{{ $sub->page_source }}</dd>

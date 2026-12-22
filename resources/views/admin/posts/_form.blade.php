@@ -2,11 +2,12 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/trix@2.1.15/dist/trix.css">
 <style>
-    trix-toolbar .trix-button-group--file-tools,
     trix-toolbar .trix-button--icon-code,
     trix-toolbar .trix-button--icon-strike { display: none; }
     trix-editor { min-height: 360px; background: #fff; }
     trix-editor h1 { font-size: 1.4rem; font-weight: 700; }
+    trix-editor .attachment__metadata-container { display: none; }
+    trix-editor .attachment img { max-width: 100%; height: auto; }
     .char-count { font-size: .75rem; }
 </style>
 
@@ -58,12 +59,13 @@
 
                 <div>
                     <label class="form-label fw-semibold small">Body</label>
-                    <input type="hidden" name="body" id="body-input" value="{{ old('body', $post->body) }}">
+                    <input type="hidden" name="body" id="body-input" value="{{ old('body') ?? \App\Support\HtmlSanitizer::forEditor($post->body) }}">
                     <trix-editor input="body-input" class="form-control @error('body') is-invalid @enderror"></trix-editor>
                     @error('body')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     <div class="form-text small">
                         Use the <strong>T</strong> button for section headings, plus bold, italic, links, quotes and lists.
-                        Images can't be dropped in here; use the cover image on the right.
+                        Add a picture with the paperclip button or drag it into the text (JPG, PNG or WebP, max 4 MB, about 1600 px wide is enough), then click the picture, click “Describe the picture” under it and type what it shows: search engines and screen readers use it.
+                        To link to another page of the site, use the link button with its address, for example <code>/equipment/tumble-dryers</code>.
                         Formatting pasted from Word or other sites is cleaned automatically when you save.
                         For a guide that is only a PDF, the body can stay empty.
                     </div>
@@ -100,6 +102,29 @@
             </div>
         </div>
 
+        <div class="card shadow-sm mb-4">
+            <div class="card-header fw-semibold">Call to action <span class="text-muted fw-normal small">(optional)</span></div>
+            <div class="card-body">
+                <p class="small text-muted">A highlighted box after the text, with a button. Leave it empty to show only the usual enquiry form at the end of the page.</p>
+                @foreach (['cta_heading' => ['Heading', 'e.g. Planning a new laundry room?', 255], 'cta_text' => ['Text', 'One sentence.', 500], 'cta_label' => ['Button text', 'e.g. Request an Assessment', 80], 'cta_url' => ['Button link', 'e.g. /request-assessment, https://… or #post-form for the form on the page', 500]] as $field => [$label, $hint, $max])
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small" for="{{ $field }}">{{ $label }}</label>
+                    <input type="text" id="{{ $field }}" name="{{ $field }}" value="{{ old($field, $post->$field) }}" maxlength="{{ $max }}" placeholder="{{ $hint }}" class="form-control @error($field) is-invalid @enderror">
+                    @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header fw-semibold">HubSpot form <span class="text-muted fw-normal small">(optional)</span></div>
+            <div class="card-body">
+                <textarea name="hubspot_form" rows="3" class="form-control font-monospace small @error('hubspot_form') is-invalid @enderror" placeholder="Paste the complete embed code from HubSpot (Share → Embed code)">{{ old('hubspot_form', $post->hubspot_form) }}</textarea>
+                @error('hubspot_form')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div class="form-text small">Shown on this page. When the guide asks for details before the download, this is the form visitors fill in. Only the form's identifiers are saved.</div>
+            </div>
+        </div>
+
     </div>
 
     {{-- Right column --}}
@@ -117,6 +142,18 @@
                     </select>
                     @error('type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     <div class="form-text small">Guides show in the “ILS Guides” block at the top of the Resources page; articles under “Latest articles”.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small" for="post_category_id">Category</label>
+                    <select name="post_category_id" id="post_category_id" class="form-select @error('post_category_id') is-invalid @enderror">
+                        <option value="">None</option>
+                        @foreach (\App\Models\PostCategory::orderBy('sort_order')->orderBy('name')->get() as $category)
+                        <option value="{{ $category->id }}" @selected((string) old('post_category_id', $post->post_category_id) === (string) $category->id)>{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('post_category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    <div class="form-text small"><a href="{{ route('admin.categories.index') }}" target="_blank">Manage categories</a></div>
                 </div>
 
                 <div class="form-check form-switch mb-3">
@@ -168,6 +205,12 @@
                        class="form-control @error('file') is-invalid @enderror">
                 @error('file')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 <div class="form-text small">PDF only, max 20 MB. Uploading a new file replaces the old one (same page, same button).</div>
+                <div class="form-check form-switch mt-3">
+                    <input type="hidden" name="is_gated" value="0">
+                    <input class="form-check-input" type="checkbox" name="is_gated" value="1" id="is_gated" @checked(old('is_gated', $post->is_gated ? '1' : '0') === '1')>
+                    <label class="form-check-label small fw-semibold" for="is_gated">Ask for details before the download</label>
+                </div>
+                <div class="form-text small">Visitors fill in a short form first. Each request records which guide was requested.</div>
             </div>
         </div>
 
@@ -227,11 +270,33 @@
 
 @push('scripts')
 <script>
-    // Trix: the heading button writes <h2> (the page already has the <h1> title); no file attachments.
+    // Trix: the heading button writes <h2> (the page already has the <h1> title). Pictures are uploaded
+    // as soon as they are added; other files are refused.
     document.addEventListener('trix-before-initialize', function () {
         Trix.config.blockAttributes.heading1.tagName = 'h2';
+        Trix.config.attachments.preview.caption = { name: false, size: false };
+        Trix.config.lang.captionPlaceholder = 'Describe the picture (alt text)…';
     });
-    document.addEventListener('trix-file-accept', function (e) { e.preventDefault(); });
+    document.addEventListener('trix-file-accept', function (e) {
+        var ok = /^image\/(jpeg|png|webp)$/.test(e.file.type) && e.file.size <= 4 * 1024 * 1024;
+        if (!ok) { e.preventDefault(); alert('Only JPG, PNG or WebP pictures up to 4 MB can be added to the text.'); }
+    });
+    var uploading = 0;
+    document.addEventListener('trix-attachment-add', function (e) {
+        var attachment = e.attachment;
+        if (!attachment.file) return;
+        var data = new FormData(), form = e.target.closest('form'), buttons = form.querySelectorAll('button[type=submit]');
+        data.append('image', attachment.file);
+        data.append('_token', form.querySelector('[name=_token]').value);
+        // The article can't be saved while a picture is still on its way.
+        uploading++;
+        buttons.forEach(function (b) { b.disabled = true; });
+        fetch(@json(route('admin.posts.images', [], false)), { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (r) { attachment.setAttributes({ url: r.url }); })
+            .catch(function () { attachment.remove(); alert('The picture could not be uploaded. Please try again.'); })
+            .finally(function () { uploading--; buttons.forEach(function (b) { b.disabled = uploading > 0; }); });
+    });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/trix@2.1.15/dist/trix.umd.min.js"></script>
 <script>

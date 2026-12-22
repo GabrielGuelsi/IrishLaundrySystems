@@ -1,6 +1,10 @@
 {{-- The two consent boxes of an <x-form>: privacy policy (required) and marketing (optional; :marketing="false" leaves it out). --}}
 @aware(['look' => 'soft', 'ids' => null])
-@props(['marketing' => true])
+@props([
+    'marketing' => true, 'marketingRequired' => false,
+    'privacyText' => 'I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry.',
+    'marketingText' => 'I would like to receive occasional updates from Irish Laundry Systems. Optional.',
+])
 @php
     // [privacy row, marketing row, checkbox, privacy text, marketing text, asterisk, link]
     [$row, $row2, $box, $text, $text2, $star, $link] = [
@@ -38,13 +42,13 @@
 <label class="{{ $row }}">
     <input type="checkbox" name="gdpr_consent" value="1" required @checked(old('gdpr_consent')) class="{{ $box }}">
     <span class="{{ $text }}">
-        I agree to the Privacy Policy and to Irish Laundry Systems using my details to respond to this enquiry. <span class="{{ $star }}">*</span>
+        {{ $privacyText }} <span class="{{ $star }}">*</span>
         <a href="{{ route('privacy') }}" class="{{ $link }}" target="_blank">Privacy Policy</a>.
     </span>
 </label>
 @if ($marketing)
 <label class="{{ $row2 }}">
-    <input type="checkbox" name="marketing_consent" value="1" @checked(old('marketing_consent')) class="{{ $box }}">
-    <span class="{{ $text2 }}">I would like to receive occasional updates from Irish Laundry Systems. Optional.</span>
+    <input type="checkbox" name="marketing_consent" value="1" @required($marketingRequired) @checked(old('marketing_consent')) class="{{ $box }}">
+    <span class="{{ $text2 }}">{{ $marketingText }}@if ($marketingRequired) <span class="{{ $star }}">*</span>@endif</span>
 </label>
 @endif

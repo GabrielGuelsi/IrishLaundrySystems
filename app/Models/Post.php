@@ -5,7 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Support\HubSpotForm;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 /**
@@ -33,14 +36,27 @@ class Post extends Model
         'is_published',
         'published_at',
         'sort_order',
+        'post_category_id',
+        'cta_heading',
+        'cta_text',
+        'cta_label',
+        'cta_url',
+        'is_gated',
+        'hubspot_form',
     ];
 
     protected $casts = [
         'is_published' => 'boolean',
         'published_at' => 'datetime',
         'sort_order'   => 'integer',
+        'is_gated'     => 'boolean',
         'related_equipment' => 'array',
     ];
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(PostCategory::class, 'post_category_id');
+    }
 
     /** Published and not scheduled for later. */
     public function scopePublished(Builder $query): Builder
@@ -108,6 +124,35 @@ class Post extends Model
     public function getFileUrlAttribute(): ?string
     {
         return self::publicUrl($this->file_path);
+    }
+
+    /** The visitor must fill in a form before getting the PDF. */
+    public function getAsksDetailsAttribute(): bool
+    {
+        return $this->is_gated && $this->file_path;
+    }
+
+    /** Where "Download PDF" leads: the file, or the form on the guide's page. */
+    public function getDownloadUrlAttribute(): ?string
+    {
+        return $this->asks_details ? $this->url.'#download' : $this->file_url;
+    }
+
+    /** Signed link to the PDF of a guide that asks for details, for people who filled in the form. */
+    public function signedDownloadUrl(int $days = 30): string
+    {
+        return url(URL::temporarySignedRoute('resources.download', now()->addDays($days), ['slug' => $this->slug], absolute: false));
+    }
+
+    /** The HubSpot form of this page; a guide that asks for details falls back to the one in Integrations. */
+    public function hubspotForm(): ?HubSpotForm
+    {
+        return HubSpotForm::parse($this->hubspot_form ?: ($this->asks_details ? Setting::value('hubspot_download_form') : null));
+    }
+
+    public function getHasCtaAttribute(): bool
+    {
+        return $this->cta_label && $this->cta_url;
     }
 
     public function getHasBodyAttribute(): bool

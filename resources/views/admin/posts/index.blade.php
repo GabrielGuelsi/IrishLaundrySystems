@@ -73,10 +73,12 @@
                         </td>
                         <td class="align-middle">
                             <span class="badge {{ $post->type === 'guide' ? 'text-bg-primary' : 'text-bg-secondary' }}">{{ \App\Models\Post::TYPES[$post->type] ?? $post->type }}</span>
+                            @if ($post->category)<div class="text-muted small">{{ $post->category->name }}</div>@endif
                         </td>
                         <td class="align-middle">
                             @if ($post->file_url)
                             <a href="{{ $post->file_url }}" target="_blank" class="small"><i class="bi bi-file-earmark-pdf text-danger"></i> View</a>
+                            @if ($post->asks_details)<div class="text-muted small">asks for details</div>@endif
                             @else
                             <span class="text-muted small">—</span>
                             @endif

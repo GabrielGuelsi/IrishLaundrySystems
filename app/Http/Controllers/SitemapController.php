@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Equipment;
 use App\Models\Post;
+use App\Models\PostCategory;
 use Illuminate\Http\Response;
 
 /**
@@ -45,6 +46,11 @@ class SitemapController extends Controller
                     'priority' => '0.5',
                 ];
             }
+        }
+
+        // Topic pages, once there is something in them.
+        foreach (PostCategory::inUse() as $category) {
+            $urls[] = ['loc' => $base.'/resources/topics/'.rawurlencode($category->slug), 'changefreq' => 'monthly', 'priority' => '0.4'];
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";

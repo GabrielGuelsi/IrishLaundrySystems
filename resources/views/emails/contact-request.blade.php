@@ -98,6 +98,8 @@
         </div>
         @endif
 
+        <div class="row"><span class="label">Marketing emails</span><span class="value">{{ ! empty($data['marketing_consent']) ? 'Yes, agreed' : 'No' }}</span></div>
+
         {{-- Quick reply CTA --}}
         <a href="mailto:{{ $data['email'] }}?subject=Re: Your ILS Enquiry" class="cta-link">Reply to {{ $data['name'] }}</a>
 
