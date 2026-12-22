@@ -124,9 +124,9 @@ class EnquiryFormsTest extends TestCase
     public function test_rvive_form_needs_only_name_email_and_message(): void
     {
         Mail::fake();
-        $this->get(self::RVIVE)->assertOk()->assertSee('content="noindex, nofollow"', false)
+        $this->get(self::RVIVE)->assertOk()->assertDontSee('noindex')
             ->assertSee('data-keep-source', false); // or the layout script changes the page_source the server looks for
-        $this->assertNotContains(self::RVIVE, $this->sitemapPaths());
+        $this->assertContains(self::RVIVE, $this->sitemapPaths());
 
         $data = ['name' => 'Test', 'company' => '', 'email' => 'visitor@example.com', 'message' => 'A question', 'gdpr_consent' => '1', 'page_source' => 'R+vive information'];
         $this->from(self::RVIVE)->post('/contact', ['message' => ''] + $data)->assertSessionHasErrors('message');

@@ -2,7 +2,6 @@
 
 {{-- R+vive | circular manufacturing. An editorial page about an Electrolux Professional initiative, built from the
      V4 brief (16 Dec 2026): no products, prices, stock, rental or service blocks.
-     Private until ILS approves the wording and figures: see 'noindex' for this page in config/seo.php.
      TODO: swap the washer, 7Rs and icon files (cropped from the V4 references) for the authorised originals. --}}
 
 @php

@@ -118,12 +118,11 @@ return [
             'crumb' => 'Compact Washers & Dryers',
             'sitemap' => ['monthly', '0.7'],
         ],
-        // Not approved by ILS yet. To publish it, replace 'noindex' with 'sitemap' => ['monthly', '0.6'].
         '/equipment/remanufactured-laundry-equipment' => [
             'title' => 'R+vive | Circular Manufacturing | Irish Laundry Systems',
             'description' => 'Discover Electrolux Professional R+vive and how industrial remanufacturing gives commercial washers a second life by recovering and reusing components.',
             'crumb' => 'R+vive',
-            'noindex' => true,
+            'sitemap' => ['monthly', '0.6'],
         ],
         '/equipment/semi-professional' => [
             'title' => 'Semi-Professional Laundry Equipment Ireland | myPRO XL',
