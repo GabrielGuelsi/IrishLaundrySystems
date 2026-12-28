@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # /index.php and /index.php/page → the clean address (THE_REQUEST: only what the visitor typed)
+    RewriteCond %{THE_REQUEST} ^(GET|HEAD)\ /index\.php[/?\ ]
+    RewriteRule ^index\.php(?:/(.*))?$ /$1 [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

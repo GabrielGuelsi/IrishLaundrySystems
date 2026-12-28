@@ -216,7 +216,7 @@
         <div class="mt-12 lg:mt-14 pt-8 border-t border-white/10 reveal">
             <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
                 @foreach([
-                    'Washers'          => 'washers',
+                    'Washers'          => 'commercial-washers',
                     'Dryers'           => 'tumble-dryers',
                     'Barrier Washers'  => 'barrier-washers',
                     'Ironers'          => 'ironers',

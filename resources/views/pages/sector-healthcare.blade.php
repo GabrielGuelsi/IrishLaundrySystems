@@ -333,7 +333,7 @@
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-6">
                 <span>The <span style="color:#148af4;">right equipment range</span> for healthcare laundry</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed xl:whitespace-nowrap">
+            <p class="font-body text-gray-500 text-base xl:text-[min(1.14vw,1rem)] leading-relaxed xl:whitespace-nowrap">
                 Explore the equipment categories recommended for different healthcare laundry requirements, from barrier separation to everyday washing, drying and finishing.
             </p>
         </div>

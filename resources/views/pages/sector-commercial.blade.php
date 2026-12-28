@@ -156,11 +156,11 @@
         </div>
 
         @include('components.financial-metrics', ['items' => [
-            ['icon'=>'132', 'prefix'=>'Around', 'stat'=>'90%',           'size'=>'text-4xl', 'label'=>'of lifetime costs', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[0.914] -translate-y-[1.5%]',  'body'=>'Energy, water and chemicals can account for around 90% of a commercial washing machine’s life-cycle cost.'],
-            ['icon'=>'6',   'prefix'=>'Up to', 'stat'=>'65%',           'size'=>'text-4xl', 'label'=>'Energy savings', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.181] -translate-y-[13.2%]',      'body'=>'Electrolux Professional Line 6000 Heat Pump Dryers can reduce energy use by up to 65% compared with a vented dryer.'],
-            ['icon'=>'dosing-control', 'prefix'=>'Over', 'stat'=>'30%',  'size'=>'text-4xl', 'label'=>'Detergent savings', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.051] -translate-y-[7.5%]',  'body'=>'Efficient Dosing can save over 30% on detergent costs by calculating the amount required for each load.'],
-            ['icon'=>'19',  'prefix'=>'Average', 'stat'=>'75%',           'size'=>'text-4xl', 'label'=>'Sick-day reduction', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.03]',  'body'=>'Research cited by Electrolux Professional links ergonomic interventions to an average 75% decrease in sick days.'],
-            ['icon'=>'166',  'prefix'=>'',     'stat'=>'Cost<br>control', 'size'=>'text-2xl', 'label'=>'planned service', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[0.95] -translate-y-[3.6%]',     'body'=>'Preventive Maintenance and aftercare make service costs easier to plan and manage over time.'],
+            ['icon'=>'132', 'prefix'=>'Around', 'stat'=>'90%',           'size'=>'text-4xl', 'label'=>'of lifetime costs', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[0.914] -translate-y-[1.5%]',  'body'=>'Energy, water and chemicals can account for around 90% of a commercial washing machine’s life-cycle cost.'],
+            ['icon'=>'6',   'prefix'=>'Up to', 'stat'=>'65%',           'size'=>'text-4xl', 'label'=>'Energy savings', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.181] -translate-y-[13.2%]',      'body'=>'Electrolux Professional Line 6000 Heat Pump Dryers can reduce energy use by up to 65% compared with a vented dryer.'],
+            ['icon'=>'dosing-control', 'prefix'=>'Over', 'stat'=>'30%',  'size'=>'text-4xl', 'label'=>'Detergent savings', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.051] -translate-y-[7.5%]',  'body'=>'Efficient Dosing can save over 30% on detergent costs by calculating the amount required for each load.'],
+            ['icon'=>'19',  'prefix'=>'Average', 'stat'=>'75%',           'size'=>'text-4xl', 'label'=>'Sick-day reduction', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.03]',  'body'=>'Research cited by Electrolux Professional links ergonomic interventions to an average 75% decrease in sick days.'],
+            ['icon'=>'166',  'prefix'=>'',     'stat'=>'Cost<br>control', 'size'=>'text-2xl', 'label'=>'planned service', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[0.95] -translate-y-[3.6%]',     'body'=>'Preventive Maintenance and aftercare make service costs easier to plan and manage over time.'],
         ]])
     </div>
 </section>

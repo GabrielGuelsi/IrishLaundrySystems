@@ -29,7 +29,8 @@
         @php
             $labelClasses = 'font-heading font-bold text-navy text-sm leading-snug';
             // labels up to 16 chars start where the prefix/stat text starts (indent = icon width + gap);
-            // longer ones right-align with the end of the stat row so they fit on one line
+            // longer ones right-align with the end of the stat row so they fit on one line.
+            // Below lg the cards are wide enough for every label to start under the stat.
             $isShort = strlen(strip_tags($it['label'])) <= 16;
             $labelIndent = 'pl-[4.25rem] xl:pl-[5.25rem]';
         @endphp
@@ -43,16 +44,16 @@
                     <div class="font-heading font-bold text-[#148af4] {{ $isWord ? $wordSize : ($numericSize ?? 'text-[1.8225rem] xl:text-[2.43rem]') }} leading-none tracking-tight">{!! $it['stat'] !!}</div>
                 </div>
             </div>
-            @php $drop = ($labelDrop ?? false) ? 'translate-y-2' : ''; @endphp
+            @php $drop = ($labelDrop ?? false) ? 'lg:translate-y-2' : ''; @endphp
             @if($isShort)
-            <h3 class="{{ $labelClasses }} -mt-1 {{ $labelIndent }} {{ $drop }} {{ $it['labelClass'] ?? '' }}">{{ $it['label'] }}</h3>
+            <h3 class="{{ $labelClasses }} lg:-mt-1 {{ $labelIndent }} {{ $drop }} {{ $it['labelClass'] ?? '' }}">{{ $it['label'] }}</h3>
             @else
-            <h3 class="{{ $labelClasses }} -mt-1 w-fit ml-auto {{ $drop }} {{ $it['labelClass'] ?? '' }}">{{ $it['label'] }}</h3>
+            <h3 class="{{ $labelClasses }} lg:-mt-1 pl-[4.25rem] lg:pl-0 lg:w-fit lg:ml-auto {{ $drop }} {{ $it['labelClass'] ?? '' }}">{{ $it['label'] }}</h3>
             @endif
         </div>
 
         @if(!empty($it['body']))
-        <p class="font-body text-gray-500 text-sm leading-relaxed mt-1.5">{{ $it['body'] }}</p>
+        <p class="font-body text-gray-500 text-sm leading-relaxed mt-3 lg:mt-1.5">{{ $it['body'] }}</p>
         @endif
     </div>
     @endforeach
