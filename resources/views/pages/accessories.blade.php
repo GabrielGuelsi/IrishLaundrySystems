@@ -434,7 +434,7 @@
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-5">
                 Certified detergents for <span style="color:#148af4;">quality wash results</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed mb-6 xl:whitespace-nowrap">
+            <p class="font-body text-gray-500 text-base xl:text-[min(1.14vw,1rem)] leading-relaxed mb-6 xl:whitespace-nowrap">
                 Electrolux Professional Line 6000 eco-range detergents are developed for high-quality, safe and effective washing while helping reduce environmental impact.
             </p>
         </div>

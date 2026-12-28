@@ -126,11 +126,11 @@
         </div>
 
         @include('components.financial-metrics', ['items' => [
-            ['icon'=>'202',  'prefix'=>'',      'stat'=>'55<br>Minutes',        'size'=>'text-2xl', 'label'=>'Faster Process', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.213] translate-y-[3%]', 'body'=>'For many garments, the complete lagoon® process can take 55 minutes.'],
-            ['icon'=>'221',  'prefix'=>'Up to', 'stat'=>'75%<br>Loading',       'size'=>'text-2xl', 'label'=>'More Capacity', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.067] translate-y-[0.4%]', 'body'=>'Higher loading factors make better use of available drum space.'],
-            ['icon'=>'162', 'prefix'=>'Up to',  'stat'=>'50%<br>Increase',      'size'=>'text-2xl', 'label'=>'Production Increase', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[0.928]', 'body'=>'Correct drum loading can increase production by up to 50% per load.'],
-            ['icon'=>'37',   'prefix'=>'',      'stat'=>'Lower<br>Consumption', 'size'=>'text-2xl', 'label'=>'Resource Control', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[1.067] -translate-y-[1.1%]', 'body'=>'Control water, energy and detergent use across daily wet cleaning.'],
-            ['icon'=>'23',  'prefix'=>'',       'stat'=>'70–400<br>Items',      'size'=>'text-2xl', 'label'=>'Daily Capacity', 'labelClass'=>'translate-y-2', 'iconClass'=>'scale-[0.785] translate-y-[1.4%]', 'statClass'=>'translate-x-3', 'body'=>'Selected system combinations support 70–400 items per average 8-hour working day.'],
+            ['icon'=>'202',  'prefix'=>'',      'stat'=>'55<br>Minutes',        'size'=>'text-2xl', 'label'=>'Faster Process', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.213] translate-y-[3%]', 'body'=>'For many garments, the complete lagoon® process can take 55 minutes.'],
+            ['icon'=>'221',  'prefix'=>'Up to', 'stat'=>'75%<br>Loading',       'size'=>'text-2xl', 'label'=>'More Capacity', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.067] translate-y-[0.4%]', 'body'=>'Higher loading factors make better use of available drum space.'],
+            ['icon'=>'162', 'prefix'=>'Up to',  'stat'=>'50%<br>Increase',      'size'=>'text-2xl', 'label'=>'Production Increase', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[0.928]', 'body'=>'Correct drum loading can increase production by up to 50% per load.'],
+            ['icon'=>'37',   'prefix'=>'',      'stat'=>'Lower<br>Consumption', 'size'=>'text-2xl', 'label'=>'Resource Control', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[1.067] -translate-y-[1.1%]', 'body'=>'Control water, energy and detergent use across daily wet cleaning.'],
+            ['icon'=>'23',  'prefix'=>'',       'stat'=>'70–400<br>Items',      'size'=>'text-2xl', 'label'=>'Daily Capacity', 'labelClass'=>'lg:translate-y-2', 'iconClass'=>'scale-[0.785] translate-y-[1.4%]', 'statClass'=>'lg:translate-x-3', 'body'=>'Selected system combinations support 70–400 items per average 8-hour working day.'],
         ]])
     </div>
 </section>
@@ -144,7 +144,7 @@
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Technology for <span style="color:#148af4;">controlled delicate textile care</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed xl:whitespace-nowrap">
+            <p class="font-body text-gray-500 text-base xl:text-[min(1.14vw,1rem)] leading-relaxed xl:whitespace-nowrap">
                 lagoon® Advanced Care combines reduced mechanical action, dedicated programmes and precise detergent dosing for wool, silk and other delicate textiles.
             </p>
         </div>
@@ -761,7 +761,7 @@
             <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-3">
                 Wet cleaning support from <span style="color:#148af4;">installation to aftercare</span>
             </h2>
-            <p class="font-body text-gray-500 text-base leading-relaxed xl:whitespace-nowrap">
+            <p class="font-body text-gray-500 text-base xl:text-[min(1.14vw,1rem)] leading-relaxed xl:whitespace-nowrap">
                 Irish Laundry Systems supports wet cleaning equipment after installation, with repairs, Preventive Maintenance, rental where suitable and long-term aftercare.
             </p>
         </div>
