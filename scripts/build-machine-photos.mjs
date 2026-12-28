@@ -27,6 +27,7 @@ for (const f of fs.readdirSync(path.join(PUBLIC, 'images/pages/finishing-equipme
 // ...and the machines in the other side-by-side rows.
 for (const ref of [
     'accessories/dispenseringreycabinet.webp',
+    'accessories/line6000-detergents.webp',
     'barrier-washers/line6000-barrier-washer.webp',
     'commercial-washers/WH6-27.webp',
     'commercial-washers/WS6 — Line 6000 High-Spin Washer.jpg',
@@ -54,7 +55,9 @@ for (const ref of [
     'semi-professional/my pro zip.webp',
     'semi-professional/myPRO-8K-washer.webp',
     'semi-professional/myPROXL 12kg.webp',
+    'semi-professional/mypro-dryer-td2-8.webp',
     'semi-professional/mypro-hp-front.webp',
+    'semi-professional/myprozip-washer-dryer.webp',
     'wet-cleaning/WH6-27LAC.webp',
     'wet-cleaning/lagoon-advanced-care.webp',
 ]) refs.add('/images/pages/' + ref);
