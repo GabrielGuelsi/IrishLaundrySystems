@@ -27,10 +27,11 @@ return [
     'categories' => [
 
         // Generation 7000 — The Compact Power (wp7-6, wp7-7, wp7-8, td7-7, td7-8).
-        // No local document files yet, so every type shows "available on request".
-        // TODO: The_Compact_Power.pdf from ILS — once it is in public/pdfs/, add:
-        //   'compact-washers-dryers' => ['Brochures' => [['label' => 'The Compact Power — Generation 7000 Brochure', 'url' => '/pdfs/The_Compact_Power.pdf']]],
-        // TODO: per-model data sheets / installation manuals from ILS go under 'products' => ['wp7-6' => ['Data Sheet' => [...]], ...].
+        'compact-washers-dryers' => [
+            'Brochures' => [
+                ['label' => 'The Compact Power — Generation 7000 Leaflet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CLFL/EPR_Gen7000_The%20Compact%20Power_Segments%20Leaflet%20Overview_20260715_EN.pdf'],
+            ],
+        ],
 
         // Range-wide washer brochures — shown on every commercial washer that
         // doesn't define its own Brochures (wn6, wh6-cv, wh6-lac, wh6-lag, …).
@@ -642,14 +643,19 @@ return [
         'w4-series' => [
             'CAD Drawings' => [
                 ['label' => 'W4400H — CAD Drawing (DWG)', 'url' => '/pdfs/W4400H.dwg'],
+                ['label' => 'W4600H — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/W4600H.dwg'],
                 ['label' => 'W4850H — CAD Drawing (DWG)', 'url' => '/pdfs/950841_W4850H.dwg'],
+                ['label' => 'W41100H — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/W41100H.dwg'],
             ],
             'Data Sheet' => [
-                ['label' => 'W4-Series — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_W4400H_438919565_EN.pdf?version=1781186796'],
+                ['label' => 'W4400H — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_W4400H_438919565_EN.pdf?version=1781186796'],
+                ['label' => 'W4600H — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_W4600H_438919566_EN.pdf'],
+                ['label' => 'W4850H — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_W4850H_438919567_EN.pdf'],
+                ['label' => 'W41100H — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_W41100H_438919568_EN.pdf'],
             ],
             'User Manuals' => [
                 ['label' => 'W4-Series — Operating Manual (W4400H · W4600H · W4850H · W41100H)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_438921321EN_W4400H_W4600H_W4850H_W41100H_EN.pdf?version=1781186796'],
-                // Installation manual: the URL supplied was identical to the operating manual above (likely a paste error) — add the correct IN_ link here when available.
+                ['label' => 'W4-Series — Installation Manual (W4400H · W4600H · W4850H · W41100H)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_W4400H-W41100H_438921181_EN.pdf'],
             ],
         ],
 
@@ -1051,12 +1057,279 @@ return [
             ],
         ],
 
+        // ── Compact washers & dryers — Generation 7000 ──
+
+        'wp7-6' => [
+            'CAD Drawings' => [
+                ['label' => 'WP7-6 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LYZ8M_WP7-6.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'WP7-6 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_WP7-6_438946010_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'The Compact Power Washer — Wall Instructions, Care', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_CARE_20260625.pdf'],
+                ['label' => 'The Compact Power Washer — Wall Instructions, Facility Management', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_FM_20260625.pdf'],
+            ],
+            'BIM/Revit' => [
+                ['label' => 'WP7-6 — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LYZ8M_WP7-6_E.rfa'],
+            ],
+            'User Manuals' => [
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438942020_EN.pdf'],
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438941020_EN.pdf'],
+            ],
+        ],
+
+        'wp7-7' => [
+            'CAD Drawings' => [
+                ['label' => 'WP7-7 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LYZ8P_WP7-7.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'WP7-7 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_WP7-7_438946020_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'The Compact Power Washer — Wall Instructions, Care', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_CARE_20260625.pdf'],
+                ['label' => 'The Compact Power Washer — Wall Instructions, Facility Management', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_FM_20260625.pdf'],
+            ],
+            'BIM/Revit' => [
+                ['label' => 'WP7-7 — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LYZ8P_WP7-7_E.rfa'],
+            ],
+            'User Manuals' => [
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438942020_EN.pdf'],
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438941020_EN.pdf'],
+            ],
+        ],
+
+        'wp7-8' => [
+            'CAD Drawings' => [
+                ['label' => 'WP7-8 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LYZ8R_WP7-8.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'WP7-8 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_WP7-8_438946030_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'The Compact Power Washer — Wall Instructions, Care', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_CARE_20260625.pdf'],
+                ['label' => 'The Compact Power Washer — Wall Instructions, Facility Management', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20WASHER_FM_20260625.pdf'],
+            ],
+            'BIM/Revit' => [
+                ['label' => 'WP7-8 — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LYZ8R_WP7-8_E.rfa'],
+            ],
+            'User Manuals' => [
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438942020_EN.pdf'],
+                ['label' => 'WP7-6 / WP7-7 / WP7-8 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_WP7-6_WP7-6LAC_WP7-7_WP7-8_WP7-8LAC_438941020_EN.pdf'],
+            ],
+        ],
+
+        'td7-7' => [
+            'CAD Drawings' => [
+                ['label' => 'TD7-7 Exhaust — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LZWSZ_TD7-7_Exhaust.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'TD7-7 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD7-7_438946040_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'The Compact Power Dryer — Wall Instructions, Multi-housing', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20DRYER_Multihousing_20260625.pdf'],
+            ],
+            'BIM/Revit' => [
+                ['label' => 'TD7-7 Exhaust — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LZWSZ_TD7-7_E.rfa'],
+                ['label' => 'TD7-7 Condense — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LZWSZ_TD7-7_C.rfa'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TD7-7 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TD7-7,%20TD7-6LAC_438942000_EN.pdf'],
+                ['label' => 'TD7-7 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TD7-7,%20TD7-6LAC_438941000_EN.pdf'],
+            ],
+        ],
+
+        'td7-8' => [
+            'CAD Drawings' => [
+                ['label' => 'TD7-8 Heat Pump — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LU3V1_TD7-8_HP.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'TD7-8 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD7-8_438946050_EN.pdf'],
+                ['label' => 'TD7-8 Heat Pump — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD7-8%20with%20heat%20pump_438946060_%20EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'The Compact Power Dryer — Wall Instructions, Multi-housing', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_Gen7000_The%20Compact%20Power%20DRYER_Multihousing_20260625.pdf'],
+            ],
+            'BIM/Revit' => [
+                ['label' => 'TD7-8 Electric — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LU3V1_TD7-8_E.rfa'],
+                ['label' => 'TD7-8 Gas — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LU3V1_TD7-8_G.rfa'],
+                ['label' => 'TD7-8 Heat Pump — Revit Family (RFA)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/REV/QF_ELECTROLUXPROFESSIONAL_1LU3V1_TD7-8_H.rfa'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TD7-8 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TD7-8_TD7-8LAC_438942150_EN.pdf'],
+                ['label' => 'TD7-8 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TD7-8_TD7-8LAC_438941180_EN.pdf'],
+            ],
+        ],
+
+        // ── Finishing — Shirt Finisher (Electrolux publishes no files for FSF2) ──
+
+        'shirt-finisher' => [
+            'Data Sheet' => [
+                ['label' => 'FSF3 — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PS_438919596EN_FSF3_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'FSF3 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_FSF3_EN_DE_FR_ES_IT.pdf'],
+                ['label' => 'FSF3 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_FSF3_EN_DE_FR_ES_IT.pdf'],
+            ],
+        ],
+
         // ── Accessories — detergents & consumables ──
 
         'detergents-consumables' => [
             'Brochures' => [
                 ['label' => 'Line 6000 Detergents (Ecolabel) — Leaflet', 'url' => 'https://www.electroluxprofessional.com/gb/wp-content/uploads/2021/11/EPR-Detergents-Ecolabel-Leaflet-GB-Web.pdf'],
                 ['label' => 'lagoon Detergents — Leaflet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CLFL/EPR_lagoon%20detergents%20leaflet_17022025_EN.pdf'],
+            ],
+        ],
+
+        // ── Pages that only had the range brochure: official documents from each model's page ──
+
+        'line-6000-flatwork' => [
+            'Brochures' => [
+                ['label' => 'Chest Ironers — Leaflet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CLFL/EPR-leaflet-Chest%20Ironers-20210722-EN-LR.pdf'],
+            ],
+            'CAD Drawings' => [
+                ['label' => 'IB5725 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LM006_IB5725_G.dwg'],
+                ['label' => 'IB5730 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSMYZ_IB5730_G.dwg'],
+                ['label' => 'IB5733 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSMYY_IB5733_G.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'IB5725 / IB5730 / IB5733 (+ -F) — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PS_438919597EN_IB5725-F_%20IB5730-F_IB5733-F_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'IB5 700 — Operating Handbook', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_IB5-700__EN.pdf'],
+                ['label' => 'IB5 700 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_IB5-700_EN.pdf'],
+            ],
+        ],
+
+        'bed-230mm' => [
+            'CAD Drawings' => [
+                ['label' => 'IB62310 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LT69J_IB62310.dwg'],
+                ['label' => 'IB62314 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LT69K_IB62314.dwg'],
+                ['label' => 'IB62316 — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LT69L_IB62316.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'IB62310 / IB62314 / IB62316 — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_IB62310_IB62314_IB62316_438918187_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'IB62310 / IB62314 / IB62316 — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_01405028_IB62310-IB62314-IB62316%20GB.pdf'],
+                ['label' => 'IB62310 / IB62314 / IB62316 — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_01405027_IB62310-IB62314-IB62316%20GB.pdf'],
+            ],
+        ],
+
+        'workwear-drying-cabinet' => [
+            'Data Sheet' => [
+                ['label' => 'DC6-15WW — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_DC6-15WW_438900495_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'DC6-15WW — Wall Instructions', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR%20instructions%20DC6-15WW%2050x70%20ENG%20-%20LR.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'DC6-15WW — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_DC6-15WW_427001409_EN.pdf'],
+                ['label' => 'DC6-15WW — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_DC6-15WW_427001408_EN.pdf'],
+            ],
+        ],
+
+        'stacked-dryers' => [
+            'CAD Drawings' => [
+                ['label' => 'TD6-17S — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSNSV_TD6-17S.dwg'],
+                ['label' => 'TD6-24S — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSNSW_TD6-24S.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'TD6-17S — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD6-17S_438908652_EN.pdf'],
+                ['label' => 'TD6-24S — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD6-24S_438908653_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TD6-17S — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TD6-17S_438917966_EN.pdf'],
+                ['label' => 'TD6-17S — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TD6-17S_438917586_EN.pdf'],
+                ['label' => 'TD6-24S — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TD6-24S_438917970_EN.pdf'],
+                ['label' => 'TD6-24S — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TD6-24S_438917590_EN.pdf'],
+            ],
+        ],
+
+        't-series' => [
+            'CAD Drawings' => [
+                ['label' => 'T4900CR — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/T4900CR.dwg'],
+                ['label' => 'T41200CR — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/T41200CR.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'T4900CR / T41200CR — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_438903461_T4900CR-T41200CR_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'T4900CR / T41200CR — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_438921421_T4900CR_T41200CR_EN_NY.pdf'],
+                ['label' => 'T4900CR / T41200CR — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_T4900CR%2C%20T41200CR_438921081_EN.pdf'],
+            ],
+        ],
+
+        'we1100p' => [
+            'CAD Drawings' => [
+                ['label' => 'WE1100P — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/WE1100P.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'myPRO XL Washer WE1100P — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_myPROXL_Washer_WE1100P_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'myPRO XL Washers — Wall Instructions', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR-instruction%20MYPRO%20XL%20washer-50x70_2023_LR.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'WE1100P — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_0020506871D_WE1100P_EN_English.pdf'],
+                ['label' => 'WE1100P — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_0020508979_WE1100P_50Hz_EN_English.pdf'],
+            ],
+        ],
+
+        'we2-9ps' => [
+            'CAD Drawings' => [
+                ['label' => 'WE2-9PS — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LZZFL_WE2-9PS.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'WE2-9PS — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_WE2-9PS_438946003_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'myPRO Go Washers — Wall Instructions', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR_myPRO%20Go%20Washers_WALL%20INSTRUCTIONS_500X700_26092026_EN.pdf'],
+            ],
+        ],
+
+        'td2-8ps' => [
+            'CAD Drawings' => [
+                ['label' => 'TD2-8PS — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LZZFP_TD2-8PS.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'TD2-8PS — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_TD2-8PS_438946005_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TD2-8PS — Operating Manual (PNC 916900931)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TD2-8PS_136233210_PNC916900931_EN.pdf'],
+            ],
+        ],
+
+        'te1220e' => [
+            'CAD Drawings' => [
+                ['label' => 'TE1220E — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSNA3_TE1220E.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'myPRO XL Dryer TE1220E — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_myPROXL_Dryer_TE1220E_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'myPRO XL Dryers — Wall Instructions', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR-instruction%20MYPRO%20XL%20dryer-50x70_2023_LR.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TE1220E / TE1220G — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_0180500988B_TE1220E_TE1220G_EN_English.pdf'],
+                ['label' => 'TE1220E / TE1220G — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TE1220E_988690051_TE1220G_988690052_50Hz_EN_English.pdf'],
+            ],
+        ],
+
+        'te1220g' => [
+            'CAD Drawings' => [
+                ['label' => 'TE1220G — CAD Drawing (DWG)', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/CAD/1LSNA4_TE1220G.dwg'],
+            ],
+            'Data Sheet' => [
+                ['label' => 'myPRO XL Dryer TE1220G — Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_myPROXL_Dryer_TE1220G_EN.pdf'],
+            ],
+            'Wall Instructions' => [
+                ['label' => 'myPRO XL Dryers — Wall Instructions', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/WI/EPR-instruction%20MYPRO%20XL%20dryer-50x70_2023_LR.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'TE1220E / TE1220G — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_0180500988B_TE1220E_TE1220G_EN_English.pdf'],
+                ['label' => 'TE1220E / TE1220G — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_TE1220E_988690051_TE1220G_988690052_50Hz_EN_English.pdf'],
             ],
         ],
 
