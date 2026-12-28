@@ -309,6 +309,14 @@ return [
             'title' => 'DC7-4HPh Drying Cabinet | Electrolux Professional | ILS',
             'description' => 'Explore the Electrolux Professional DC7-4HPh drying cabinet. Review technical information and request advice or a quotation from Irish Laundry Systems.',
         ],
+        '/equipment/drying-cabinets/dc7-8hp' => [
+            'title' => 'DC7-8HP Drying Cabinet | Electrolux Professional | ILS',
+            'description' => 'Explore the Electrolux Professional DC7-8HP drying cabinet. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
+        '/equipment/drying-cabinets/dc7-10hp' => [
+            'title' => 'DC7-10HP Drying Cabinet | Electrolux Professional | ILS',
+            'description' => 'Explore the Electrolux Professional DC7-10HP drying cabinet. Review technical information and request advice or a quotation from Irish Laundry Systems.',
+        ],
         '/equipment/drying-cabinets/1lzs03' => [
             'title' => '1LZS03 Drying Cabinet | Electrolux Professional | ILS',
             'description' => 'Explore the Electrolux Professional 1LZS03 drying cabinet. Review technical information and request advice or a quotation from Irish Laundry Systems.',
