@@ -877,6 +877,26 @@ return [
             ],
         ],
 
+        'dc7-8hp' => [
+            'Data Sheet' => [
+                ['label' => 'DC7-8HP — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_DC7-8HP_m_438900499A_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'DC7-8HP — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_DC7-8HP_m_427001514_EN.pdf'],
+                ['label' => 'DC7-8HP — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_DC7-8HP_m_438941220_EN.pdf'],
+            ],
+        ],
+
+        'dc7-10hp' => [
+            'Data Sheet' => [
+                ['label' => 'DC7-10HP — Product Data Sheet', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PDS_DC7-10HP_438900489A_EN.pdf'],
+            ],
+            'User Manuals' => [
+                ['label' => 'DC7-10HP — Operating Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_DC7-10HP_427001231A_EN.pdf'],
+                ['label' => 'DC7-10HP — Installation Manual', 'url' => 'https://tools.electroluxprofessional.com/Mirror/Doc/ELS/IN/IN_DC7-10HP_438941210_EN.pdf'],
+            ],
+        ],
+
         // ── Barrier washers — Line 6000 (WB6 series) ──
 
         'wb6-13' => [
