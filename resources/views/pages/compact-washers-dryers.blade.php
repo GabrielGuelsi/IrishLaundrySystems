@@ -116,35 +116,27 @@
 
             </div>
         </div>
+    </div>
+</section>
 
-        {{-- Financial Performance — five cards (manufacturer-reported figures) --}}
-        <h3 class="font-heading font-bold text-navy text-xl lg:text-2xl leading-snug mt-16 lg:mt-20 mb-6 reveal">
-            Financial Performance — <span style="color:#148af4;">savings across washing and drying</span>
-        </h3>
+{{-- 4b. FINANCIAL PERFORMANCE — five cards (manufacturer-reported figures) --}}
+<section class="py-20 lg:py-28 bg-white border-t border-gray-100">
+    <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-20">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 reveal">
-            @foreach([
-                ['scope' => 'Washer',          'qual' => 'Up to',          'stat' => '10 litres',      'title' => 'Water Savings',             'body' => 'Less water per wash through optimised wash design.',     'note' => 'Compared with Line 6000.', 'd' => 'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z M8 15a4 4 0 0 0 4 4'],
-                ['scope' => 'Washer → Dryer',  'qual' => 'Up to',          'stat' => '15%',            'title' => 'Lower Drying Energy',       'body' => 'Better extraction can reduce energy needed in drying.',  'note' => 'Compared with Line 6000.', 'd' => 'm13 2-9 12h7l-1 8 10-12h-7l1-8Z'],
-                ['scope' => 'Dryer',           'qual' => 'Up to',          'stat' => '65%',            'title' => 'Heat Pump Energy Savings',  'body' => 'Lower drying energy use with a heat pump dryer.',        'note' => 'Compared with vented dryers.', 'd' => 'M12 3v18M4 8l16 8M4 16l16-8M9 5l3 3 3-3M9 19l3-3 3 3'],
-                ['scope' => 'Dryer',           'qual' => 'Up to',          'stat' => '8%',             'title' => 'Additional Energy Savings', 'body' => 'Load Intelligence and EcoProgram optimise drying.',      'note' => 'Heat pump dryer, with Load Intelligence and EcoProgram.', 'd' => 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z m0 3 0 5 4 2M4 4l3 1M20 20l-3-1'],
-                ['scope' => 'Range',           'qual' => 'Engineered for', 'stat' => '40,000 cycles',  'title' => 'Long-Term Investment',      'body' => 'Professional design built for frequent use.',            'note' => 'Design target, not a lifetime or warranty guarantee.', 'd' => 'M20 11a8 8 0 1 1-3-6M20 3v6h-6 m-5 3 2 2 4-5'],
-            ] as $m)
-            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col {{ $loop->last ? 'sm:col-span-2 lg:col-span-1' : '' }}">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="flex items-center justify-center w-11 h-11 rounded-xl bg-[#148af4]/10 flex-shrink-0">
-                        <svg class="w-6 h-6 text-[#148af4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $m['d'] }}"/></svg>
-                    </span>
-                    <span class="font-body font-bold text-[10px] uppercase tracking-[0.12em] text-navy/60">{{ $m['scope'] }}</span>
-                </div>
-                <span class="font-body font-bold text-navy text-sm leading-none mb-1">{{ $m['qual'] }}</span>
-                <div class="font-heading font-bold text-[#148af4] {{ strlen($m['stat']) > 9 ? 'text-[1.6rem] xl:text-[1.4rem] 2xl:text-[1.8rem]' : 'text-[1.8225rem] xl:text-[2.1rem]' }} leading-none tracking-tight whitespace-nowrap mb-3">{{ $m['stat'] }}</div>
-                <h4 class="font-heading font-bold text-navy text-base leading-snug mb-1.5">{{ $m['title'] }}</h4>
-                <p class="font-body text-gray-500 text-sm leading-relaxed">{{ $m['body'] }}</p>
-                <p class="font-body text-gray-400 text-xs leading-snug mt-auto pt-3">{{ $m['note'] }}</p>
-            </div>
-            @endforeach
+        <div class="mb-10 reveal">
+            <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Financial Performance</p>
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance">
+                Savings across <span style="color:#148af4;">washing and drying</span>
+            </h2>
         </div>
+
+        @include('components.financial-metrics', ['labelDrop' => true, 'tightLeft' => true, 'items' => [
+            ['icon'=>'7',   'prefix'=>'Up to',          'stat'=>'10<br>litres',     'size'=>'text-2xl', 'label'=>'Water Savings', 'labelClass'=>'whitespace-nowrap', 'iconClass'=>'scale-[1.181] -translate-y-[13.2%]', 'body'=>'Less water per wash through optimised wash design. Compared with Line 6000.'],
+            ['icon'=>'181', 'prefix'=>'Up to',          'stat'=>'15%',              'size'=>'text-4xl', 'label'=>'Lower Drying Energy', 'labelClass'=>'whitespace-nowrap', 'body'=>'Better extraction can reduce energy needed in drying. Compared with Line 6000.'],
+            ['icon'=>'6',   'prefix'=>'Up to',          'stat'=>'65%',              'size'=>'text-4xl', 'label'=>'Heat Pump Energy Savings', 'labelClass'=>'whitespace-nowrap', 'iconClass'=>'scale-[1.181] -translate-y-[13.2%]', 'body'=>'Lower drying energy use with a heat pump dryer. Compared with vented dryers.'],
+            ['icon'=>'217', 'prefix'=>'Up to',          'stat'=>'8%',               'size'=>'text-4xl', 'label'=>'Additional Energy Savings', 'labelClass'=>'whitespace-nowrap', 'iconClass'=>'scale-[0.988] translate-y-[0.4%]',   'body'=>'Load Intelligence and EcoProgram optimise drying. Heat pump dryer, with Load Intelligence and EcoProgram.'],
+            ['icon'=>'300', 'prefix'=>'', 'stat'=>'<span class="block font-body text-navy text-sm xl:text-[11px] 2xl:text-sm leading-none tracking-normal mb-0.5">Engineered for</span><span class="2xl:text-[28px]">40,000<br>cycles</span>', 'size'=>'text-2xl', 'label'=>'Long-Term Investment', 'labelClass'=>'whitespace-nowrap', 'body'=>'Professional design built for frequent use. Design target, not a lifetime or warranty guarantee.'],
+        ]])
 
         <p class="font-body text-gray-400 text-xs leading-relaxed mt-6 max-w-5xl">
             Manufacturer-reported figures, not guaranteed site savings. The comparisons use different baselines and must not be added together. Actual results vary by load, programme and configuration. 40,000 cycles is a design-life claim, not a warranty.
@@ -215,8 +207,8 @@
 
         <div class="mb-10 reveal">
             <p class="font-body font-bold text-[#148af4] text-xs uppercase tracking-[0.22em] mb-3">Dosing &amp; Laundry Control</p>
-            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.1vw] 2xl:text-5xl leading-tight text-balance mb-3">
-                Control detergent use and spend <span style="color:#148af4;">with automatic dosing</span>
+            <h2 class="font-heading font-bold text-navy text-2xl sm:text-4xl lg:text-5xl xl:text-[3.1vw] 2xl:text-5xl leading-tight text-balance mb-3 min-[1410px]:whitespace-nowrap">
+                Control detergent use and spend with <span style="color:#148af4;">automatic dosing</span>
             </h2>
             <p class="font-body text-gray-500 text-base leading-relaxed">
                 Match the dosing arrangement to the washer and its daily loads, with integrated UniVibe dosing control.
@@ -224,107 +216,33 @@
         </div>
 
         @php
+        $dosingNote = ' Compatible washer configuration and dosing equipment required.';
         $dosingProducts = [
             [
                 'name'  => 'DoSave',
-                'tag'   => 'DoSave · UniVibe',
                 'label' => 'Programmable dosing support',
-                'body'  => 'Peristaltic pump technology for controlled detergent delivery, with compatible UniVibe washer configuration.',
+                'body'  => 'Peristaltic pump technology for controlled detergent delivery, with compatible UniVibe washer configuration.'.$dosingNote,
                 'img'   => '/images/shared/DOSAVEEQUIP.webp',
-                'alt'   => 'Manufacturer dosing cabinet illustration; not a specific pump model',
                 'scene' => '/images/pages/accessories/DOSAVE.jpg',
             ],
             [
                 'name'  => 'JetSave',
-                'tag'   => 'JetSave · UniVibe',
                 'label' => 'Lower-maintenance dosing control',
-                'body'  => 'Water-powered pump technology, without squeeze tubes to replace.',
+                'body'  => 'Water-powered pump technology, without squeeze tubes to replace.'.$dosingNote,
                 'img'   => '/images/shared/JetsaveEQUIP.webp',
-                'alt'   => 'Manufacturer dosing cabinet illustration; not a specific pump model',
                 'scene' => '/images/pages/accessories/JETSAVE.webp',
             ],
             [
                 'name'  => 'Intelligent Dosing',
-                'tag'   => 'Intelligent Dosing · UniVibe',
                 'label' => 'Detergent matched to the load',
-                'body'  => 'Optional load-based dosing control through UniVibe with compatible dosing equipment.',
-                'img'   => $img.'univibe-control.webp',
-                'alt'   => 'UniVibe control',
+                'body'  => 'Optional load-based dosing control through UniVibe with compatible dosing equipment.'.$dosingNote,
+                'img'   => '/images/shared/efficientDosing_equip.webp',
                 'scene' => $img.'univibe-operator.webp',
             ],
         ];
         @endphp
 
-        <div
-            x-data="{
-                active: 0,
-                count: {{ count($dosingProducts) }},
-                timer: null,
-                next()  { this.active = (this.active + 1) % this.count; this.restart(); },
-                prev()  { this.active = (this.active - 1 + this.count) % this.count; this.restart(); },
-                go(i)   { this.active = i; this.restart(); },
-                restart() { clearInterval(this.timer); this.timer = setInterval(() => this.next(), 5000); },
-            }"
-            x-init="timer = setInterval(() => next(), 5000)"
-            class="relative reveal"
-        >
-            <div class="grid [&>*]:[grid-area:1/1]">
-                @foreach($dosingProducts as $i => $p)
-                <div class="transition-opacity duration-500"
-                     :class="active === {{ $i }} ? 'opacity-100' : 'opacity-0 pointer-events-none'">
-                    <div class="grid grid-cols-1 lg:grid-cols-12" style="min-height:340px;">
-
-                        <div class="lg:col-span-3 overflow-hidden pt-8 lg:pt-10" style="align-self:start;">
-                            <img src="{{ $p['scene'] }}" alt="Electrolux Professional laundry equipment"
-                                 class="w-full object-cover object-center" style="height:260px;" loading="lazy" decoding="async">
-                        </div>
-
-                        <div class="lg:col-span-9 flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-                            <div class="flex gap-1 border-b border-gray-100 mb-6 overflow-x-auto">
-                                @foreach($dosingProducts as $j => $tab)
-                                <button type="button" @click="go({{ $j }})"
-                                        :class="active === {{ $j }} ? 'border-b-2 border-navy text-navy font-bold' : 'text-gray-400 hover:text-navy'"
-                                        class="font-heading text-sm pb-3 pr-6 transition-colors whitespace-nowrap">
-                                    {{ $tab['name'] }}
-                                </button>
-                                @endforeach
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-6 items-start flex-1">
-                                <div class="flex-1">
-                                    <p class="font-body font-bold text-navy/50 text-xs uppercase tracking-[0.16em] mb-2">{{ $p['tag'] }}</p>
-                                    <p class="font-body font-bold text-[#148af4] text-sm mb-2">{{ $p['label'] }}</p>
-                                    <p class="font-body text-gray-600 text-base leading-relaxed mb-4">{{ $p['body'] }}</p>
-                                    <p class="font-body text-gray-400 text-xs leading-relaxed">Compatible washer configuration and dosing equipment required.</p>
-                                </div>
-                                <div class="flex-shrink-0 w-full max-w-[200px] sm:max-w-none sm:w-48 lg:w-64 mx-auto flex items-center justify-center">
-                                    <img src="{{ $p['img'] }}" alt="{{ $p['alt'] }}" class="w-full h-auto max-h-[260px] object-contain" loading="lazy" decoding="async">
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                @endforeach
-            </div>
-
-            <button type="button" @click="prev()" aria-label="Previous dosing option"
-                    class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-            </button>
-            <button type="button" @click="next()" aria-label="Next dosing option"
-                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-14 w-10 h-10 rounded-full bg-white border border-navy/15 shadow text-navy hover:bg-navy hover:text-white transition-colors flex items-center justify-center z-10">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-            </button>
-
-            <div class="flex items-center justify-center gap-2 mt-3">
-                @foreach($dosingProducts as $i => $p)
-                <button type="button" @click="go({{ $i }})" aria-label="Show {{ $p['name'] }}"
-                        :class="active === {{ $i }} ? 'bg-[#148af4] w-6' : 'bg-navy/20 hover:bg-navy/40 w-2'"
-                        class="h-2 rounded-full transition-all duration-300"></button>
-                @endforeach
-            </div>
-        </div>
+        <x-dosing-carousel :products="$dosingProducts" />
 
         <div class="mt-4 text-center">
             <a href="#compact-form"
@@ -465,12 +383,12 @@
     <div class="relative z-10 px-6 sm:px-10 lg:px-16 py-10 lg:py-14 max-w-full 2xl:max-w-[62%]">
         <p class="font-body font-bold text-white/70 text-xs uppercase tracking-[0.22em] mb-3">Room Planning</p>
         <h2 class="font-heading font-bold text-white text-2xl sm:text-4xl lg:text-5xl leading-tight text-balance mb-4">
-            Make better use of <span style="color:#011E41;">available laundry space</span>
+            Make better use of <br class="hidden sm:block"><span style="color:#011E41;">available laundry space</span>
         </h2>
-        <p class="font-body text-white text-base leading-relaxed mb-6 max-w-4xl">
+        <p class="font-body text-white text-base leading-relaxed mb-6">
             Plan the right combination around access, daily load, floor space, room height and utility connections. Selected models can be installed under a worktop, subject to model-specific installation and service-access requirements.
         </p>
-        <div class="flex items-center flex-wrap gap-x-4 gap-y-3 mb-6">
+        <div class="flex items-center flex-wrap gap-x-4 gap-y-3 mb-7">
             @foreach([
                 ['icon' => '56',  'label' => 'Room<br>layout', 'sc' => '1.02'],
                 ['icon' => '249', 'label' => 'Utility<br>connections', 'sc' => '1'],
@@ -480,23 +398,6 @@
                 <img src="/images/icons/{{ $pt['icon'] }}.png" alt="" aria-hidden="true" class="h-14 w-14 object-contain" style="filter:brightness(0) invert(1);transform:scale({{ $pt['sc'] }});">
                 <span class="font-body text-white text-sm font-bold leading-tight">{!! $pt['label'] !!}</span>
             </span>
-            @endforeach
-        </div>
-        <div class="flex flex-wrap gap-x-8 gap-y-4 mb-5">
-            @foreach([
-                ['v' => '6, 7 &amp; 8 kg', 'l' => 'Washer capacities'],
-                ['v' => '597 mm',         'l' => 'Machine width'],
-                ['v' => 'Stackable',      'l' => 'Selected approved combinations'],
-            ] as $fact)
-            <div>
-                <div class="font-heading font-bold text-white text-xl lg:text-2xl leading-none">{!! $fact['v'] !!}</div>
-                <div class="font-body text-white/80 text-xs mt-1">{{ $fact['l'] }}</div>
-            </div>
-            @endforeach
-        </div>
-        <div class="flex flex-wrap gap-2 mb-7">
-            @foreach(['Freestanding', 'Selected undercounter', 'Approved stacked kits'] as $chip)
-            <span class="font-body font-bold text-white text-xs border border-white/60 rounded-full px-3 py-1.5">{{ $chip }}</span>
             @endforeach
         </div>
         <a href="#compact-form"
